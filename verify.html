@@ -33,6 +33,11 @@
     const button = document.getElementById('verify-button');
     const result = document.getElementById('verify-result');
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const certificateInput = document.getElementById('certificate-id');
+    const certificateFromLink = new URLSearchParams(window.location.search).get('id');
+    if (certificateFromLink) {
+      certificateInput.value = certificateFromLink.trim().toUpperCase();
+    }
     form.addEventListener('submit', async event => {
       event.preventDefault();
       const certificateNumber = document.getElementById('certificate-id').value.trim().toUpperCase();
@@ -70,6 +75,7 @@
         button.textContent = 'Verify certificate';
       }
     });
+    if (certificateFromLink) form.requestSubmit();
   </script>
 </body>
 </html>

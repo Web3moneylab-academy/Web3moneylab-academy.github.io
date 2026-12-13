@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEB3 MONEY LAB ACADEMY — Learn Web3. Master AI. Build Your Digital Future.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-deep: #0B132B;
+      --navy-mid: #111D3B;
+      --navy-card: #162447;
+      --cyan-primary: #06B6D4;
+      --cyan-bright: #22D3EE;
+      --cyan-soft: #ECFEFF;
+      --gold-accent: #F59E0B;
+      --gold-light: #FEF3C7;
+      --bg-page: #F1F5F9;
+      --surface: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border-light: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E2E8F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 9999px;
+    }
+
+    /* Layout & Card Transitions */
+    .portal-card {
+      background: var(--surface);
+      border-radius: 14px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 8px 28px rgba(11, 19, 43, 0.06);
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+    }
+    .portal-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(6, 182, 212, 0.5);
+      box-shadow: 0 18px 36px -8px rgba(11, 19, 43, 0.14), 0 0 0 1px rgba(6, 182, 212, 0.2);
+    }
+
+    .dept-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 1.15rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .dept-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan-primary);
+      box-shadow: 0 10px 24px -6px rgba(11, 19, 43, 0.09);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      border-radius: 8px;
+      padding: 0.625rem 1.25rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-cyan {
+      background: linear-gradient(135deg, #06B6D4 0%, #0284C7 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.28);
+    }
+    .btn-cyan:hover {
+      background: linear-gradient(135deg, #22D3EE 0%, #06B6D4 100%);
+      color: #0B132B;
+      box-shadow: 0 6px 16px rgba(6, 182, 212, 0.38);
+    }
+    .btn-navy {
+      background: var(--navy-deep);
+      color: #FFFFFF;
+    }
+    .btn-navy:hover {
+      background: var(--navy-mid);
+    }
+    .btn-gold {
+      background: var(--gold-accent);
+      color: #0B132B;
+      font-weight: 700;
+    }
+    .btn-gold:hover {
+      background: #FBBF24;
+    }
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--navy-deep);
+      border: 1px solid #CBD5E1;
+    }
+    .btn-outline:hover {
+      background: #F8FAFC;
+      border-color: var(--cyan-primary);
+    }
+
+    /* Hero Grid Pattern */
+    .hero-banner {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(6, 182, 212, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(245, 158, 11, 0.12) 0%, transparent 40%),
+        linear-gradient(180deg, #0B132B 0%, #111D3B 100%);
+      border-bottom: 5px solid var(--gold-accent);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      background: #FFFFFF;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    table.data-table th {
+      background: #F8FAFC;
+      color: #475569;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-light);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid #F1F5F9;
+      vertical-align: middle;
+    }
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.data-table tr:hover td {
+      background: #F8FAFC;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .badge-cyan { background: #ECFEFF; color: #0E7490; border: 1px solid #A5F3FC; }
+    .badge-gold { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+    .badge-green { background: #DCFCE7; color: #166534; border: 1px solid #BBF7D0; }
+    .badge-navy { background: #E2E8F0; color: #0B132B; border: 1px solid #CBD5E1; }
+    .badge-red { background: #FEE2E2; color: #991B1B; border: 1px solid #FECACA; }
+
+    /* Form Controls */
+    .form-input, .form-select {
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.875rem;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--text-main);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--cyan-primary);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
+    }
+    .score-input {
+      width: 72px;
+      padding: 0.4rem 0.5rem;
+      text-align: center;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875rem;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      background: #F8FAFC;
+    }
+    .score-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--cyan-primary);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.24s ease-out forwards;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(11, 19, 43, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-box {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      animation: fadeIn 0.2s ease-out;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-box.modal-lg {
+      max-width: 780px;
+    }
+
+    /* Toast Container */
+    #toast-container {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+    .toast-item {
+      pointer-events: auto;
+      background: var(--navy-deep);
+      color: #FFFFFF;
+      border-left: 4px solid var(--cyan-bright);
+      padding: 0.85rem 1.1rem;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(11, 19, 43, 0.3);
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      animation: fadeIn 0.22s ease-out;
+      max-width: 380px;
+    }
+
+    /* Print Styling for Official Transcript & Certificate */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-area, #printable-area * {
+        visibility: visible;
+      }
+      #printable-area {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #FFFFFF !important;
+        box-shadow: none !important;
+        border: 2px solid #0B132B !important;
+        padding: 1rem !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    /* Responsive Grids */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    @media (max-width: 960px) {
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Stage 1 professional academy refresh */
+    html { scroll-behavior: smooth; }
+    body { background: #f5f8fc; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+    .site-nav { position:sticky; top:0; z-index:20; background:rgba(11,19,43,.97); backdrop-filter:blur(12px); border-bottom:1px solid rgba(34,211,238,.18); }
+    .site-nav-inner { max-width:1180px; margin:auto; padding:.85rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .brand-lockup { display:flex; align-items:center; gap:.7rem; color:#fff; font-weight:800; letter-spacing:.02em; }
+    .brand-mark { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; color:#071426; background:linear-gradient(135deg,#22d3ee,#fbbf24); font-weight:900; }
+    .site-links { display:flex; align-items:center; gap:1.2rem; }
+    .site-links a { color:#cbd5e1; text-decoration:none; font-size:.84rem; font-weight:600; }
+    .site-links a:hover { color:#22d3ee; }
+    .hero-content { max-width:1180px; margin:auto; padding:4.4rem 1.25rem 4.8rem; display:grid; grid-template-columns:1.12fr .88fr; align-items:center; gap:3rem; position:relative; z-index:1; text-align:left; }
+    .hero-copy h1 { font-size:clamp(2.25rem,5vw,4.35rem)!important; line-height:1.06; letter-spacing:-.045em!important; text-transform:none!important; margin:1rem 0!important; }
+    .hero-copy p { color:#cbd5e1; font-size:1.04rem; line-height:1.75; max-width:620px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:.5rem; color:#a5f3fc; background:rgba(6,182,212,.12); border:1px solid rgba(34,211,238,.28); border-radius:999px; padding:.42rem .8rem; font-size:.72rem; font-weight:800; letter-spacing:.12em; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.5rem; }
+    .hero-visual { border:1px solid rgba(34,211,238,.24); border-radius:24px; padding:1.4rem; background:linear-gradient(145deg,rgba(22,36,71,.95),rgba(11,19,43,.95)); box-shadow:0 28px 70px rgba(0,0,0,.25); }
+    .hero-visual-grid { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:1rem; }
+    .hero-tile { min-height:112px; padding:1rem; border-radius:15px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.09); }
+    .hero-tile strong { display:block; color:#fff; font-size:.9rem; margin:.45rem 0 .2rem; }
+    .hero-tile span { color:#94a3b8; font-size:.74rem; line-height:1.45; }
+    .section-wrap { max-width:1180px; margin:auto; padding:3.4rem 1.25rem; }
+    .section-heading { max-width:680px; margin:0 auto 2rem; text-align:center; }
+    .section-heading h2 { color:#0b132b; font-size:clamp(1.65rem,3vw,2.35rem); letter-spacing:-.035em; margin:.65rem 0; }
+    .section-heading p { color:#64748b; line-height:1.7; margin:0; }
+    .portal-access { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+    .access-card { background:#fff; border:1px solid #e2e8f0; border-radius:18px; padding:1.5rem; box-shadow:0 12px 32px rgba(15,23,42,.055); display:flex; flex-direction:column; }
+    .access-card h3 { margin:.9rem 0 .4rem; color:#0b132b; font-size:1.12rem; }
+    .access-card p { margin:0 0 1.2rem; color:#64748b; font-size:.86rem; line-height:1.6; flex:1; }
+    .access-icon { width:46px; height:46px; border-radius:14px; display:grid; place-items:center; color:#0e7490; background:#ecfeff; font-size:1.2rem; font-weight:900; }
+    .dept-card { padding:1.25rem; border-radius:15px; }
+    .dept-card p { min-height:4.2em; }
+    .trust-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:2.2rem; }
+    .trust-item { text-align:center; padding:1.15rem; border-radius:14px; background:#fff; border:1px solid #e2e8f0; }
+    .trust-item strong { display:block; color:#0b132b; font-size:1rem; }
+    .trust-item span { color:#64748b; font-size:.78rem; }
+    .academy-footer { background:#0b132b; color:#94a3b8; padding:2rem 1.25rem; text-align:center; font-size:.8rem; border-top:3px solid #f59e0b; }
+    .academy-footer strong { color:#fff; }
+    .setup-note { max-width:900px; margin:1.4rem auto 0; padding:.9rem 1rem; border-radius:12px; border:1px solid #fde68a; background:#fffbeb; color:#92400e; font-size:.8rem; line-height:1.55; text-align:left; }
+    @media(max-width:800px) {
+      .hero-content { grid-template-columns:1fr; gap:2rem; padding-top:3.2rem; text-align:center; }
+      .hero-copy p { margin-left:auto; margin-right:auto; }
+      .hero-actions { justify-content:center; }
+      .hero-visual { max-width:560px; margin:auto; width:100%; }
+      .portal-access { grid-template-columns:1fr; }
+      .trust-strip { grid-template-columns:1fr; }
+      .site-links { gap:.7rem; }
+      .site-links a { font-size:.75rem; }
+    }
+    @media(max-width:480px) {
+      .site-nav-inner { padding:.7rem .9rem; }
+      .brand-lockup { font-size:.8rem; }
+      .brand-mark { width:34px; height:34px; }
+      .site-links a:not(:last-child) { display:none; }
+      .hero-content { padding:2.8rem 1rem 3.2rem; }
+      .hero-visual-grid { grid-template-columns:1fr 1fr; }
+      .section-wrap { padding:2.5rem 1rem; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Main App View Root -->
+  <div id="app" style="flex: 1; display: flex; flex-direction: column;"></div>
+
+  <!-- Modal Root -->
+  <div id="modal-root"></div>
+
+  <script>
+    /**
+     * ============================================================================
+     * WEB3 MONEY LAB ACADEMY — COMPLETE PORTAL APPLICATION
+     * ============================================================================
+     * Motto: "Learn Web3. Master AI. Build Your Digital Future."
+     * Architecture:
+     * 1. Reactive centralized store (`state`) persisted in localStorage with one-click reset.
+     * 2. Custom SVG Emblem featuring Web3 Hex-Cube & AI Star Motif.
+     * 3. Authoritative Institutional Landing Page with 3 Role Cards & 6 Departments.
+     * 4. Academy Admin Dashboard (KPIs, Cohort Switcher, Enroll Builder, Departments, Publish Grades).
+     * 5. Instructors Dashboard (Assigned Cohort Switcher, Live Auto-Grading Table, Submit to Admin).
+     * 6. Students / Builders Portal (Builder Switcher, Live Transcript, Printable Certificate, Notices).
+     */
+
+    const DEFAULT_STATE = {
+      view: 'landing', // 'landing' | 'admin' | 'instructor' | 'builder'
+      adminTab: 'builders',
+      builderTab: 'transcript',
+      activeCohort: 'Cohort 4 — Q4 2026',
+      selectedInstructorCourseId: 'DEPT-W3F',
+      selectedBuilderId: 'WML/2026/001',
+
+      departments: [
+        {
+          id: 'DEPT-W3F',
+          code: 'W3F-101',
+          name: 'Web3 & Blockchain Foundations',
+          leadInstructor: 'Engr. Korede Balogun',
+          instructorId: 'WML/INS/014',
+          modulesCount: 8,
+          summary: 'Plain-English crypto literacy, self-custody wallet architecture, smart contracts, and on-chain navigation.'
+        },
+        {
+          id: 'DEPT-SEC',
+          code: 'SEC-102',
+          name: 'Digital Security & Scam Prevention',
+          leadInstructor: 'Amina Suleiman, CISSP',
+          instructorId: 'WML/INS/015',
+          modulesCount: 6,
+          summary: 'Wallet hygiene, phishing link verification, token approval audits, and anti-scam defense systems.'
+        },
+        {
+          id: 'DEPT-AI',
+          code: 'AIP-201',
+          name: 'Applied AI & Prompt Engineering',
+          leadInstructor: 'Engr. Korede Balogun',
+          instructorId: 'WML/INS/014',
+          modulesCount: 10,
+          summary: 'Structured prompt engineering, LLM research pipelines, AI coding workflows, and business automation.'
+        },
+        {
+          id: 'DEPT-BLD',
+          code: 'NCB-202',
+          name: 'No-Code & Web3 Product Building',
+          leadInstructor: 'David Okafor',
+          instructorId: 'WML/INS/016',
+          modulesCount: 9,
+          summary: 'Rapid prototyping, shipping full-stack web apps, API & bot integrations, and live cloud deployments.'
+        },
+        {
+          id: 'DEPT-MON',
+          code: 'DMC-301',
+          name: 'Digital Monetization & Creator Systems',
+          leadInstructor: 'Chidinma Eze',
+          instructorId: 'WML/INS/017',
+          modulesCount: 7,
+          summary: 'Turning technical skills into sustainable income via global freelancing, digital playbooks, and content engines.'
+        },
+        {
+          id: 'DEPT-QNT',
+          code: 'QTR-302',
+          name: 'Quantitative Trading & Risk Systems',
+          leadInstructor: 'Ibrahim Danjuma',
+          instructorId: 'WML/INS/018',
+          modulesCount: 8,
+          summary: 'Spot-grid & DCA mechanics, market structure analysis, fee-adjusted backtesting, and capital preservation.'
+        }
+      ],
+
+      builders: [
+        {
+          id: 'WML/2026/001',
+          name: 'Tunde Adeyemi',
+          email: 'tunde.adeyemi@builders.wml.academy',
+          primaryDeptId: 'DEPT-W3F',
+          cohort: 'Cohort 4 — Q4 2026',
+          walletHandle: '0x71C...9A4E',
+          tuitionStatus: 'Cleared',
+          attendanceRate: 96,
+          status: 'Active'
+        },
+        {
+          id: 'WML/2026/002',
+          name: 'Zainab Musa',
+          email: 'zainab.musa@builders.wml.academy',
+          primaryDeptId: 'DEPT-AI',
+          cohort: 'Cohort 4 — Q4 2026',
+          walletHandle: '0x39F...4B2D',
+          tuitionStatus: 'Cleared',
+          attendanceRate: 98,
+          status: 'Active'
+        },
+        {
+          id: 'WML/2026/003',
+          name: 'Chuka Nwachukwu',
+          email: 'chuka.n@builders.wml.academy',
+          primaryDeptId: 'DEPT-BLD',
+          cohort: 'Cohort 4 — Q4 2026',
+          walletHandle: '0x88A...1C7F',
+          tuitionStatus: 'Cleared',
+          attendanceRate: 91,
+          status: 'Active'
+        },
+        {
+          id: 'WML/2026/004',
+          name: 'Fatima Abdullahi',
+          email: 'fatima.a@builders.wml.academy',
+          primaryDeptId: 'DEPT-SEC',
+          cohort: 'Cohort 4 — Q4 2026',
+          walletHandle: '0x52E...7D09',
+          tuitionStatus: 'Scholarship',
+          attendanceRate: 94,
+          status: 'Active'
+        },
+        {
+          id: 'WML/2026/005',
+          name: 'Emeka Obi',
+          email: 'emeka.obi@builders.wml.academy',
+          primaryDeptId: 'DEPT-MON',
+          cohort: 'Cohort 4 — Q4 2026',
+          walletHandle: '0x14B...6E8A',
+          tuitionStatus: 'Cleared',
+          attendanceRate: 89,
+          status: 'Active'
+        }
+      ],
+
+      // Shared Assessments across Instructor Grading, Admin Approval & Builder Transcript
+      assessments: [
+        // Web3 & Blockchain Foundations (Editable by Instructor WML/INS/014)
+        { id: 'ASM-01', builderId: 'WML/2026/001', deptId: 'DEPT-W3F', cohort: 'Cohort 4 — Q4 2026', quiz: 18, lab: 19, capstone: 54, status: 'Published' },
+        { id: 'ASM-02', builderId: 'WML/2026/002', deptId: 'DEPT-W3F', cohort: 'Cohort 4 — Q4 2026', quiz: 19, lab: 18, capstone: 56, status: 'Published' },
+        { id: 'ASM-03', builderId: 'WML/2026/003', deptId: 'DEPT-W3F', cohort: 'Cohort 4 — Q4 2026', quiz: 16, lab: 17, capstone: 49, status: 'Published' },
+        { id: 'ASM-04', builderId: 'WML/2026/004', deptId: 'DEPT-W3F', cohort: 'Cohort 4 — Q4 2026', quiz: 17, lab: 18, capstone: 51, status: 'Submitted' },
+
+        // Applied AI & Prompt Engineering (Also editable by Instructor WML/INS/014)
+        { id: 'ASM-05', builderId: 'WML/2026/001', deptId: 'DEPT-AI', cohort: 'Cohort 4 — Q4 2026', quiz: 19, lab: 18, capstone: 53, status: 'Published' },
+        { id: 'ASM-06', builderId: 'WML/2026/002', deptId: 'DEPT-AI', cohort: 'Cohort 4 — Q4 2026', quiz: 20, lab: 19, capstone: 57, status: 'Published' },
+        { id: 'ASM-07', builderId: 'WML/2026/005', deptId: 'DEPT-AI', cohort: 'Cohort 4 — Q4 2026', quiz: 15, lab: 16, capstone: 47, status: 'Submitted' },
+
+        // Other Departments for Tunde Adeyemi & Zainab Musa Transcripts
+        { id: 'ASM-08', builderId: 'WML/2026/001', deptId: 'DEPT-SEC', cohort: 'Cohort 4 — Q4 2026', quiz: 18, lab: 19, capstone: 55, status: 'Published' },
+        { id: 'ASM-09', builderId: 'WML/2026/001', deptId: 'DEPT-BLD', cohort: 'Cohort 4 — Q4 2026', quiz: 17, lab: 18, capstone: 52, status: 'Published' },
+        { id: 'ASM-10', builderId: 'WML/2026/002', deptId: 'DEPT-MON', cohort: 'Cohort 4 — Q4 2026', quiz: 19, lab: 19, capstone: 55, status: 'Published' },
+        { id: 'ASM-11', builderId: 'WML/2026/002', deptId: 'DEPT-QNT', cohort: 'Cohort 4 — Q4 2026', quiz: 17, lab: 17, capstone: 50, status: 'Published' }
+      ],
+
+      announcements: [
+        {
+          id: 'NTC-1',
+          tag: 'CAPSTONE DEMO DAY',
+          date: 'December 15, 2026',
+          title: 'Cohort 4 Capstone Demo Day & On-Chain Certificate Minting',
+          body: 'All builders who achieve an overall score of 70% or higher across their enrolled departments qualify for official Web3 Money Lab Academy graduation credentials and verified transcripts.'
+        },
+        {
+          id: 'NTC-2',
+          tag: 'SECURITY ADVISORY',
+          date: 'December 10, 2026',
+          title: 'Mandatory Wallet Hygiene & Approval Revocation Lab',
+          body: 'Remember our golden rule: Web3 Money Lab Academy never asks for seed phrases or activation fees. Complete your Security Lab verification before submitting final capstone repositories.'
+        },
+        {
+          id: 'NTC-3',
+          tag: 'CURRICULUM UPDATE',
+          date: 'December 04, 2026',
+          title: 'New Applied AI Agent & No-Code Deployment Playbooks Released',
+          body: 'Updated templates for shipping AI-powered web tools and automated creator workflows are now live inside your department resource hub.'
+        }
+      ]
+    };
+
+    // Load or initialize state
+    let state = (() => {
+      try {
+        const saved = localStorage.getItem('wml_academy_portal_v1');
+        if (saved) return JSON.parse(saved);
+      } catch (e) {
+        console.warn('Unable to read localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    })();
+
+    function saveState() {
+      try {
+        localStorage.setItem('wml_academy_portal_v1', JSON.stringify(state));
+      } catch (e) {
+        console.warn('Unable to save localStorage:', e);
+      }
+    }
+
+    function resetDemoData() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      showToast('Academy portal data restored to default Cohort 4 state.');
+      render();
+    }
+
+    // --- GRADING HELPERS ---
+    function getGradeMeta(total) {
+      const score = Number(total) || 0;
+      if (score >= 80) return { grade: 'A', remark: 'Distinction Builder', badge: 'badge-green', eligible: true };
+      if (score >= 70) return { grade: 'B', remark: 'Merit Graduate', badge: 'badge-cyan', eligible: true };
+      if (score >= 60) return { grade: 'C', remark: 'Competent', badge: 'badge-gold', eligible: true };
+      if (score >= 50) return { grade: 'D', remark: 'Pass', badge: 'badge-navy', eligible: false };
+      return { grade: 'F', remark: 'Capstone Retake', badge: 'badge-red', eligible: false };
+    }
+
+    function getOrdinal(n) {
+      const s = ['th', 'st', 'nd', 'rd'];
+      const v = n % 100;
+      return n + (s[(v - 20) % 10] || s[v] || s[0]);
+    }
+
+    // --- TOAST NOTIFICATION ---
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = 'toast-item';
+      el.innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <span>${message}</span>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 250);
+      }, 3400);
+    }
+
+    // --- CUSTOM SVG CIRCULAR EMBLEM (Web3 Hex-Cube & AI Star Motif) ---
+    function getAcademyEmblemSVG(sizePx = 92) {
+      return `
+        <div style="width:${sizePx}px; height:${sizePx}px; border-radius:9999px; background:#FFFFFF; padding:5px; box-shadow: 0 0 0 3px rgba(34,211,238,0.35), 0 12px 28px rgba(0,0,0,0.45); margin:0 auto; flex-shrink:0; display:flex; align-items:center; justify-content:center;">
+          <svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Web3 Money Lab Academy Emblem">
+            <defs>
+              <linearGradient id="wmlRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0B132B"/>
+                <stop offset="100%" stop-color="#1E3A8A"/>
+              </linearGradient>
+              <linearGradient id="cyanHex" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22D3EE"/>
+                <stop offset="100%" stop-color="#0284C7"/>
+              </linearGradient>
+              <path id="wmlTopArc" d="M 18,60 A 42,42 0 1,1 102,60" />
+              <path id="wmlBotArc" d="M 102,62 A 42,42 0 1,1 18,62" />
+            </defs>
+
+            <!-- Outer Gold & Deep Navy Ring -->
+            <circle cx="60" cy="60" r="55" fill="#FFFFFF" stroke="#F59E0B" stroke-width="5"/>
+            <circle cx="60" cy="60" r="47" fill="none" stroke="url(#wmlRing)" stroke-width="11"/>
+
+            <!-- Circular Arc Lettering -->
+            <text fill="#22D3EE" font-size="6.8" font-weight="800" letter-spacing="1.1" text-anchor="middle">
+              <textPath href="#wmlTopArc" startOffset="50%">WEB3 MONEY LAB</textPath>
+            </text>
+            <text fill="#FDE68A" font-size="6.4" font-weight="800" letter-spacing="1.6" text-anchor="middle">
+              <textPath href="#wmlBotArc" startOffset="50%">• ACADEMY •</textPath>
+            </text>
+
+            <!-- Center Geometric Web3 Hex-Cube -->
+            <polygon points="60,26 88,42 88,76 60,92 32,76 32,42" fill="#0B132B" stroke="#06B6D4" stroke-width="2"/>
+            <!-- Isometric Cube Facets -->
+            <polygon points="60,29 84,43 60,57 36,43" fill="url(#cyanHex)" opacity="0.95"/>
+            <polygon points="36,43 60,57 60,88 36,74" fill="#1E293B"/>
+            <polygon points="84,43 60,57 60,88 84,74" fill="#0F172A"/>
+            <!-- Cube Wireframe Edges -->
+            <polyline points="36,43 60,57 84,43" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+            <line x1="60" y1="57" x2="60" y2="88" stroke="#22D3EE" stroke-width="1.6"/>
+
+            <!-- Center AI 4-Point Spark / Star Motif -->
+            <polygon points="60,46 63.2,54.8 72,58 63.2,61.2 60,70 56.8,61.2 48,58 56.8,54.8" fill="#F59E0B"/>
+            <circle cx="60" cy="58" r="2.2" fill="#FFFFFF"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    // --- NAVIGATION ---
+    function setView(viewName) {
+      state.view = viewName;
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setAdminTab(tab) {
+      state.adminTab = tab;
+      saveState();
+      render();
+    }
+
+    function setBuilderTab(tab) {
+      state.builderTab = tab;
+      saveState();
+      render();
+    }
+
+    // --- MODALS ---
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      if (root) root.innerHTML = '';
+    }
+
+    function openLoginModal(role) {
+      const roleNames = {
+        admin: 'Academy administrator',
+        instructor: 'Instructor',
+        builder: 'Student / Builder'
+      };
+      const roleName = roleNames[role] || 'Academy user';
+      const root = document.getElementById('modal-root');
+      root.innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target === this) closeModal()">
+          <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="portal-setup-title">
+            <div style="height:5px;background:linear-gradient(90deg,#06B6D4,#F59E0B);"></div>
+            <div style="padding:1.5rem;">
+              <span class="badge badge-gold">SECURE PORTAL SETUP</span>
+              <h3 id="portal-setup-title" style="margin:.8rem 0 .5rem;color:#0B132B;">${roleName} sign-in is not live yet</h3>
+              <p style="color:#475569;font-size:.9rem;line-height:1.65;">We are preparing secure account registration and role-based access. This portal must be connected to the academy backend before real users can sign in.</p>
+              <div style="padding:1rem;border:1px solid #FDE68A;background:#FFFBEB;border-radius:10px;color:#92400E;font-size:.82rem;line-height:1.55;">For security, this version does not accept sample passwords or pretend to authenticate users. Your academy records will remain unavailable until the backend is configured.</div>
+              <button onclick="closeModal()" class="btn btn-cyan" style="width:100%;margin-top:1.2rem;">Understood</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- ADMIN: ENROLL NEW BUILDER MODAL ---
+    function openEnrollBuilderModal() {
+      const root = document.getElementById('modal-root');
+      root.innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target === this) closeModal()">
+          <div class="modal-box">
+            <div style="height:5px; background:linear-gradient(90deg, #06B6D4, #F59E0B);"></div>
+            <div style="padding:1.2rem 1.5rem; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center;">
+              <h3 style="margin:0; font-size:1.1rem; font-weight:800; color:#0B132B;">Enroll New Builder</h3>
+              <button onclick="closeModal()" style="background:none; border:none; font-size:1.3rem; color:#64748B; cursor:pointer;">&times;</button>
+            </div>
+
+            <form onsubmit="handleEnrollBuilder(event)" style="padding:1.5rem; display:flex; flex-direction:column; gap:1rem;">
+              <div>
+                <label style="display:block; font-size:0.75rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">Builder Full Name *</label>
+                <input name="name" type="text" required class="form-input" placeholder="e.g. Halima Bello" />
+              </div>
+
+              <div>
+                <label style="display:block; font-size:0.75rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">Email Address *</label>
+                <input name="email" type="email" required class="form-input" placeholder="halima.b@builders.wml.academy" />
+              </div>
+
+              <div>
+                <label style="display:block; font-size:0.75rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">Primary Learning Department *</label>
+                <select name="primaryDeptId" class="form-select">
+                  ${state.departments.map(d => `<option value="${d.id}">${d.name} (${d.code})</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="grid-2">
+                <div>
+                  <label style="display:block; font-size:0.75rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">EVM Wallet Handle</label>
+                  <input name="walletHandle" type="text" class="form-input font-mono" placeholder="0x94D...2F1A" value="0x94D...2F1A" />
+                </div>
+                <div>
+                  <label style="display:block; font-size:0.75rem; font-weight:700; color:#334155; margin-bottom:0.35rem;">Access Clearance *</label>
+                  <select name="tuitionStatus" class="form-select">
+                    <option value="Cleared">Cleared</option>
+                    <option value="Scholarship">Scholarship</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end; gap:0.65rem; padding-top:0.5rem; border-top:1px solid #F1F5F9;">
+                <button type="button" onclick="closeModal()" class="btn btn-outline">Cancel</button>
+                <button type="submit" class="btn btn-cyan">Enroll Builder</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleEnrollBuilder(event) {
+      event.preventDefault();
+      const fd = new FormData(event.target);
+      const nextNum = String(state.builders.length + 1).padStart(3, '0');
+      const newId = `WML/2026/${nextNum}`;
+      const deptId = fd.get('primaryDeptId');
+
+      const newBuilder = {
+        id: newId,
+        name: fd.get('name').trim(),
+        email: fd.get('email').trim(),
+        primaryDeptId: deptId,
+        cohort: state.activeCohort,
+        walletHandle: fd.get('walletHandle').trim() || '0x000...NEW',
+        tuitionStatus: fd.get('tuitionStatus'),
+        attendanceRate: 100,
+        status: 'Active'
+      };
+
+      state.builders.unshift(newBuilder);
+
+      // Seed initial assessment in Web3 Foundations & chosen department so Instructors can grade immediately
+      state.assessments.push({
+        id: 'ASM-' + Date.now(),
+        builderId: newId,
+        deptId: deptId,
+        cohort: state.activeCohort,
+        quiz: 16,
+        lab: 17,
+        capstone: 48,
+        status: 'Submitted'
+      });
+
+      if (deptId !== 'DEPT-W3F') {
+        state.assessments.push({
+          id: 'ASM-' + (Date.now() + 1),
+          builderId: newId,
+          deptId: 'DEPT-W3F',
+          cohort: state.activeCohort,
+          quiz: 16,
+          lab: 16,
+          capstone: 46,
+          status: 'Submitted'
+        });
+      }
+
+      saveState();
+      closeModal();
+      showToast(`Builder ${newBuilder.name} (${newId}) enrolled in ${state.activeCohort}!`);
+      render();
+    }
+
+    // --- BUILDER CERTIFICATE & TRANSCRIPT PREVIEW MODAL ---
+    function openCertificateModal(builderId) {
+      const builder = state.builders.find(b => b.id === builderId) || state.builders[0];
+      const pubAssessments = state.assessments.filter(a => a.builderId === builder.id && a.status === 'Published');
+      const avg = pubAssessments.length
+        ? (pubAssessments.reduce((acc, a) => acc + a.quiz + a.lab + a.capstone, 0) / pubAssessments.length).toFixed(1)
+        : '0.0';
+      const meta = getGradeMeta(Number(avg));
+      const certHash = '0xWML' + builder.id.replace(/[^A-Z0-9]/g, '') + '8F92C4A1';
+
+      const root = document.getElementById('modal-root');
+      root.innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target === this) closeModal()">
+          <div class="modal-box modal-lg">
+            <div style="padding:0.9rem 1.35rem; background:#0B132B; color:#FFFFFF; display:flex; justify-content:space-between; align-items:center;" class="no-print">
+              <span style="font-size:0.85rem; font-weight:700;">Official Academy Transcript &amp; Credential Preview</span>
+              <div style="display:flex; gap:0.5rem;">
+                <button onclick="window.print()" class="btn btn-gold" style="padding:0.4rem 0.9rem; font-size:0.78rem;">
+                  Print / Save PDF
+                </button>
+                <button onclick="closeModal()" style="background:rgba(255,255,255,0.12); border:none; color:#FFFFFF; width:30px; height:30px; border-radius:6px; cursor:pointer;">&times;</button>
+              </div>
+            </div>
+
+            <div style="overflow-y:auto; padding:1.5rem; background:#F8FAFC;">
+              <div id="printable-area" style="background:#FFFFFF; border:3px solid #0B132B; border-radius:12px; overflow:hidden; box-shadow:0 10px 25px rgba(0,0,0,0.08);">
+                <!-- Certificate Header -->
+                <div class="hero-banner" style="padding:1.75rem 1.5rem; text-align:center; color:#FFFFFF;">
+                  ${getAcademyEmblemSVG(76)}
+                  <h2 style="margin:0.75rem 0 0; font-size:1.35rem; font-weight:800; letter-spacing:0.06em;">WEB3 MONEY LAB ACADEMY</h2>
+                  <p style="margin:0.25rem 0 0; font-size:0.75rem; color:#FDE68A; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;">
+                    Learn Web3. Master AI. Build Your Digital Future.
+                  </p>
+                  <div style="margin-top:0.75rem; display:inline-block; background:rgba(6,182,212,0.18); border:1px solid #22D3EE; color:#22D3EE; font-size:0.7rem; font-weight:700; padding:0.25rem 0.75rem; border-radius:9999px; letter-spacing:0.08em;">
+                    OFFICIAL VERIFIED ACADEMIC TRANSCRIPT &amp; BUILDER CREDENTIAL
+                  </div>
+                </div>
+
+                <!-- Builder Bio Grid -->
+                <div style="padding:1.25rem 1.5rem; background:#F8FAFC; border-bottom:1px solid #E2E8F0; display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:0.85rem; font-size:0.8rem;">
+                  <div>
+                    <span style="color:#64748B; display:block; font-size:0.7rem; text-transform:uppercase; font-weight:700;">Builder Name</span>
+                    <strong style="color:#0B132B; font-size:0.95rem;">${builder.name}</strong>
+                  </div>
+                  <div>
+                    <span style="color:#64748B; display:block; font-size:0.7rem; text-transform:uppercase; font-weight:700;">Matriculation ID</span>
+                    <strong class="font-mono" style="color:#0E7490;">${builder.id}</strong>
+                  </div>
+                  <div>
+                    <span style="color:#64748B; display:block; font-size:0.7rem; text-transform:uppercase; font-weight:700;">Cohort &amp; Cumulative Avg</span>
+                    <strong style="color:#0B132B;">${builder.cohort} &bull; ${avg}% (${meta.grade})</strong>
+                  </div>
+                  <div>
+                    <span style="color:#64748B; display:block; font-size:0.7rem; text-transform:uppercase; font-weight:700;">Verification Hash</span>
+                    <strong class="font-mono" style="color:#92400E; font-size:0.75rem;">${certHash}</strong>
+                  </div>
+                </div>
+
+                <!-- Department Breakdown -->
+                <div style="padding:1.25rem 1.5rem;">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Department / Track</th>
+                        <th style="text-align:center;">Quizzes (20%)</th>
+                        <th style="text-align:center;">Practical Lab (20%)</th>
+                        <th style="text-align:center;">Capstone (60%)</th>
+                        <th style="text-align:center;">Total</th>
+                        <th style="text-align:center;">Grade</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${pubAssessments.map(a => {
+                        const dept = state.departments.find(d => d.id === a.deptId);
+                        const tot = a.quiz + a.lab + a.capstone;
+                        const gm = getGradeMeta(tot);
+                        return `
+                          <tr>
+                            <td><strong>${dept ? dept.name : a.deptId}</strong></td>
+                            <td style="text-align:center;" class="font-mono">${a.quiz}</td>
+                            <td style="text-align:center;" class="font-mono">${a.lab}</td>
+                            <td style="text-align:center;" class="font-mono">${a.capstone}</td>
+                            <td style="text-align:center; font-weight:800; color:#0B132B;" class="font-mono">${tot}%</td>
+                            <td style="text-align:center;"><span class="badge ${gm.badge}">${gm.grade}</span></td>
+                          </tr>
+                        `;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Signatures & Seal -->
+                <div style="padding:1.25rem 1.5rem; background:#F8FAFC; border-top:1px solid #E2E8F0; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; font-size:0.78rem;">
+                  <div>
+                    <p style="margin:0; font-weight:700; color:#0B132B;">Credential Status: ${meta.eligible ? 'CERTIFIED BUILDER ELIGIBLE' : 'IN PROGRESS'}</p>
+                    <p style="margin:0.2rem 0 0; color:#64748B;">Issued by Web3 Money Lab Academy Office of the Registrar.</p>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-weight:800; color:#0B132B; border-top:1px solid #94A3B8; padding-top:0.35rem;">Director of Academic Programs</div>
+                    <div class="font-mono" style="font-size:0.68rem; color:#0E7490;">VERIFIED ON-PORTAL RECORD</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ============================================================================
+    // 1. LANDING / PORTAL ENTRY VIEW
+    // ============================================================================
+    function renderLanding() {
+      const deptIcons = ['⬡', '盾', '✦', '</>', '↗', '⌁'];
+      return `
+        <div style="min-height:100vh; display:flex; flex-direction:column;">
+          <nav class="site-nav" aria-label="Main navigation">
+            <div class="site-nav-inner">
+              <a href="#home" class="brand-lockup" style="text-decoration:none;">
+                <span class="brand-mark">W3</span>
+                <span>WEB3 MONEY LAB <span style="color:#22d3ee;">ACADEMY</span></span>
+              </a>
+              <div class="site-links">
+                <a href="#programmes">Programmes</a>
+                <a href="#portals">Portal access</a>
+                <a href="#about">About</a>
+                <a href="#portals" style="color:#22d3ee;">Get started →</a>
+              </div>
+            </div>
+          </nav>
+
+          <header id="home" class="hero-banner">
+            <div class="hero-content">
+              <div class="hero-copy">
+                <span class="eyebrow">PRACTICAL DIGITAL SKILLS ACADEMY</span>
+                <h1>Learn Web3.<br><span style="color:#22d3ee;">Master AI.</span><br>Build Your Future.</h1>
+                <p>Build practical skills across blockchain, digital security, applied AI, product development and digital business. Learn with a clear pathway from foundational knowledge to real-world projects.</p>
+                <div class="hero-actions">
+                  <a class="btn btn-gold" href="#programmes">Explore programmes <span aria-hidden="true">→</span></a>
+                  <a class="btn btn-outline" href="#portals">Academy portal</a>
+                </div>
+                <p style="font-size:.76rem;color:#94a3b8;margin-top:1rem;">A learning initiative by Web3moneylab.</p>
+              </div>
+              <div class="hero-visual" aria-label="Academy learning pathways">
+                <div style="display:flex;align-items:center;gap:1rem;">
+                  ${getAcademyEmblemSVG(72)}
+                  <div style="text-align:left;">
+                    <div style="font-size:.7rem;color:#22d3ee;font-weight:800;letter-spacing:.12em;">THE ACADEMY</div>
+                    <div style="font-size:1.15rem;color:#fff;font-weight:800;margin-top:.2rem;">Build skills that move you forward.</div>
+                    <div style="font-size:.75rem;color:#94a3b8;margin-top:.25rem;">Learn • Practise • Build</div>
+                  </div>
+                </div>
+                <div class="hero-visual-grid">
+                  <div class="hero-tile"><span style="color:#22d3ee;font-size:1.25rem;">⬡</span><strong>Web3 & Blockchain</strong><span>Understand wallets, smart contracts and on-chain tools.</span></div>
+                  <div class="hero-tile"><span style="color:#fbbf24;font-size:1.25rem;">✦</span><strong>Applied AI</strong><span>Use AI tools, prompts and automation in practical work.</span></div>
+                  <div class="hero-tile"><span style="color:#22d3ee;font-size:1.25rem;">⌘</span><strong>Build Products</strong><span>Turn ideas into useful digital products and services.</span></div>
+                  <div class="hero-tile"><span style="color:#fbbf24;font-size:1.25rem;">↗</span><strong>Digital Business</strong><span>Develop creator systems and monetisable skills.</span></div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <main style="flex:1;">
+            <section id="programmes" class="section-wrap">
+              <div class="section-heading">
+                <span class="badge badge-cyan">ACADEMIC CURRICULUM</span>
+                <h2>Explore our learning departments</h2>
+                <p>Six structured learning tracks designed to help learners understand emerging technologies, strengthen digital safety and develop practical building skills.</p>
+              </div>
+              <div class="grid-3">
+                ${state.departments.map((dept, idx) => `
+                  <article class="dept-card">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem;">
+                      <div class="access-icon">${deptIcons[idx % deptIcons.length]}</div>
+                      <span class="font-mono" style="font-size:.7rem;font-weight:800;color:#0e7490;background:#ecfeff;padding:.25rem .55rem;border-radius:6px;">${dept.code}</span>
+                    </div>
+                    <h3 style="margin:0;color:#0b132b;font-size:1rem;line-height:1.4;">${dept.name}</h3>
+                    <p style="margin:.5rem 0 0;color:#64748b;font-size:.82rem;line-height:1.6;">${dept.summary}</p>
+                    <div style="margin-top:.9rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#0e7490;font-size:.75rem;font-weight:800;">${dept.modulesCount} learning modules</div>
+                  </article>
+                `).join('')}
+              </div>
+              <div class="trust-strip">
+                <div class="trust-item"><strong>Practical learning</strong><span>Focus on useful skills and applied projects</span></div>
+                <div class="trust-item"><strong>Multiple pathways</strong><span>Explore six specialist departments</span></div>
+                <div class="trust-item"><strong>Build with confidence</strong><span>Learn digital safety alongside innovation</span></div>
+              </div>
+            </section>
+
+            <section id="portals" class="section-wrap" style="background:#eef4fa;max-width:none;">
+              <div style="max-width:1180px;margin:auto;">
+                <div class="section-heading">
+                  <span class="badge badge-gold">ACADEMY PORTAL</span>
+                  <h2>Portal access</h2>
+                  <p>Dedicated workspaces are planned for academy administrators, instructors and students/builders.</p>
+                </div>
+                <div class="portal-access">
+                  <article class="access-card">
+                    <div class="access-icon">▦</div>
+                    <h3>Academy Admin</h3>
+                    <p>Manage learners, instructors, learning departments, cohorts and academy operations.</p>
+                    <button class="btn btn-cyan" onclick="openLoginModal('admin')">Admin access</button>
+                  </article>
+                  <article class="access-card">
+                    <div class="access-icon">▤</div>
+                    <h3>Instructor workspace</h3>
+                    <p>Support assigned learning tracks, review projects and provide learner feedback.</p>
+                    <button class="btn btn-cyan" onclick="openLoginModal('instructor')">Instructor access</button>
+                  </article>
+                  <article class="access-card">
+                    <div class="access-icon">⌂</div>
+                    <h3>Student / Builder</h3>
+                    <p>Follow learning pathways, track progress and access course resources and results.</p>
+                    <button class="btn btn-cyan" onclick="openLoginModal('builder')">Student access</button>
+                  </article>
+                </div>
+                <div class="setup-note"><strong>Portal setup notice:</strong> Secure account registration and sign-in are not connected yet. These portal buttons currently explain the setup status; no demo passwords or fake authentication are used. Student records, grades and payments will only go live after the secure backend is connected and tested.</div>
+              </div>
+            </section>
+
+            <section id="about" class="section-wrap" style="text-align:center;">
+              <div class="section-heading" style="margin-bottom:0;">
+                <span class="badge badge-cyan">OUR MISSION</span>
+                <h2>Technology skills for a changing world</h2>
+                <p>Web3 Money Lab Academy aims to make emerging digital skills easier to understand and more practical to apply. Our guiding principle is simple: learn responsibly, practise consistently and build with purpose.</p>
+              </div>
+            </section>
+          </main>
+
+          <footer class="academy-footer">
+            <strong>WEB3 MONEY LAB ACADEMY</strong><br>
+            Learn Web3. Master AI. Build Your Digital Future.<br>
+            <span style="display:block;margin-top:.6rem;">© ${new Date().getFullYear()} Web3moneylab. All rights reserved.</span>
+          </footer>
+        </div>
+      `;
+    }
+
+    function renderDashboardTopbar(badgeText, userName, userMeta) {
+      return `
+        <header style="background:#0B132B; color:#FFFFFF; border-bottom:4px solid #F59E0B; position:sticky; top:0; z-index:40; box-shadow:0 4px 20px rgba(11,19,43,0.25);">
+          <div class="container" style="min-height:68px; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-top:0.5rem; padding-bottom:0.5rem;">
+            <div style="display:flex; align-items:center; gap:0.85rem; min-width:0;">
+              ${getAcademyEmblemSVG(44)}
+              <div style="min-width:0;">
+                <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                  <span style="font-weight:800; font-size:0.95rem; letter-spacing:0.04em; color:#FFFFFF;">WEB3 MONEY LAB ACADEMY</span>
+                  <span class="badge badge-gold">${badgeText}</span>
+                </div>
+                <div style="font-size:0.74rem; color:#22D3EE; margin-top:0.1rem;">
+                  Active Session: <strong>${state.activeCohort}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:0.85rem; flex-shrink:0;">
+              <div style="text-align:right; display:none;" class="sm-show">
+                <div style="font-size:0.8rem; font-weight:700; color:#FFFFFF;">${userName}</div>
+                <div class="font-mono" style="font-size:0.7rem; color:#94A3B8;">${userMeta}</div>
+              </div>
+              <button onclick="setView('landing')" class="btn" style="background:rgba(255,255,255,0.1); color:#FFFFFF; border:1px solid rgba(34,211,238,0.35); padding:0.5rem 0.9rem; font-size:0.78rem;">
+                &larr; Portal Home
+              </button>
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    // ============================================================================
+    // 2. ACADEMY ADMIN DASHBOARD
+    // ============================================================================
+    function changeActiveCohort(newCohort) {
+      state.activeCohort = newCohort;
+      saveState();
+      showToast(`Active Cohort switched to ${newCohort}.`);
+      render();
+    }
+
+    function toggleAssessmentPublish(asmId) {
+      const target = state.assessments.find(a => a.id === asmId);
+      if (!target) return;
+      target.status = target.status === 'Published' ? 'Submitted' : 'Published';
+      saveState();
+      showToast(`Assessment ${asmId} status updated to ${target.status}.`);
+      render();
+    }
+
+    function publishAllPendingAssessments() {
+      let count = 0;
+      state.assessments.forEach(a => {
+        if (a.status !== 'Published') {
+          a.status = 'Published';
+          count++;
+        }
+      });
+      saveState();
+      showToast(count > 0 ? `${count} submitted assessment(s) published to Builder Transcripts!` : 'All assessments are already published.');
+      render();
+    }
+
+    function renderAdminDashboard() {
+      const pendingCount = state.assessments.filter(a => a.status !== 'Published').length;
+      const publishedAssessments = state.assessments.filter(a => a.status === 'Published');
+      const avgScore = publishedAssessments.length
+        ? Math.round(publishedAssessments.reduce((sum, a) => sum + a.quiz + a.lab + a.capstone, 0) / publishedAssessments.length)
+        : 0;
+
+      return `
+        <div style="min-height:100vh; display:flex; flex-direction:column;">
+          ${renderDashboardTopbar('ACADEMY ADMIN', 'Dr. Victor Adewale', 'WML/ADM/001')}
+
+          <main class="container animate-fade" style="flex:1; padding-top:1.75rem; padding-bottom:3rem; display:flex; flex-direction:column; gap:1.5rem;">
+            <!-- KPI Row -->
+            <div class="grid-4">
+              <div class="portal-card" style="padding:1.25rem; border-top:4px solid #06B6D4;">
+                <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748B;">Total Active Builders</div>
+                <div style="margin-top:0.45rem; display:flex; align-items:baseline; justify-content:space-between;">
+                  <span style="font-size:1.75rem; font-weight:800; color:#0B132B;">${state.builders.length}</span>
+                  <span class="badge badge-green">Enrolled</span>
+                </div>
+              </div>
+
+              <div class="portal-card" style="padding:1.25rem; border-top:4px solid #06B6D4;">
+                <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748B;">Faculty Instructors</div>
+                <div style="margin-top:0.45rem; display:flex; align-items:baseline; justify-content:space-between;">
+                  <span style="font-size:1.75rem; font-weight:800; color:#0B132B;">5</span>
+                  <span class="badge badge-cyan">Verified Mentors</span>
+                </div>
+              </div>
+
+              <div class="portal-card" style="padding:1.25rem; border-top:4px solid #06B6D4;">
+                <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748B;">Learning Departments</div>
+                <div style="margin-top:0.45rem; display:flex; align-items:baseline; justify-content:space-between;">
+                  <span style="font-size:1.75rem; font-weight:800; color:#0B132B;">${state.departments.length}</span>
+                  <span class="badge badge-navy">Web3 &amp; AI Tracks</span>
+                </div>
+              </div>
+
+              <div class="portal-card" style="padding:1.25rem; border-top:4px solid #F59E0B;">
+                <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748B;">Cohort Avg Mastery</div>
+                <div style="margin-top:0.45rem; display:flex; align-items:baseline; justify-content:space-between;">
+                  <span style="font-size:1.75rem; font-weight:800; color:#0B132B;">${avgScore}%</span>
+                  <span class="badge badge-gold">On Track</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cohort Control Bar -->
+            <div class="portal-card" style="padding:1.1rem 1.35rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; background:#FFFFFF;">
+              <div>
+                <div style="font-size:0.92rem; font-weight:800; color:#0B132B;">Active Academy Cohort Switcher</div>
+                <div style="font-size:0.78rem; color:#64748B;">Select the active cohort session displayed across Admin, Instructor, and Builder portals.</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                <select onchange="changeActiveCohort(this.value)" class="form-select" style="width:auto; min-width:210px; font-weight:700;">
+                  <option value="Cohort 4 — Q4 2026" ${state.activeCohort === 'Cohort 4 — Q4 2026' ? 'selected' : ''}>Cohort 4 — Q4 2026 (Current)</option>
+                  <option value="Cohort 3 — Q3 2026" ${state.activeCohort === 'Cohort 3 — Q3 2026' ? 'selected' : ''}>Cohort 3 — Q3 2026 (Alumni)</option>
+                  <option value="Cohort 5 — Q1 2027" ${state.activeCohort === 'Cohort 5 — Q1 2027' ? 'selected' : ''}>Cohort 5 — Q1 2027 (Upcoming)</option>
+                </select>
+                <button onclick="openEnrollBuilderModal()" class="btn btn-cyan">+ Enroll New Builder</button>
+              </div>
+            </div>
+
+            <!-- Admin Sub-Tabs -->
+            <div class="portal-card">
+              <div style="display:flex; flex-wrap:wrap; gap:0.4rem; padding:0.75rem 1.25rem 0; background:#F8FAFC; border-bottom:1px solid #E2E8F0;">
+                <button onclick="setAdminTab('builders')" style="padding:0.65rem 1rem; font-size:0.85rem; font-weight:700; border:none; border-bottom:3px solid ${state.adminTab === 'builders' ? '#06B6D4' : 'transparent'}; background:${state.adminTab === 'builders' ? '#FFFFFF' : 'transparent'}; color:${state.adminTab === 'builders' ? '#0B132B' : '#64748B'}; border-radius:8px 8px 0 0; cursor:pointer;">
+                  Enrolled Builders (${state.builders.length})
+                </button>
+                <button onclick="setAdminTab('departments')" style="padding:0.65rem 1rem; font-size:0.85rem; font-weight:700; border:none; border-bottom:3px solid ${state.adminTab === 'departments' ? '#06B6D4' : 'transparent'}; background:${state.adminTab === 'departments' ? '#FFFFFF' : 'transparent'}; color:${state.adminTab === 'departments' ? '#0B132B' : '#64748B'}; border-radius:8px 8px 0 0; cursor:pointer;">
+                  Learning Departments (${state.departments.length})
+                </button>
+                <button onclick="setAdminTab('assessments')" style="padding:0.65rem 1rem; font-size:0.85rem; font-weight:700; border:none; border-bottom:3px solid ${state.adminTab === 'assessments' ? '#06B6D4' : 'transparent'}; background:${state.adminTab === 'assessments' ? '#FFFFFF' : 'transparent'}; color:${state.adminTab === 'assessments' ? '#0B132B' : '#64748B'}; border-radius:8px 8px 0 0; cursor:pointer; display:inline-flex; align-items:center; gap:0.45rem;">
+                  <span>Project Evaluations &amp; Publishing</span>
+                  ${pendingCount > 0 ? `<span class="badge badge-gold">${pendingCount} Pending</span>` : ''}
+                </button>
+              </div>
+
+              <!-- TAB 1: BUILDERS DIRECTORY -->
+              ${state.adminTab === 'builders' ? `
+                <div style="padding:1.35rem;">
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Builder ID</th>
+                          <th>Full Name</th>
+                          <th>Primary Department</th>
+                          <th>EVM Wallet</th>
+                          <th>Clearance</th>
+                          <th>Attendance</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${state.builders.map(b => {
+                          const dept = state.departments.find(d => d.id === b.primaryDeptId);
+                          return `
+                            <tr>
+                              <td class="font-mono" style="font-weight:700; color:#0E7490; font-size:0.8rem;">${b.id}</td>
+                              <td>
+                                <div style="font-weight:700; color:#0B132B;">${b.name}</div>
+                                <div style="font-size:0.75rem; color:#64748B;">${b.email}</div>
+                              </td>
+                              <td><span class="badge badge-cyan">${dept ? dept.name : b.primaryDeptId}</span></td>
+                              <td class="font-mono" style="font-size:0.78rem; color:#475569;">${b.walletHandle}</td>
+                              <td><span class="badge ${b.tuitionStatus === 'Cleared' ? 'badge-green' : 'badge-gold'}">${b.tuitionStatus}</span></td>
+                              <td style="font-weight:700; color:#0B132B;">${b.attendanceRate}%</td>
+                            </tr>
+                          `;
+                        }).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ` : ''}
+
+              <!-- TAB 2: LEARNING DEPARTMENTS -->
+              ${state.adminTab === 'departments' ? `
+                <div style="padding:1.35rem;" class="grid-2">
+                  ${state.departments.map(d => {
+                    const enrolled = state.assessments.filter(a => a.deptId === d.id).length;
+                    return `
+                      <div style="border:1px solid #E2E8F0; border-radius:12px; padding:1.15rem; background:#F8FAFC;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                          <span class="font-mono badge badge-navy">${d.code}</span>
+                          <span class="badge badge-cyan">${enrolled} Active Assessments</span>
+                        </div>
+                        <h4 style="margin:0.6rem 0 0.35rem; font-size:1.05rem; font-weight:800; color:#0B132B;">${d.name}</h4>
+                        <p style="margin:0; font-size:0.82rem; color:#475569; line-height:1.5;">${d.summary}</p>
+                        <div style="margin-top:0.85rem; padding-top:0.65rem; border-top:1px solid #E2E8F0; display:flex; justify-content:space-between; font-size:0.76rem; color:#334155;">
+                          <span>Lead Instructor: <strong>${d.leadInstructor}</strong></span>
+                          <span>Curriculum: <strong>${d.modulesCount} Modules</strong></span>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
+
+              <!-- TAB 3: ASSESSMENTS APPROVAL & PUBLISHING -->
+              ${state.adminTab === 'assessments' ? `
+                <div style="padding:1.35rem; display:flex; flex-direction:column; gap:1rem;">
+                  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+                    <div>
+                      <h4 style="margin:0; font-size:1rem; font-weight:800; color:#0B132B;">Instructor-Submitted Project Evaluations</h4>
+                      <p style="margin:0.2rem 0 0; font-size:0.8rem; color:#64748B;">Publishing evaluations immediately unlocks them on the Builder Transcript &amp; Certificate.</p>
+                    </div>
+                    <button onclick="publishAllPendingAssessments()" class="btn btn-gold">
+                      Approve &amp; Publish All Pending
+                    </button>
+                  </div>
+
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Builder</th>
+                          <th>Department</th>
+                          <th>Quiz (20)</th>
+                          <th>Lab (20)</th>
+                          <th>Capstone (60)</th>
+                          <th>Total</th>
+                          <th>Status</th>
+                          <th style="text-align:right;">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${state.assessments.map(a => {
+                          const builder = state.builders.find(b => b.id === a.builderId);
+                          const dept = state.departments.find(d => d.id === a.deptId);
+                          const total = a.quiz + a.lab + a.capstone;
+                          const gm = getGradeMeta(total);
+                          return `
+                            <tr>
+                              <td style="font-weight:700; color:#0B132B;">${builder ? builder.name : a.builderId}</td>
+                              <td style="font-size:0.8rem; color:#334155;">${dept ? dept.name : a.deptId}</td>
+                              <td class="font-mono">${a.quiz}</td>
+                              <td class="font-mono">${a.lab}</td>
+                              <td class="font-mono">${a.capstone}</td>
+                              <td class="font-mono" style="font-weight:800; color:#0B132B;">${total}% <span class="badge ${gm.badge}">${gm.grade}</span></td>
+                              <td><span class="badge ${a.status === 'Published' ? 'badge-green' : 'badge-gold'}">${a.status}</span></td>
+                              <td style="text-align:right;">
+                                <button onclick="toggleAssessmentPublish('${a.id}')" class="btn ${a.status === 'Published' ? 'btn-outline' : 'btn-cyan'}" style="padding:0.35rem 0.75rem; font-size:0.75rem;">
+                                  ${a.status === 'Published' ? 'Unpublish' : 'Approve & Publish'}
+                                </button>
+                              </td>
+                            </tr>
+                          `;
+                        }).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </main>
+        </div>
+      `;
+    }
+
+    // ============================================================================
+    // 3. INSTRUCTORS DASHBOARD (Live Grading Table & Submit to Admin)
+    // ============================================================================
+    function selectInstructorDept(deptId) {
+      state.selectedInstructorCourseId = deptId;
+      saveState();
+      render();
+    }
+
+    function updateInstructorScore(asmId, field, rawVal, maxVal) {
+      const target = state.assessments.find(a => a.id === asmId);
+      if (!target) return;
+      let val = parseInt(rawVal, 10);
+      if (isNaN(val) || val < 0) val = 0;
+      if (val > maxVal) val = maxVal;
+      target[field] = val;
+      saveState();
+      render();
+    }
+
+    function submitCohortGradesToAdmin(deptId) {
+      const dept = state.departments.find(d => d.id === deptId);
+      let count = 0;
+      state.assessments.forEach(a => {
+        if (a.deptId === deptId) {
+          a.status = 'Submitted';
+          count++;
+        }
+      });
+      saveState();
+      showToast(`Submitted ${count} evaluation(s) for ${dept ? dept.name : deptId} to Academy Admin for publishing!`);
+      render();
+    }
+
+    function renderInstructorDashboard() {
+      const assignedDepts = state.departments.filter(d => d.instructorId === 'WML/INS/014');
+      const activeDept = assignedDepts.find(d => d.id === state.selectedInstructorCourseId) || assignedDepts[0];
+      const deptRecords = state.assessments.filter(a => a.deptId === activeDept.id);
+
+      // Compute ranks
+      const sortedScores = [...deptRecords]
+        .map(a => a.quiz + a.lab + a.capstone)
+        .sort((x, y) => y - x);
+
+      const cohortAvg = deptRecords.length
+        ? (deptRecords.reduce((s, a) => s + a.quiz + a.lab + a.capstone, 0) / deptRecords.length).toFixed(1)
+        : '0.0';
+
+      return `
+        <div style="min-height:100vh; display:flex; flex-direction:column;">
+          ${renderDashboardTopbar('INSTRUCTOR PORTAL', 'Engr. Korede Balogun', 'WML/INS/014')}
+
+          <main class="container animate-fade" style="flex:1; padding-top:1.75rem; padding-bottom:3rem; display:flex; flex-direction:column; gap:1.5rem;">
+            <!-- Assigned Department Cohorts Selector -->
+            <div class="grid-3">
+              ${assignedDepts.map(d => {
+                const selected = d.id === activeDept.id;
+                const count = state.assessments.filter(a => a.deptId === d.id).length;
+                return `
+                  <button onclick="selectInstructorDept('${d.id}')" class="portal-card" style="text-align:left; padding:1.25rem; cursor:pointer; border:${selected ? '2px solid #06B6D4' : '1px solid #E2E8F0'}; background:${selected ? '#FFFFFF' : '#F8FAFC'};">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <span class="font-mono badge ${selected ? 'badge-cyan' : 'badge-navy'}">${d.code}</span>
+                      <span style="font-size:0.75rem; font-weight:700; color:${selected ? '#0E7490' : '#64748B'};">${selected ? 'Active Cohort Sheet' : 'Switch Cohort'}</span>
+                    </div>
+                    <h3 style="margin:0.7rem 0 0.25rem; font-size:1.05rem; font-weight:800; color:#0B132B;">${d.name}</h3>
+                    <div style="font-size:0.78rem; color:#64748B;">${state.activeCohort} &bull; ${count} Builders</div>
+                  </button>
+                `;
+              }).join('')}
+
+              <div style="background:#0B132B; color:#FFFFFF; border-radius:14px; padding:1.25rem; border-bottom:4px solid #F59E0B; display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                  <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#22D3EE;">Department Cohort Average</div>
+                  <div style="margin-top:0.4rem; font-size:2rem; font-weight:800;">${cohortAvg}%</div>
+                </div>
+                <div style="font-size:0.76rem; color:#CBD5E1;">
+                  Edit scores below &amp; submit to Academy Admin for official certificate publishing.
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Grading Table -->
+            <div class="portal-card">
+              <div style="height:5px; background:linear-gradient(90deg, #06B6D4, #F59E0B);"></div>
+              <div style="padding:1.35rem; border-bottom:1px solid #E2E8F0; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem;">
+                <div>
+                  <h2 style="margin:0; font-size:1.15rem; font-weight:800; color:#0B132B;">
+                    Project &amp; Module Evaluation Sheet &mdash; ${activeDept.name}
+                  </h2>
+                  <p style="margin:0.25rem 0 0; font-size:0.8rem; color:#64748B;">
+                    Enter <strong>Module Quizzes (20%)</strong>, <strong>Practical Lab (20%)</strong>, and <strong>Capstone Build (60%)</strong>. Totals &amp; ranks calculate automatically.
+                  </p>
+                </div>
+                <button onclick="submitCohortGradesToAdmin('${activeDept.id}')" class="btn btn-cyan">
+                  Save &amp; Submit to Admin
+                </button>
+              </div>
+
+              <div class="table-wrap" style="border:none; border-radius:0;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Builder ID</th>
+                      <th>Builder Name</th>
+                      <th style="text-align:center;">Module Quizzes (20%)</th>
+                      <th style="text-align:center;">Practical Lab (20%)</th>
+                      <th style="text-align:center;">Capstone Build (60%)</th>
+                      <th style="text-align:center;">Total (100%)</th>
+                      <th style="text-align:center;">Grade</th>
+                      <th style="text-align:center;">Cohort Rank</th>
+                      <th>Status / Remark</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${deptRecords.map(a => {
+                      const builder = state.builders.find(b => b.id === a.builderId);
+                      const total = a.quiz + a.lab + a.capstone;
+                      const gm = getGradeMeta(total);
+                      const rank = getOrdinal(sortedScores.indexOf(total) + 1);
+                      return `
+                        <tr>
+                          <td class="font-mono" style="font-size:0.78rem; font-weight:700; color:#475569;">${a.builderId}</td>
+                          <td style="font-weight:700; color:#0B132B;">${builder ? builder.name : a.builderId}</td>
+                          <td style="text-align:center;">
+                            <input type="number" min="0" max="20" value="${a.quiz}" onchange="updateInstructorScore('${a.id}', 'quiz', this.value, 20)" class="score-input" />
+                          </td>
+                          <td style="text-align:center;">
+                            <input type="number" min="0" max="20" value="${a.lab}" onchange="updateInstructorScore('${a.id}', 'lab', this.value, 20)" class="score-input" />
+                          </td>
+                          <td style="text-align:center;">
+                            <input type="number" min="0" max="60" value="${a.capstone}" onchange="updateInstructorScore('${a.id}', 'capstone', this.value, 60)" class="score-input" />
+                          </td>
+                          <td class="font-mono" style="text-align:center; font-size:1rem; font-weight:800; color:#0B132B;">${total}%</td>
+                          <td style="text-align:center;"><span class="badge ${gm.badge}">${gm.grade}</span></td>
+                          <td style="text-align:center; font-weight:800; color:#0E7490;">${rank}</td>
+                          <td>
+                            <div style="font-size:0.78rem; font-weight:700; color:#0B132B;">${gm.remark}</div>
+                            <div style="font-size:0.7rem; color:${a.status === 'Published' ? '#166534' : '#92400E'};">${a.status}</div>
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </main>
+        </div>
+      `;
+    }
+
+    // ============================================================================
+    // 4. STUDENTS / BUILDERS PORTAL
+    // ============================================================================
+    function selectBuilderProfile(builderId) {
+      state.selectedBuilderId = builderId;
+      saveState();
+      render();
+    }
+
+    function renderBuilderDashboard() {
+      const demoBuilders = state.builders.slice(0, 3);
+      const activeBuilder = state.builders.find(b => b.id === state.selectedBuilderId) || state.builders[0];
+      const publishedAssessments = state.assessments.filter(
+        a => a.builderId === activeBuilder.id && a.status === 'Published'
+      );
+
+      const cumulativeAvg = publishedAssessments.length
+        ? (publishedAssessments.reduce((sum, a) => sum + a.quiz + a.lab + a.capstone, 0) / publishedAssessments.length).toFixed(1)
+        : '0.0';
+      const gradeMeta = getGradeMeta(Number(cumulativeAvg));
+
+      return `
+        <div style="min-height:100vh; display:flex; flex-direction:column;">
+          ${renderDashboardTopbar('BUILDER PORTAL', activeBuilder.name, activeBuilder.id)}
+
+          <main class="container animate-fade" style="flex:1; padding-top:1.75rem; padding-bottom:3rem; display:flex; flex-direction:column; gap:1.5rem;">
+            <!-- Demo Builder Profile Switcher & View Tabs -->
+            <div class="portal-card" style="padding:1.1rem 1.35rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+                <span style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:#64748B; margin-right:0.25rem;">Demo Builder Profile:</span>
+                ${demoBuilders.map(b => {
+                  const active = b.id === activeBuilder.id;
+                  return `
+                    <button onclick="selectBuilderProfile('${b.id}')" class="btn" style="padding:0.45rem 0.85rem; font-size:0.8rem; background:${active ? '#0B132B' : '#F1F5F9'}; color:${active ? '#FFFFFF' : '#334155'}; border:${active ? '1px solid #06B6D4' : '1px solid #CBD5E1'};">
+                      <span>${b.name}</span>
+                      <span class="font-mono" style="font-size:0.7rem; color:${active ? '#22D3EE' : '#64748B'};">${b.id}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div style="display:flex; gap:0.5rem;">
+                <button onclick="setBuilderTab('transcript')" class="btn ${state.builderTab === 'transcript' ? 'btn-cyan' : 'btn-outline'}" style="padding:0.45rem 0.9rem; font-size:0.8rem;">
+                  Transcript &amp; Certificate
+                </button>
+                <button onclick="setBuilderTab('announcements')" class="btn ${state.builderTab === 'announcements' ? 'btn-cyan' : 'btn-outline'}" style="padding:0.45rem 0.9rem; font-size:0.8rem;">
+                  Clearance &amp; Announcements
+                </button>
+              </div>
+            </div>
+
+            <!-- Builder KPI Summary Cards -->
+            <div class="grid-4">
+              <div class="portal-card" style="padding:1.2rem; border-top:4px solid #06B6D4;">
+                <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748B;">Cumulative Mastery</div>
+                <div style="margin-top:0.45rem; display:flex; align-items:baseline; gap:0.5rem;">
+                  <span style="font-size:1.75rem; font-weight:800; color:#0B132B;">${cumulativeAvg}%</span>
+                  <span class="badge ${gradeMeta.badge}">Grade ${gradeMeta.grade}</span>
+                </div>
+              </div>
+
+              <div class="portal-card" style="padding:1.2rem; border-top:4px solid #06B6D4;">
+                <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748B;">Published Tracks</div>
+                <div style="margin-top:0.45rem; display:flex; align-items:baseline; justify-content:space-between;">
+                  <span style="font-size:1.75rem; font-weight:800; color:#0B132B;">${publishedAssessments.length}</span>
+                  <span class="badge badge-cyan">Verified</span>
+                </div>
+              </div>
+
+              <div class="portal-card" style="padding:1.2rem; border-top:4px solid #10B981;">
+                <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748B;">Cohort Attendance</div>
+                <div style="margin-top:0.45rem; display:flex; align-items:baseline; justify-content:space-between;">
+                  <span style="font-size:1.75rem; font-weight:800; color:#0B132B;">${activeBuilder.attendanceRate}%</span>
+                  <span class="badge badge-green">Live Labs</span>
+                </div>
+              </div>
+
+              <div class="portal-card" style="padding:1.2rem; border-top:4px solid #F59E0B;">
+                <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748B;">Cohort Access Clearance</div>
+                <div style="margin-top:0.45rem; display:flex; align-items:baseline; justify-content:space-between;">
+                  <span style="font-size:1.35rem; font-weight:800; color:#0B132B;">${activeBuilder.tuitionStatus}</span>
+                  <span class="badge badge-gold">Active</span>
+                </div>
+              </div>
+            </div>
+
+            ${state.builderTab === 'transcript' ? `
+              <!-- Live Assessment Transcript & Certificate Card -->
+              <div class="portal-card">
+                <div class="hero-banner" style="padding:1.35rem 1.5rem; color:#FFFFFF; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+                  <div style="display:flex; align-items:center; gap:0.95rem;">
+                    ${getAcademyEmblemSVG(58)}
+                    <div>
+                      <h2 style="margin:0; font-size:1.15rem; font-weight:800; letter-spacing:0.04em;">WEB3 MONEY LAB ACADEMY</h2>
+                      <p style="margin:0.15rem 0 0; font-size:0.74rem; color:#22D3EE; font-weight:600;">
+                        Learn Web3. Master AI. Build Your Digital Future.
+                      </p>
+                      <p style="margin:0.2rem 0 0; font-size:0.75rem; color:#CBD5E1;">
+                        Official Builder Assessment Transcript &bull; ${activeBuilder.cohort}
+                      </p>
+                    </div>
+                  </div>
+                  <button onclick="openCertificateModal('${activeBuilder.id}')" class="btn btn-gold">
+                    Preview &amp; Print Official Certificate
+                  </button>
+                </div>
+
+                <div class="table-wrap" style="border:none; border-radius:0;">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Learning Department / Track</th>
+                        <th style="text-align:center;">Module Quizzes (20%)</th>
+                        <th style="text-align:center;">Practical Lab (20%)</th>
+                        <th style="text-align:center;">Capstone Build (60%)</th>
+                        <th style="text-align:center;">Total (100%)</th>
+                        <th style="text-align:center;">Grade</th>
+                        <th>Evaluation Remark</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${publishedAssessments.length === 0 ? `
+                        <tr>
+                          <td colspan="7" style="text-align:center; padding:2rem; color:#64748B;">
+                            No published evaluations yet for this builder. Ask Academy Admin to publish submitted evaluations.
+                          </td>
+                        </tr>
+                      ` : publishedAssessments.map(a => {
+                        const dept = state.departments.find(d => d.id === a.deptId);
+                        const total = a.quiz + a.lab + a.capstone;
+                        const gm = getGradeMeta(total);
+                        return `
+                          <tr>
+                            <td>
+                              <div style="font-weight:800; color:#0B132B;">${dept ? dept.name : a.deptId}</div>
+                              <div class="font-mono" style="font-size:0.72rem; color:#0E7490;">${dept ? dept.code : ''}</div>
+                            </td>
+                            <td class="font-mono" style="text-align:center;">${a.quiz}</td>
+                            <td class="font-mono" style="text-align:center;">${a.lab}</td>
+                            <td class="font-mono" style="text-align:center;">${a.capstone}</td>
+                            <td class="font-mono" style="text-align:center; font-weight:800; font-size:1rem; color:#0B132B;">${total}%</td>
+                            <td style="text-align:center;"><span class="badge ${gm.badge}">${gm.grade}</span></td>
+                            <td style="font-weight:600; color:#334155;">${gm.remark}</td>
+                          </tr>
+                        `;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ` : `
+              <!-- Clearance & Academy Announcements Feed -->
+              <div class="grid-3">
+                <div style="grid-column: span 2; display:flex; flex-direction:column; gap:1rem;">
+                  <h3 style="margin:0; font-size:1.1rem; font-weight:800; color:#0B132B;">Official Academy Announcements</h3>
+                  ${state.announcements.map(n => `
+                    <div class="portal-card" style="padding:1.25rem; border-left:4px solid #06B6D4;">
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.45rem;">
+                        <span class="badge badge-cyan">${n.tag}</span>
+                        <span style="font-size:0.75rem; color:#64748B;">${n.date}</span>
+                      </div>
+                      <h4 style="margin:0; font-size:1rem; font-weight:800; color:#0B132B;">${n.title}</h4>
+                      <p style="margin:0.45rem 0 0; font-size:0.85rem; color:#475569; line-height:1.55;">${n.body}</p>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div class="portal-card" style="padding:1.35rem; height:fit-content;">
+                  <h3 style="margin:0 0 0.85rem; font-size:1.05rem; font-weight:800; color:#0B132B;">Cohort Access &amp; Wallet Pass</h3>
+                  <div style="padding:1rem; border-radius:10px; background:#ECFEFF; border:1px solid #A5F3FC;">
+                    <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#0E7490;">Builder Access Status</div>
+                    <div style="margin-top:0.25rem; font-size:1.25rem; font-weight:800; color:#0B132B;">${activeBuilder.tuitionStatus} &amp; Verified</div>
+                    <div class="font-mono" style="margin-top:0.35rem; font-size:0.75rem; color:#475569;">Wallet: ${activeBuilder.walletHandle}</div>
+                  </div>
+                  <div style="margin-top:1rem; font-size:0.8rem; color:#475569; display:flex; flex-direction:column; gap:0.5rem;">
+                    <div style="display:flex; justify-content:space-between;"><span>Cohort Seat:</span><strong>${activeBuilder.cohort}</strong></div>
+                    <div style="display:flex; justify-content:space-between;"><span>AI Lab Sandbox:</span><strong style="color:#166534;">Active</strong></div>
+                    <div style="display:flex; justify-content:space-between;"><span>Certificate Minting:</span><strong style="color:#0E7490;">${gradeMeta.eligible ? 'Eligible' : 'In Progress'}</strong></div>
+                  </div>
+                </div>
+              </div>
+            `}
+          </main>
+        </div>
+      `;
+    }
+
+    // ============================================================================
+    // MAIN RENDER ROUTER
+    // ============================================================================
+    function render() {
+      const app = document.getElementById('app');
+      if (!app) return;
+
+      if (state.view === 'admin') {
+        app.innerHTML = renderAdminDashboard();
+      } else if (state.view === 'instructor') {
+        app.innerHTML = renderInstructorDashboard();
+      } else if (state.view === 'builder') {
+        app.innerHTML = renderBuilderDashboard();
+      } else {
+        app.innerHTML = renderLanding();
+      }
+
+      // Show desktop user details on >=640px
+      if (window.innerWidth >= 640) {
+        document.querySelectorAll('.sm-show').forEach(el => { el.style.display = 'block'; });
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      document.querySelectorAll('.sm-show').forEach(el => {
+        el.style.display = window.innerWidth >= 640 ? 'block' : 'none';
+      });
+    });
+
+    window.addEventListener('DOMContentLoaded', render);
+  </script>
+</body>
+</html>

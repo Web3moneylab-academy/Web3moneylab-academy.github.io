@@ -40,9 +40,9 @@
           ${notice ? `<div role="status" style="margin:1rem 0;padding:.8rem;border-radius:9px;background:#ECFEFF;color:#155E75;">${esc(notice)}</div>` : ""}
           <div id="academy-staff-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:1.5rem 0;"></div>
           <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0;">
-            <button class="btn btn-cyan" data-staff-tab="courses">Courses</button>
+            <button class="btn btn-cyan" data-staff-tab="courses">My courses</button>
             <button class="btn btn-outline" data-staff-tab="students">Students</button>
-            <button class="btn btn-outline" data-staff-tab="create">Create course</button>
+            ${role === "admin" ? '<button class="btn btn-outline" data-staff-tab="instructors">Instructors</button><button class="btn btn-outline" data-staff-tab="create">Create course</button>' : ''}
           </div>
           <div id="academy-staff-panel"><p style="color:#64748B;">Loading academy records…</p></div>
         </section>
@@ -81,7 +81,8 @@
       tabs.forEach(b => b.className = b === button ? "btn btn-cyan" : "btn btn-outline");
       if (button.dataset.staffTab === "courses") showCourses();
       if (button.dataset.staffTab === "students") showStudents();
-      if (button.dataset.staffTab === "create") showCreateCourse();
+      if (button.dataset.staffTab === "instructors" && role === "admin") showInstructors();
+      if (button.dataset.staffTab === "create" && role === "admin") showCreateCourse();
     }));
 
     function showCourses() {
@@ -214,6 +215,71 @@
       if (!rows.length) { table.textContent = "No enrolled student profiles were found."; return; }
       table.innerHTML = '<div class="table-wrap"><table class="data-table"><thead><tr><th>Student</th><th>Registered email</th><th>Enrolled course</th><th>Enrolment date</th><th>Learning progress</th><th>Status</th></tr></thead><tbody>' + rows.join("") + '</tbody></table></div>' +
         (emailsResult.error ? '<p style="font-size:.82rem;color:#92400E;margin-top:.7rem;">Student emails could not be retrieved. Check the staff email lookup function and refresh.</p>' : '');
+    }
+
+
+    async function showInstructors() {
+      panel.innerHTML = '<h2 style="color:#0B132B;">Instructor management</h2><p style="color:#64748B;">Promote a registered student account, then assign the instructor to specific courses. Instructors can access only courses assigned to them.</p><div id="academy-instructor-manager">Loading accounts…</div>';
+      const target = document.getElementById("academy-instructor-manager");
+      const [profilesResult, assignmentsResult] = await Promise.all([
+        academyAuthClient.from("profiles").select("id,full_name,role,created_at").order("created_at", { ascending: false }),
+        academyAuthClient.from("course_instructors").select("course_id,instructor_id,assigned_at")
+      ]);
+      if (profilesResult.error || assignmentsResult.error) {
+        target.innerHTML = '<p style="color:#991B1B;">Could not load instructor records: ' + esc((profilesResult.error || assignmentsResult.error).message) + '</p>';
+        return;
+      }
+      const people = profilesResult.data || [];
+      const assignments = assignmentsResult.data || [];
+      const students = people.filter(p => p.role === "student");
+      const instructors = people.filter(p => p.role === "instructor");
+      target.innerHTML = `
+        <section style="border:1px solid #E2E8F0;border-radius:11px;padding:1rem;margin:1rem 0;">
+          <h3 style="margin-top:0;color:#0B132B;">Registered students</h3>
+          ${students.length ? students.map(p => `<div style="display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.65rem 0;border-top:1px solid #F1F5F9;"><span>${esc(p.full_name || "Student")}</span><button class="btn btn-outline" data-promote-instructor="${esc(p.id)}">Make instructor</button></div>`).join("") : '<p>No student accounts available to promote.</p>'}
+        </section>
+        <section style="border:1px solid #E2E8F0;border-radius:11px;padding:1rem;margin:1rem 0;">
+          <h3 style="margin-top:0;color:#0B132B;">Instructors and course assignments</h3>
+          ${instructors.length ? instructors.map(person => {
+            const assigned = assignments.filter(a => a.instructor_id === person.id);
+            return `<article style="padding:.8rem 0;border-top:1px solid #F1F5F9;">
+              <strong>${esc(person.full_name || "Instructor")}</strong>
+              <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.65rem 0;">
+                <select class="form-input" style="max-width:300px;" data-course-for-instructor="${esc(person.id)}"><option value="">Choose course to assign</option>${courseRows.map(c => `<option value="${esc(c.id)}">${esc(c.title)}</option>`).join("")}</select>
+                <button class="btn btn-cyan" data-assign-course="${esc(person.id)}">Assign course</button>
+                <button class="btn btn-outline" data-demote-instructor="${esc(person.id)}">Return to student</button>
+              </div>
+              <div style="font-size:.85rem;color:#475569;">${assigned.length ? assigned.map(a => { const c = courseRows.find(x => x.id === a.course_id); return `<span style="display:inline-block;margin:.2rem .35rem .2rem 0;padding:.3rem .5rem;background:#F1F5F9;border-radius:7px;">${esc(c?.title || "Course")} <button type="button" data-unassign-course="${esc(person.id)}" data-unassign-id="${esc(a.course_id)}" aria-label="Remove course assignment" style="border:0;background:transparent;cursor:pointer;color:#991B1B;">×</button></span>`; }).join("") : 'No courses assigned yet.'}</div>
+            </article>`;
+          }).join("") : '<p>No instructor accounts yet. Promote a registered student above.</p>'}
+        </section>`;
+
+      target.querySelectorAll("[data-promote-instructor]").forEach(button => button.addEventListener("click", async () => {
+        button.disabled = true;
+        const { error } = await academyAuthClient.rpc("academy_admin_set_instructor", { p_user_id: button.dataset.promoteInstructor, p_make_instructor: true });
+        if (error) { alert("Could not promote account: " + error.message); button.disabled = false; return; }
+        await showInstructors();
+      }));
+      target.querySelectorAll("[data-demote-instructor]").forEach(button => button.addEventListener("click", async () => {
+        if (!confirm("Return this instructor to the Student role and remove all course assignments?")) return;
+        button.disabled = true;
+        const { error } = await academyAuthClient.rpc("academy_admin_set_instructor", { p_user_id: button.dataset.demoteInstructor, p_make_instructor: false });
+        if (error) { alert("Could not update role: " + error.message); button.disabled = false; return; }
+        await showInstructors();
+      }));
+      target.querySelectorAll("[data-assign-course]").forEach(button => button.addEventListener("click", async () => {
+        const select = target.querySelector(`[data-course-for-instructor="${button.dataset.assignCourse}"]`);
+        if (!select || !select.value) { alert("Choose a course first."); return; }
+        button.disabled = true;
+        const { error } = await academyAuthClient.rpc("academy_admin_assign_instructor", { p_course_id: select.value, p_instructor_id: button.dataset.assignCourse, p_assign: true });
+        if (error) { alert("Could not assign course: " + error.message); button.disabled = false; return; }
+        await showInstructors();
+      }));
+      target.querySelectorAll("[data-unassign-course]").forEach(button => button.addEventListener("click", async () => {
+        const { error } = await academyAuthClient.rpc("academy_admin_assign_instructor", { p_course_id: button.dataset.unassignId, p_instructor_id: button.dataset.unassignCourse, p_assign: false });
+        if (error) { alert("Could not remove assignment: " + error.message); return; }
+        await showInstructors();
+      }));
     }
 
     function showCreateCourse() {

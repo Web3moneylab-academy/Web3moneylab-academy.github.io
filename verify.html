@@ -46,11 +46,13 @@
         const certificate = Array.isArray(data) ? data[0] : data;
         if (!certificate || certificate.is_valid !== true) {
           result.className = 'result invalid';
+          result.style.display = 'block';
           result.textContent = 'No matching certificate was found. Please check the ID and try again.';
           return;
         }
         const date = certificate.issued_at ? new Date(certificate.issued_at).toLocaleDateString(undefined, {year:'numeric',month:'long',day:'numeric'}) : 'Not available';
         result.className = 'result valid';
+        result.style.display = 'block';
         result.innerHTML = '<strong>✓ Certificate verified</strong><p>This certificate matches an official record in the Web3 Money Lab Academy database.</p>' +
           '<div class="details">' +
           '<div class="detail"><small>Student</small>' + escapeHtml(certificate.student_name) + '</div>' +
@@ -60,6 +62,7 @@
           '</div>';
       } catch (error) {
         result.className = 'result invalid';
+        result.style.display = 'block';
         result.textContent = 'Verification error: ' + (error && error.message ? error.message : String(error)) + (error && error.code ? ' (Code: ' + error.code + ')' : '');
         console.error('Certificate verification error:', error);
       } finally {

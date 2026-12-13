@@ -152,18 +152,68 @@
       }));
     }
 
-    function showStudents() {
-      panel.innerHTML = '<h2 style="color:#0B132B;">Student enrolments</h2><div id="academy-student-table">Loading student records…</div>';
-      const ids = [...new Set(enrollmentRows.map(e => e.student_id))];
+    async function showStudents() {
+      panel.innerHTML = '<h2 style="color:#0B132B;">Enrolled students</h2><div id="academy-student-table">Loading student records and learning progress…</div>';
+      const ids = [...new Set(enrollmentRows.filter(e => e.student_id).map(e => e.student_id))];
       const table = document.getElementById("academy-student-table");
       if (!ids.length) { table.textContent = "No student enrolments yet."; return; }
-      academyAuthClient.from("profiles").select("id,full_name,role,created_at").in("id", ids)
-        .then(({ data, error }) => {
-          if (error) { table.textContent = "Could not load student profiles: " + error.message; return; }
-          table.innerHTML = '<div class="table-wrap"><table class="data-table"><thead><tr><th>Student</th><th>Role</th><th>Enrolments</th><th>Joined</th></tr></thead><tbody>' +
-            (data || []).map(p => `<tr><td>${esc(p.full_name || "Student")}</td><td>${esc(p.role)}</td><td>${enrollmentRows.filter(e => e.student_id === p.id).length}</td><td>${p.created_at ? new Date(p.created_at).toLocaleDateString() : "—"}</td></tr>`).join("") +
-            '</tbody></table></div>';
-        });
+
+      const [profilesResult, emailsResult, progressResult, modulesResult, lessonsResult] = await Promise.all([
+        academyAuthClient.from("profiles").select("id,full_name,role,created_at").in("id", ids),
+        academyAuthClient.rpc("academy_staff_student_emails", { p_student_ids: ids }),
+        academyAuthClient.from("lesson_progress").select("student_id,lesson_id,completed_at").in("student_id", ids),
+        academyAuthClient.from("course_modules").select("id,course_id"),
+        academyAuthClient.from("lessons").select("id,module_id,is_published")
+      ]);
+
+      const requiredError = profilesResult.error || progressResult.error || modulesResult.error || lessonsResult.error;
+      if (requiredError) {
+        table.innerHTML = '<p style="color:#991B1B;">Could not load student records: ' + esc(requiredError.message) + '</p>';
+        return;
+      }
+
+      const profiles = profilesResult.data || [];
+      const emailById = new Map((emailsResult.data || []).map(item => [item.id, item.email]));
+      const moduleCourse = new Map((modulesResult.data || []).map(item => [item.id, item.course_id]));
+      const lessonCourse = new Map();
+      const publishedLessonsByCourse = new Map();
+      for (const lesson of (lessonsResult.data || [])) {
+        const courseId = moduleCourse.get(lesson.module_id);
+        if (!courseId || !lesson.is_published) continue;
+        lessonCourse.set(lesson.id, courseId);
+        publishedLessonsByCourse.set(courseId, (publishedLessonsByCourse.get(courseId) || 0) + 1);
+      }
+
+      const completedByStudentCourse = new Map();
+      for (const progress of (progressResult.data || [])) {
+        const courseId = lessonCourse.get(progress.lesson_id);
+        if (!courseId || !progress.completed_at) continue;
+        const key = progress.student_id + ":" + courseId;
+        completedByStudentCourse.set(key, (completedByStudentCourse.get(key) || 0) + 1);
+      }
+
+      const profileById = new Map(profiles.map(profile => [profile.id, profile]));
+      const rows = [];
+      for (const enrollment of enrollmentRows) {
+        const student = profileById.get(enrollment.student_id);
+        if (!student || student.role !== "student") continue;
+        const course = courseRows.find(item => item.id === enrollment.course_id);
+        const total = publishedLessonsByCourse.get(enrollment.course_id) || 0;
+        const completed = Math.min(total, completedByStudentCourse.get(student.id + ":" + enrollment.course_id) || 0);
+        const percent = total ? Math.round((completed / total) * 100) : 0;
+        rows.push(`<tr>
+          <td><strong>${esc(student.full_name || "Student")}</strong></td>
+          <td>${esc(emailById.get(student.id) || (emailsResult.error ? "Email lookup unavailable" : "Not available"))}</td>
+          <td>${esc(course?.title || "Course unavailable")}</td>
+          <td>${enrollment.enrolled_at ? new Date(enrollment.enrolled_at).toLocaleDateString() : "—"}</td>
+          <td>${total ? `${completed} / ${total} lessons (${percent}%)` : "No published lessons"}</td>
+          <td>${esc(enrollment.status || "—")}</td>
+        </tr>`);
+      }
+
+      if (!rows.length) { table.textContent = "No enrolled student profiles were found."; return; }
+      table.innerHTML = '<div class="table-wrap"><table class="data-table"><thead><tr><th>Student</th><th>Registered email</th><th>Enrolled course</th><th>Enrolment date</th><th>Learning progress</th><th>Status</th></tr></thead><tbody>' + rows.join("") + '</tbody></table></div>' +
+        (emailsResult.error ? '<p style="font-size:.82rem;color:#92400E;margin-top:.7rem;">Student emails could not be retrieved. Check the staff email lookup function and refresh.</p>' : '');
     }
 
     function showCreateCourse() {

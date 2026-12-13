@@ -189,6 +189,8 @@
 
   function certificateCardHtml(certificate) {
     const issued = certificate.issued_at ? new Date(certificate.issued_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : "";
+    const verificationUrl = window.location.origin + "/verify.html?id=" + encodeURIComponent(certificate.certificate_number);
+    const qrImageUrl = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&format=png&data=" + encodeURIComponent(verificationUrl);
     return '<section id="academy-certificate" style="margin-top:1.6rem;padding:clamp(1.2rem,4vw,2.2rem);border:5px double #B08D37;border-radius:12px;background:#FFFEF7;text-align:center;color:#172554;">' +
       '<div style="font-size:.78rem;letter-spacing:.18em;color:#92752B;font-weight:700;">WEB3 MONEY LAB ACADEMY</div>' +
       '<div style="font-size:2rem;margin:.7rem 0;color:#B08D37;">✦</div>' +
@@ -199,6 +201,10 @@
       '<div style="font-size:1.08rem;font-weight:700;margin:.4rem 0 1rem;color:#0B132B;">' + academyEscape(certificate.course_title) + '</div>' +
       '<p style="font-size:.85rem;color:#475569;">Issued ' + academyEscape(issued) + '</p>' +
       '<p style="font-size:.76rem;color:#64748B;">Certificate ID: ' + academyEscape(certificate.certificate_number) + '</p>' +
+      '<div style="margin:1.2rem auto .3rem;display:flex;flex-direction:column;align-items:center;gap:.45rem;">' +
+      '<img src="' + qrImageUrl + '" alt="QR code to verify this certificate" width="180" height="180" loading="eager" style="width:180px;height:180px;border:8px solid #fff;outline:1px solid #E2E8F0;border-radius:8px;" />' +
+      '<strong style="font-size:.82rem;color:#172554;">SCAN TO VERIFY CERTIFICATE</strong>' +
+      '<a href="' + academyEscape(verificationUrl) + '" target="_blank" rel="noopener noreferrer" style="font-size:.7rem;color:#0E7490;overflow-wrap:anywhere;">Verify this certificate online</a></div>' +
       '<button id="academy-print-certificate" class="btn btn-cyan" style="margin-top:1rem;">Print / Save as PDF</button></section>';
   }
 

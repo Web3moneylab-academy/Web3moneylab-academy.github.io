@@ -1759,5 +1759,171 @@
 
     window.addEventListener('DOMContentLoaded', render);
   </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Supabase public client configuration. The publishable key is designed for browser use.
+    // Never place a service_role or secret key in this file.
+    const ACADEMY_SUPABASE_URL = 'https://heskjuyksoaexcovbotl.supabase.co';
+    const ACADEMY_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_eq3PN1MTRqtQ4b656zBLTA_xajNc-FC';
+    const academyAuthClient = window.supabase.createClient(
+      ACADEMY_SUPABASE_URL,
+      ACADEMY_SUPABASE_PUBLISHABLE_KEY,
+      { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }
+    );
+
+    const academyEscape = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({
+      '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+    }[ch]));
+
+    function showStudentAuth(mode='login', message='', isError=false) {
+      const root = document.getElementById('modal-root');
+      const isRegister = mode === 'register';
+      const isReset = mode === 'reset';
+      root.innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target === this) closeModal()">
+          <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="student-auth-title">
+            <div style="height:5px;background:linear-gradient(90deg,#06B6D4,#F59E0B);"></div>
+            <div style="padding:1.5rem;">
+              <span class="badge badge-cyan">STUDENT PORTAL</span>
+              <h3 id="student-auth-title" style="margin:.8rem 0 .4rem;color:#0B132B;">${isReset ? 'Reset your password' : isRegister ? 'Create your student account' : 'Student sign in'}</h3>
+              <p style="color:#475569;font-size:.88rem;line-height:1.55;margin:.3rem 0 1rem;">${isReset ? 'Enter your account email and we will send a secure password-reset link.' : isRegister ? 'Register with your name and email. Your account will receive the Student role automatically.' : 'Sign in with the email and password you registered with.'}</p>
+              <form id="academy-student-auth-form" style="display:grid;gap:.8rem;">
+                ${isRegister ? `<label style="font-size:.8rem;font-weight:700;color:#334155;">Full name<input name="full_name" required autocomplete="name" minlength="2" style="display:block;width:100%;padding:.8rem;margin-top:.3rem;border:1px solid #CBD5E1;border-radius:9px;font:inherit;"></label>` : ''}
+                <label style="font-size:.8rem;font-weight:700;color:#334155;">Email address<input name="email" type="email" required autocomplete="email" style="display:block;width:100%;padding:.8rem;margin-top:.3rem;border:1px solid #CBD5E1;border-radius:9px;font:inherit;"></label>
+                ${isReset ? '' : `<label style="font-size:.8rem;font-weight:700;color:#334155;">Password<input name="password" type="password" required minlength="8" autocomplete="${isRegister ? 'new-password' : 'current-password'}" style="display:block;width:100%;padding:.8rem;margin-top:.3rem;border:1px solid #CBD5E1;border-radius:9px;font:inherit;"><span style="display:block;margin-top:.25rem;color:#64748B;font-size:.72rem;">Use at least 8 characters.</span></label>`}
+                <div id="academy-auth-message" role="status" style="${message ? '' : 'display:none;'}padding:.75rem;border-radius:8px;background:${isError ? '#FEF2F2' : '#ECFEFF'};color:${isError ? '#991B1B' : '#155E75'};font-size:.8rem;line-height:1.5;">${academyEscape(message)}</div>
+                <button id="academy-auth-submit" type="submit" class="btn btn-cyan" style="width:100%;">${isReset ? 'Send reset link' : isRegister ? 'Create student account' : 'Sign in'}</button>
+              </form>
+              <div style="display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;margin-top:1rem;font-size:.8rem;">
+                ${isReset ? `<a href="#" onclick="showStudentAuth('login');return false;" style="color:#0E7490;font-weight:700;">Back to sign in</a>` : isRegister ? `<a href="#" onclick="showStudentAuth('login');return false;" style="color:#0E7490;font-weight:700;">Already registered? Sign in</a>` : `<a href="#" onclick="showStudentAuth('register');return false;" style="color:#0E7490;font-weight:700;">Create account</a><a href="#" onclick="showStudentAuth('reset');return false;" style="color:#0E7490;font-weight:700;">Forgot password?</a>`}
+              </div>
+              <button onclick="closeModal()" class="btn" style="width:100%;margin-top:1rem;background:#F1F5F9;color:#334155;">Close</button>
+            </div>
+          </div>
+        </div>`;
+      const form = document.getElementById('academy-student-auth-form');
+      if (!form) return;
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const submit = document.getElementById('academy-auth-submit');
+        const messageBox = document.getElementById('academy-auth-message');
+        const values = Object.fromEntries(new FormData(form).entries());
+        submit.disabled = true;
+        submit.textContent = 'Please wait…';
+        messageBox.style.display = 'none';
+        try {
+          let result;
+          if (isRegister) {
+            result = await academyAuthClient.auth.signUp({
+              email: values.email.trim(),
+              password: values.password,
+              options: {
+                data: { full_name: values.full_name.trim() },
+                emailRedirectTo: window.location.origin + window.location.pathname
+              }
+            });
+            if (result.error) throw result.error;
+            if (result.data.session) {
+              await showStudentAccount(result.data.user);
+              return;
+            }
+            showStudentAuth('login', 'Registration received. Check your email for the confirmation link, then return here to sign in.');
+            return;
+          } else if (isReset) {
+            result = await academyAuthClient.auth.resetPasswordForEmail(values.email.trim(), {
+              redirectTo: window.location.origin + window.location.pathname
+            });
+            if (result.error) throw result.error;
+            showStudentAuth('login', 'If an account exists for that email, a password-reset link has been sent. Check your inbox.');
+            return;
+          } else {
+            result = await academyAuthClient.auth.signInWithPassword({ email: values.email.trim(), password: values.password });
+            if (result.error) throw result.error;
+            await showStudentAccount(result.data.user);
+            return;
+          }
+        } catch (error) {
+          messageBox.textContent = error.message || 'We could not complete that request. Please try again.';
+          messageBox.style.display = 'block';
+          messageBox.style.background = '#FEF2F2';
+          messageBox.style.color = '#991B1B';
+        } finally {
+          if (document.getElementById('academy-auth-submit')) {
+            submit.disabled = false;
+            submit.textContent = isReset ? 'Send reset link' : isRegister ? 'Create student account' : 'Sign in';
+          }
+        }
+      });
+    }
+
+    async function showStudentAccount(user) {
+      closeModal();
+      const app = document.getElementById('app');
+      let profile = null;
+      const { data, error } = await academyAuthClient.from('profiles')
+        .select('full_name, role').eq('id', user.id).single();
+      if (!error) profile = data;
+      const name = profile?.full_name || user.user_metadata?.full_name || 'Student';
+      const role = profile?.role || 'student';
+      app.innerHTML = `
+        <main style="width:min(900px,calc(100% - 2rem));margin:4rem auto;">
+          <section class="portal-card" style="padding:clamp(1.4rem,4vw,2.5rem);">
+            <span class="badge badge-cyan">STUDENT ACCOUNT</span>
+            <h1 style="color:#0B132B;margin:.9rem 0 .4rem;">Welcome, ${academyEscape(name)}</h1>
+            <p style="color:#475569;line-height:1.6;">You are signed in to Web3 Money Lab Academy.</p>
+            <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:1rem;margin:1.2rem 0;display:grid;gap:.55rem;">
+              <div><strong>Email:</strong> ${academyEscape(user.email)}</div>
+              <div><strong>Account type:</strong> ${academyEscape(role === 'student' ? 'Student' : role)}</div>
+              <div><strong>Account status:</strong> Signed in</div>
+            </div>
+            <p style="font-size:.86rem;color:#64748B;line-height:1.6;">Your secure account is active. Course enrolments, lessons, progress tracking and certificates will be connected in the next Academy build stage.</p>
+            <button id="academy-student-signout" class="btn btn-cyan" style="margin-top:.6rem;">Sign out</button>
+            <a href="/" style="display:inline-block;margin-left:1rem;color:#0E7490;font-weight:700;font-size:.85rem;">Academy home</a>
+          </section>
+        </main>`;
+      document.getElementById('academy-student-signout').addEventListener('click', async () => {
+        const { error: signOutError } = await academyAuthClient.auth.signOut();
+        if (signOutError) { alert(signOutError.message); return; }
+        state.view = 'landing';
+        render();
+      });
+    }
+
+    const originalOpenLoginModal = window.openLoginModal;
+    window.openLoginModal = function(role) {
+      if (role === 'builder') { showStudentAuth('login'); return; }
+      if (typeof originalOpenLoginModal === 'function') originalOpenLoginModal(role);
+    };
+
+    academyAuthClient.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        showStudentAuth('update-password');
+      }
+    });
+
+    // Handle password recovery mode and authenticated refreshes.
+    const originalShowStudentAuth = showStudentAuth;
+    showStudentAuth = function(mode='login', message='', isError=false) {
+      if (mode !== 'update-password') return originalShowStudentAuth(mode, message, isError);
+      const root = document.getElementById('modal-root');
+      root.innerHTML = `<div class="modal-backdrop"><div class="modal-box" role="dialog" aria-modal="true"><div style="padding:1.5rem;"><h3 style="color:#0B132B;">Choose a new password</h3><form id="academy-new-password-form" style="display:grid;gap:.8rem;"><label>New password<input name="password" type="password" minlength="8" required style="display:block;width:100%;padding:.8rem;margin-top:.3rem;border:1px solid #CBD5E1;border-radius:9px;"></label><div id="academy-new-password-message" role="status" style="font-size:.8rem;"></div><button class="btn btn-cyan" type="submit">Update password</button></form></div></div></div>`;
+      document.getElementById('academy-new-password-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const password = new FormData(event.currentTarget).get('password');
+        const { error } = await academyAuthClient.auth.updateUser({ password });
+        const box = document.getElementById('academy-new-password-message');
+        if (error) { box.textContent = error.message; box.style.color = '#991B1B'; return; }
+        const { data: { user } } = await academyAuthClient.auth.getUser();
+        await showStudentAccount(user);
+      });
+    };
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const { data: { session } } = await academyAuthClient.auth.getSession();
+      if (session?.user) await showStudentAccount(session.user);
+    });
+  </script>
+
 </body>
 </html>

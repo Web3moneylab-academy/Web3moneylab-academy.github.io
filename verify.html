@@ -60,7 +60,7 @@
           '</div>';
       } catch (error) {
         result.className = 'result invalid';
-        result.textContent = 'Verification is temporarily unavailable. Please try again later.';
+        result.textContent = 'Verification error: ' + (error && error.message ? error.message : String(error)) + (error && error.code ? ' (Code: ' + error.code + ')' : '');
         console.error('Certificate verification error:', error);
       } finally {
         button.disabled = false;

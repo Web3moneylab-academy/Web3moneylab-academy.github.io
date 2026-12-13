@@ -1,0 +1,189 @@
+/* Web3 Money Lab Academy — Stage 4 staff dashboard.
+   Load after academy-learning.js. Uses the existing Supabase browser client. */
+(function () {
+  if (typeof academyAuthClient === "undefined" || typeof academyEscape !== "function") {
+    console.error("Academy admin dashboard: Supabase client is unavailable.");
+    return;
+  }
+
+  const previousStudentAccount = window.showStudentAccount;
+  const esc = academyEscape;
+  const app = () => document.getElementById("app");
+
+  window.showStudentAccount = async function (user) {
+    closeModal();
+    const { data: profile, error } = await academyAuthClient.from("profiles")
+      .select("full_name, role").eq("id", user.id).single();
+    if (error) {
+      app().innerHTML = '<main style="max-width:760px;margin:3rem auto;padding:1.5rem;background:#fff;border-radius:14px;"><h2>Account access check failed</h2><p>' + esc(error.message) + '</p></main>';
+      return;
+    }
+    const role = profile?.role || "student";
+    if (role === "admin" || role === "instructor") {
+      await renderStaffDashboard(user, profile.full_name || user.user_metadata?.full_name || "Staff", role);
+      return;
+    }
+    if (typeof previousStudentAccount === "function") return previousStudentAccount(user);
+    app().innerHTML = '<main style="padding:2rem;">Student portal is unavailable. Please refresh.</main>';
+  };
+
+  async function renderStaffDashboard(user, name, role, notice = "") {
+    app().innerHTML = `
+      <main style="width:min(1180px,calc(100% - 2rem));margin:2rem auto 4rem;">
+        <section class="portal-card" style="padding:clamp(1rem,3vw,2rem);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+            <div><span class="badge badge-gold">${role.toUpperCase()} WORKSPACE</span>
+              <h1 style="color:#0B132B;margin:.7rem 0 .2rem;">Welcome, ${esc(name)}</h1>
+              <p style="color:#64748B;margin:0;">${esc(user.email)} · Academy staff</p></div>
+            <button id="academy-staff-signout" class="btn btn-navy">Sign out</button>
+          </div>
+          ${notice ? `<div role="status" style="margin:1rem 0;padding:.8rem;border-radius:9px;background:#ECFEFF;color:#155E75;">${esc(notice)}</div>` : ""}
+          <div id="academy-staff-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:1.5rem 0;"></div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0;">
+            <button class="btn btn-cyan" data-staff-tab="courses">Courses</button>
+            <button class="btn btn-outline" data-staff-tab="students">Students</button>
+            <button class="btn btn-outline" data-staff-tab="create">Create course</button>
+          </div>
+          <div id="academy-staff-panel"><p style="color:#64748B;">Loading academy records…</p></div>
+        </section>
+      </main>`;
+
+    document.getElementById("academy-staff-signout").addEventListener("click", async () => {
+      const { error: signoutError } = await academyAuthClient.auth.signOut();
+      if (signoutError) { alert(signoutError.message); return; }
+      state.view = "landing";
+      render();
+    });
+
+    const [courses, enrollments, lessons] = await Promise.all([
+      academyAuthClient.from("courses").select("id,title,slug,description,status,created_at").order("created_at", { ascending: false }),
+      academyAuthClient.from("enrollments").select("id,course_id,student_id,status,enrolled_at"),
+      academyAuthClient.from("lessons").select("id,is_published")
+    ]);
+    const loadError = courses.error || enrollments.error || lessons.error;
+    if (loadError) {
+      document.getElementById("academy-staff-panel").innerHTML = '<p style="color:#991B1B;">Could not load dashboard data: ' + esc(loadError.message) + '</p>';
+      return;
+    }
+    const courseRows = courses.data || [];
+    const enrollmentRows = enrollments.data || [];
+    const lessonRows = lessons.data || [];
+    document.getElementById("academy-staff-stats").innerHTML = [
+      ["Courses", courseRows.length],
+      ["Student enrolments", enrollmentRows.length],
+      ["Published lessons", lessonRows.filter(x => x.is_published).length],
+      ["Active enrolments", enrollmentRows.filter(x => x.status === "active").length]
+    ].map(([label, value]) => `<div style="padding:1rem;border:1px solid #E2E8F0;border-radius:11px;background:#F8FAFC;"><div style="font-size:.78rem;color:#64748B;">${label}</div><strong style="display:block;font-size:1.7rem;color:#0B132B;margin-top:.25rem;">${value}</strong></div>`).join("");
+
+    const panel = document.getElementById("academy-staff-panel");
+    const tabs = document.querySelectorAll("[data-staff-tab]");
+    tabs.forEach(button => button.addEventListener("click", () => {
+      tabs.forEach(b => b.className = b === button ? "btn btn-cyan" : "btn btn-outline");
+      if (button.dataset.staffTab === "courses") showCourses();
+      if (button.dataset.staffTab === "students") showStudents();
+      if (button.dataset.staffTab === "create") showCreateCourse();
+    }));
+
+    function showCourses() {
+      panel.innerHTML = '<h2 style="color:#0B132B;">Course management</h2>' +
+        (courseRows.length ? courseRows.map(course => {
+          const count = enrollmentRows.filter(e => e.course_id === course.id).length;
+          return `<article style="border:1px solid #E2E8F0;border-radius:11px;padding:1rem;margin:.8rem 0;background:#fff;">
+            <div style="display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;align-items:center;">
+              <div><strong style="color:#0B132B;">${esc(course.title)}</strong><div style="font-size:.8rem;color:#64748B;margin-top:.25rem;">${count} enrolment(s) · ${esc(course.status)}</div></div>
+              <button class="btn btn-outline" data-manage-course="${esc(course.id)}">Manage lessons</button>
+            </div><p style="font-size:.86rem;color:#475569;line-height:1.55;">${esc(course.description || "No description")}</p></article>`;
+        }).join("") : '<p>No courses found.</p>');
+      panel.querySelectorAll("[data-manage-course]").forEach(button => button.addEventListener("click", () => showCourseDetail(button.dataset.manageCourse)));
+    }
+
+    async function showCourseDetail(courseId) {
+      const course = courseRows.find(c => c.id === courseId);
+      panel.innerHTML = `<button class="btn btn-outline" id="academy-back-courses">← Courses</button><h2 style="color:#0B132B;">${esc(course?.title || "Course")}</h2><div id="academy-course-editor">Loading modules…</div>`;
+      document.getElementById("academy-back-courses").onclick = showCourses;
+      const editor = document.getElementById("academy-course-editor");
+      const { data: modules, error } = await academyAuthClient.from("course_modules")
+        .select("id,title,description,position").eq("course_id", courseId).order("position");
+      if (error) { editor.textContent = "Could not load modules: " + error.message; return; }
+      editor.innerHTML = (modules || []).map((m, i) => `<section style="border:1px solid #E2E8F0;border-radius:10px;padding:1rem;margin:1rem 0;">
+        <h3 style="margin:0;color:#0B132B;">Module ${i + 1}: ${esc(m.title)}</h3><p style="color:#64748B;font-size:.85rem;">${esc(m.description || "")}</p>
+        <div id="module-lessons-${esc(m.id)}">Loading lessons…</div>
+        <form data-add-lesson="${esc(m.id)}" style="display:grid;gap:.6rem;margin-top:1rem;">
+          <input class="form-input" name="title" placeholder="New lesson title" required>
+          <textarea class="form-input" name="content" rows="4" placeholder="Lesson content and exercise" required></textarea>
+          <input class="form-input" name="duration" type="number" min="1" value="15" placeholder="Duration in minutes">
+          <button class="btn btn-cyan" type="submit">Add lesson</button></form></section>`).join("") +
+        `<form id="academy-add-module" style="border:1px dashed #94A3B8;border-radius:10px;padding:1rem;margin-top:1rem;display:grid;gap:.6rem;">
+          <h3 style="margin:0;color:#0B132B;">Add module</h3><input class="form-input" name="title" placeholder="Module title" required>
+          <input class="form-input" name="description" placeholder="Short module description"><button class="btn btn-cyan" type="submit">Add module</button></form>`;
+
+      for (const module of (modules || [])) {
+        const target = document.getElementById("module-lessons-" + module.id);
+        const { data: rows, error: lessonError } = await academyAuthClient.from("lessons")
+          .select("id,title,duration_minutes,is_published").eq("module_id", module.id).order("position");
+        if (lessonError) { target.textContent = lessonError.message; continue; }
+        target.innerHTML = (rows || []).map(l => `<div style="padding:.55rem 0;border-top:1px solid #F1F5F9;font-size:.86rem;">${esc(l.title)} · ${l.duration_minutes || 0} min · ${l.is_published ? "Published" : "Hidden"}</div>`).join("") || '<p style="font-size:.82rem;color:#64748B;">No lessons yet.</p>';
+      }
+
+      document.getElementById("academy-add-module").addEventListener("submit", async event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const fd = new FormData(form);
+        const title = String(fd.get("title") || "").trim();
+        const description = String(fd.get("description") || "").trim();
+        const { error: insertError } = await academyAuthClient.from("course_modules").insert({
+          course_id: courseId, title, description, position: (modules || []).length + 1
+        });
+        if (insertError) { alert("Could not add module: " + insertError.message); return; }
+        await showCourseDetail(courseId);
+      });
+      editor.querySelectorAll("[data-add-lesson]").forEach(form => form.addEventListener("submit", async event => {
+        event.preventDefault();
+        const f = event.currentTarget;
+        const fd = new FormData(f);
+        const { data: existing } = await academyAuthClient.from("lessons").select("id")
+          .eq("module_id", form.dataset.addLesson);
+        const { error: insertError } = await academyAuthClient.from("lessons").insert({
+          module_id: form.dataset.addLesson, title: String(fd.get("title") || "").trim(), content: String(fd.get("content") || "").trim(),
+          duration_minutes: Number(fd.get("duration")) || 15, position: (existing || []).length + 1, is_published: true
+        });
+        if (insertError) { alert("Could not add lesson: " + insertError.message); return; }
+        await showCourseDetail(courseId);
+      }));
+    }
+
+    function showStudents() {
+      panel.innerHTML = '<h2 style="color:#0B132B;">Student enrolments</h2><div id="academy-student-table">Loading student records…</div>';
+      const ids = [...new Set(enrollmentRows.map(e => e.student_id))];
+      const table = document.getElementById("academy-student-table");
+      if (!ids.length) { table.textContent = "No student enrolments yet."; return; }
+      academyAuthClient.from("profiles").select("id,full_name,role,created_at").in("id", ids)
+        .then(({ data, error }) => {
+          if (error) { table.textContent = "Could not load student profiles: " + error.message; return; }
+          table.innerHTML = '<div class="table-wrap"><table class="data-table"><thead><tr><th>Student</th><th>Role</th><th>Enrolments</th><th>Joined</th></tr></thead><tbody>' +
+            (data || []).map(p => `<tr><td>${esc(p.full_name || "Student")}</td><td>${esc(p.role)}</td><td>${enrollmentRows.filter(e => e.student_id === p.id).length}</td><td>${p.created_at ? new Date(p.created_at).toLocaleDateString() : "—"}</td></tr>`).join("") +
+            '</tbody></table></div>';
+        });
+    }
+
+    function showCreateCourse() {
+      panel.innerHTML = `<h2 style="color:#0B132B;">Create a course</h2><form id="academy-create-course" style="display:grid;gap:.8rem;max-width:680px;">
+        <label>Course title<input class="form-input" name="title" required maxlength="120"></label>
+        <label>Course slug<input class="form-input" name="slug" required pattern="[a-z0-9-]+" placeholder="example-course-name"></label>
+        <label>Description<textarea class="form-input" name="description" rows="4" required></textarea></label>
+        <button class="btn btn-cyan" type="submit">Create and publish course</button></form>`;
+      document.getElementById("academy-create-course").addEventListener("submit", async event => {
+        event.preventDefault();
+        const f = event.currentTarget;
+        const fd = new FormData(f);
+        const { error: insertError } = await academyAuthClient.from("courses").insert({
+          title: String(fd.get("title") || "").trim(), slug: String(fd.get("slug") || "").trim().toLowerCase(),
+          description: String(fd.get("description") || "").trim(), status: "published", created_by: user.id
+        });
+        if (insertError) { alert("Could not create course: " + insertError.message); return; }
+        await renderStaffDashboard(user, name, role, "Course created and published successfully.");
+      });
+    }
+    showCourses();
+  }
+})();

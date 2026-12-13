@@ -116,6 +116,10 @@
     const total = lessons.length;
     const done = lessons.filter(l => completed.has(l.id)).length;
     const percent = total ? Math.round(done / total * 100) : 0;
+    const { data: certificate, error: certificateError } = await academyAuthClient
+      .from("course_certificates")
+      .select("student_name,course_title,certificate_number,issued_at")
+      .eq("student_id", user.id).eq("course_id", courseId).maybeSingle();
 
     content.innerHTML =
       '<span class="badge badge-cyan">YOUR COURSE</span><h1 style="color:#0B132B;margin:.8rem 0 .3rem;">' + academyEscape(course.title) + "</h1>" +
@@ -142,7 +146,32 @@
           }).join("") + "</section>";
       }).join("") +
       (total === 0 ? "<p>No published lessons are available in this course yet.</p>" : "") +
-      '<p style="font-size:.8rem;color:#64748B;margin-top:1.5rem;">Your progress is saved to your student account.</p>';
+      '<p style="font-size:.8rem;color:#64748B;margin-top:1.5rem;">Your progress is saved to your student account.</p>' +
+      (certificateError ? '<p role="status" style="color:#92400E;">Certificate status is temporarily unavailable: ' + academyEscape(certificateError.message) + '</p>' :
+        (certificate ? certificateCardHtml(certificate) :
+          (total > 0 && done === total ?
+            '<section style="margin-top:1.5rem;padding:1.2rem;border:1px solid #A7F3D0;background:#ECFDF5;border-radius:12px;"><h2 style="margin:0 0 .5rem;color:#065F46;">Course completed!</h2><p style="color:#065F46;">You have completed every published lesson. Your certificate is ready to be issued.</p><button id="academy-issue-certificate" class="btn btn-cyan">Get my certificate</button></section>' :
+            '<section style="margin-top:1.5rem;padding:1rem;border:1px solid #E2E8F0;background:#F8FAFC;border-radius:10px;"><strong>Certificate of completion</strong><p style="margin:.4rem 0 0;color:#64748B;font-size:.88rem;">Complete all ' + total + ' published lessons to unlock your certificate.</p></section>')));
+
+    const issueButton = document.getElementById("academy-issue-certificate");
+    if (issueButton) issueButton.addEventListener("click", async () => {
+      issueButton.disabled = true;
+      issueButton.textContent = "Issuing certificate…";
+      const { data, error } = await academyAuthClient.rpc("academy_issue_course_certificate", { p_course_id: courseId });
+      if (error) {
+        issueButton.disabled = false;
+        issueButton.textContent = "Get my certificate";
+        alert("Could not issue certificate: " + error.message);
+        return;
+      }
+      if (!data || !data.length) {
+        alert("The certificate was not returned. Please refresh and try again.");
+        issueButton.disabled = false;
+        issueButton.textContent = "Get my certificate";
+        return;
+      }
+      await openAcademyCourse(user, name, role, courseId);
+    });
 
     content.querySelectorAll("[data-complete-lesson]").forEach(button => {
       button.addEventListener("click", async () => {
@@ -157,4 +186,31 @@
       });
     });
   }
+
+  function certificateCardHtml(certificate) {
+    const issued = certificate.issued_at ? new Date(certificate.issued_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : "";
+    return '<section id="academy-certificate" style="margin-top:1.6rem;padding:clamp(1.2rem,4vw,2.2rem);border:5px double #B08D37;border-radius:12px;background:#FFFEF7;text-align:center;color:#172554;">' +
+      '<div style="font-size:.78rem;letter-spacing:.18em;color:#92752B;font-weight:700;">WEB3 MONEY LAB ACADEMY</div>' +
+      '<div style="font-size:2rem;margin:.7rem 0;color:#B08D37;">✦</div>' +
+      '<h2 style="font-family:Georgia,serif;font-size:clamp(1.5rem,4vw,2.1rem);margin:.2rem 0;color:#172554;">Certificate of Completion</h2>' +
+      '<p style="margin:1rem 0 .3rem;color:#475569;">This certificate is proudly presented to</p>' +
+      '<div style="font-family:Georgia,serif;font-size:clamp(1.35rem,4vw,1.9rem);font-weight:700;margin:.5rem 0;color:#0B132B;">' + academyEscape(certificate.student_name) + '</div>' +
+      '<p style="margin:.5rem 0;color:#475569;">for successfully completing</p>' +
+      '<div style="font-size:1.08rem;font-weight:700;margin:.4rem 0 1rem;color:#0B132B;">' + academyEscape(certificate.course_title) + '</div>' +
+      '<p style="font-size:.85rem;color:#475569;">Issued ' + academyEscape(issued) + '</p>' +
+      '<p style="font-size:.76rem;color:#64748B;">Certificate ID: ' + academyEscape(certificate.certificate_number) + '</p>' +
+      '<button id="academy-print-certificate" class="btn btn-cyan" style="margin-top:1rem;">Print / Save as PDF</button></section>';
+  }
+
+  document.addEventListener("click", function (event) {
+    if (!event.target || event.target.id !== "academy-print-certificate") return;
+    const card = document.getElementById("academy-certificate");
+    if (!card) return;
+    const printWindow = window.open("", "_blank");
+    if (!printWindow) { alert("Please allow pop-ups to print your certificate."); return; }
+    printWindow.document.write('<!doctype html><html><head><title>Web3 Money Lab Academy Certificate</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial,sans-serif;padding:32px;color:#172554}section{max-width:850px;margin:30px auto;padding:55px 35px;border:7px double #B08D37;border-radius:12px;background:#FFFEF7;text-align:center}button{display:none!important}@media print{body{padding:0}section{margin:0 auto;min-height:85vh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}}</style></head><body>' + card.outerHTML + '</body></html>');
+    printWindow.document.close();
+    printWindow.focus();
+    printWindow.print();
+  });
 })();

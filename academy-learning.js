@@ -128,7 +128,7 @@
     let lessons = [];
     if (moduleIds.length) {
       const { data, error } = await academyAuthClient.from("lessons")
-        .select("id,module_id,title,content,duration_minutes,position")
+        .select("id,module_id,title,content,resource_url,duration_minutes,position")
         .in("module_id", moduleIds).eq("is_published", true).order("position");
       if (error) { content.textContent = "Could not load lessons: " + error.message; return; }
       lessons = data || [];
@@ -166,6 +166,7 @@
               lesson.duration_minutes + " min · " + (isDone ? "Completed" : "Not completed") + "</span></div>" +
               '<div style="white-space:pre-wrap;line-height:1.7;font-size:.9rem;margin:.8rem 0;color:#334155;">' +
               academyEscape(lesson.content) + "</div>" +
+              (lesson.resource_url && /^https?:\\/\\//i.test(lesson.resource_url) ? '<a href="' + academyEscape(lesson.resource_url) + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:.2rem 0 .8rem;padding:.65rem .9rem;border:1px solid #CBD5E1;border-radius:8px;color:#0E7490;font-weight:700;text-decoration:none;">Download lesson resource ↗</a>' : "") +
               '<button class="btn ' + (isDone ? "" : "btn-cyan") + '" data-complete-lesson="' + academyEscape(lesson.id) +
               '" ' + (isDone ? 'disabled style="background:#DCFCE7;color:#166534;"' : "") + ">" +
               (isDone ? "Lesson completed" : "Mark lesson complete") + "</button></article>";

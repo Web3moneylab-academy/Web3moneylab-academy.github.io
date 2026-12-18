@@ -162,9 +162,51 @@
       for (const module of (modules || [])) {
         const target = document.getElementById("module-lessons-" + module.id);
         const { data: rows, error: lessonError } = await academyAuthClient.from("lessons")
-          .select("id,title,duration_minutes,is_published").eq("module_id", module.id).order("position");
+          .select("id,title,content,duration_minutes,is_published").eq("module_id", module.id).order("position");
         if (lessonError) { target.textContent = lessonError.message; continue; }
-        target.innerHTML = (rows || []).map(l => `<div style="padding:.55rem 0;border-top:1px solid #F1F5F9;font-size:.86rem;">${esc(l.title)} · ${l.duration_minutes || 0} min · ${l.is_published ? "Published" : "Hidden"}</div>`).join("") || '<p style="font-size:.82rem;color:#64748B;">No lessons yet.</p>';
+        target.innerHTML = (rows || []).map(l => `<div data-lesson-row="${esc(l.id)}" style="padding:.65rem 0;border-top:1px solid #F1F5F9;font-size:.86rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.7rem;flex-wrap:wrap;">
+            <span><strong>${esc(l.title)}</strong> · ${l.duration_minutes || 0} min · ${l.is_published ? "Published" : "Hidden"}</span>
+            <button type="button" class="btn btn-outline" data-edit-lesson="${esc(l.id)}">Edit lesson</button>
+          </div></div>`).join("") || '<p style="font-size:.82rem;color:#64748B;">No lessons yet.</p>';
+        target.querySelectorAll("[data-edit-lesson]").forEach(button => button.addEventListener("click", () => {
+          const lesson = (rows || []).find(item => item.id === button.dataset.editLesson);
+          const row = target.querySelector(`[data-lesson-row="${button.dataset.editLesson}"]`);
+          if (!lesson || !row) return;
+          row.innerHTML = `<form data-save-lesson="${esc(lesson.id)}" style="display:grid;gap:.6rem;">
+            <label>Lesson title<input class="form-input" name="title" required value="${esc(lesson.title || "")}"></label>
+            <label>Lesson content and exercise<textarea class="form-input" name="content" rows="9" required>${esc(lesson.content || "")}</textarea></label>
+            <label>Duration (minutes)<input class="form-input" name="duration" type="number" min="1" required value="${Number(lesson.duration_minutes) || 15}"></label>
+            <p style="margin:0;color:#64748B;font-size:.8rem;">Saving edits will not change this lesson's hidden/published status.</p>
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap;"><button class="btn btn-cyan" type="submit">Save lesson</button><button class="btn btn-outline" type="button" data-cancel-edit>Cancel</button></div>
+            <span role="status" style="font-size:.82rem;"></span>
+          </form>`;
+          const form = row.querySelector("[data-save-lesson]");
+          form.querySelector("[data-cancel-edit]").addEventListener("click", () => showCourseDetail(courseId));
+          form.addEventListener("submit", async event => {
+            event.preventDefault();
+            const fd = new FormData(form);
+            const title = String(fd.get("title") || "").trim();
+            const lessonContent = String(fd.get("content") || "").trim();
+            const duration = Number(fd.get("duration"));
+            const status = form.querySelector('[role="status"]');
+            const save = form.querySelector('button[type="submit"]');
+            if (!title || !lessonContent || !Number.isInteger(duration) || duration < 1) {
+              status.textContent = "Enter a title, lesson content, and a valid duration.";
+              return;
+            }
+            save.disabled = true;
+            const { error: updateError } = await academyAuthClient.from("lessons")
+              .update({ title, content: lessonContent, duration_minutes: duration })
+              .eq("id", lesson.id);
+            if (updateError) {
+              status.textContent = "Could not save lesson: " + updateError.message;
+              save.disabled = false;
+              return;
+            }
+            await showCourseDetail(courseId);
+          });
+        }));
       }
 
       document.getElementById("academy-add-module").addEventListener("submit", async event => {
@@ -187,7 +229,7 @@
           .eq("module_id", form.dataset.addLesson);
         const { error: insertError } = await academyAuthClient.from("lessons").insert({
           module_id: form.dataset.addLesson, title: String(fd.get("title") || "").trim(), content: String(fd.get("content") || "").trim(),
-          duration_minutes: Number(fd.get("duration")) || 15, position: (existing || []).length + 1, is_published: true
+          duration_minutes: Number(fd.get("duration")) || 15, position: (existing || []).length + 1, is_published: course?.status === "published"
         });
         if (insertError) { alert("Could not add lesson: " + insertError.message); return; }
         await showCourseDetail(courseId);

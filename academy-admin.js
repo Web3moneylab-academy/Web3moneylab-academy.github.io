@@ -119,7 +119,7 @@
         if (!Number.isInteger(score) || score < 0 || score > 100 || !feedback) { status.textContent = "Enter a whole-number score from 0 to 100 and feedback."; return; }
         button.disabled = true;
         const { error: saveError } = await academyAuthClient.from("course_project_submissions").update({
-          score, feedback, status: "reviewed", reviewed_by: user.id, reviewed_at: new Date().toISOString()
+          score, feedback, status: "graded", reviewed_by: user.id, reviewed_at: new Date().toISOString()
         }).eq("id", form.dataset.gradeSubmission);
         if (saveError) { status.textContent = "Could not save: " + saveError.message; button.disabled = false; return; }
         status.textContent = "Grade and feedback saved."; status.style.color = "#166534"; button.textContent = "Saved";

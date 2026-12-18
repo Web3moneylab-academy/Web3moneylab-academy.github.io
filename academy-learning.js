@@ -28,6 +28,12 @@
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin:1.5rem 0 .8rem;">' +
       '<h2 style="color:#0B132B;margin:0;font-size:1.25rem;">Available courses</h2>' +
       '<button id="academy-student-signout" class="btn btn-cyan">Sign out</button></div>' +
+      '<aside style="margin:.4rem 0 1.2rem;padding:1rem 1.1rem;border:1px solid #B7D6D2;border-radius:12px;background:#F0FDFA;">' +
+      '<span style="display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.06em;color:#0F766E;">UPCOMING LEARNING OPPORTUNITY</span>' +
+      '<h3 style="color:#0B132B;margin:.45rem 0;font-size:1rem;">Advanced AI &amp; Business Automation</h3>' +
+      '<p style="color:#475569;font-size:.86rem;line-height:1.55;margin:.25rem 0 .8rem;">Explore the planned 8-module programme and practical workbook. This course is still being prepared and is not yet open for enrolment.</p>' +
+      '<a href="https://web3moneylab-academy.github.io/advanced-ai-business-automation-preview.html" target="_blank" rel="noopener noreferrer" style="display:inline-block;color:#0F766E;font-weight:800;text-decoration:underline;">View course preview →</a>' +
+      '</aside>' +
       '<div id="academy-course-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem;">' +
       '<p style="color:#64748B;">Loading courses…</p></div></section></main>';
 

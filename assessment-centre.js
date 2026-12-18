@@ -12,6 +12,10 @@
     if (error) { host.innerHTML = '<p role="alert">Assessments could not load: '+esc(error.message)+'</p>'; return; }
     const { data: rubric } = await academyAuthClient.from("course_project_rubric")
       .select("criterion,weight,guidance,position").eq("course_id",courseId).order("position");
+    if ((!quizzes || quizzes.length === 0) && (!rubric || rubric.length === 0)) {
+      host.innerHTML = "";
+      return;
+    }
     const { data: prior } = await academyAuthClient.from("course_project_submissions")
       .select("id,project_title,project_url,submission_notes,status,score,feedback,submitted_at")
       .eq("course_id",courseId).eq("student_id",user.id).order("submitted_at",{ascending:false}).limit(1);

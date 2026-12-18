@@ -174,15 +174,15 @@
       (total === 0 ? "<p>No published lessons are available in this course yet.</p>" : "") +
       '<div id="academy-assessment-centre"></div>' +
       '<p style="font-size:.8rem;color:#64748B;margin-top:1.5rem;">Your progress is saved to your student account.</p>' +
-      if (typeof window.renderAcademyAssessmentCentre === "function") {
-        window.renderAcademyAssessmentCentre(user, courseId, document.getElementById("academy-assessment-centre"));
-      }
-
       (certificateError ? '<p role="status" style="color:#92400E;">Certificate status is temporarily unavailable: ' + academyEscape(certificateError.message) + '</p>' :
         (certificate ? certificateCardHtml(certificate) :
           (total > 0 && done === total ?
             '<section style="margin-top:1.5rem;padding:1.2rem;border:1px solid #A7F3D0;background:#ECFDF5;border-radius:12px;"><h2 style="margin:0 0 .5rem;color:#065F46;">Course completed!</h2><p style="color:#065F46;">You have completed every published lesson. Your certificate is ready to be issued.</p><button id="academy-issue-certificate" class="btn btn-cyan">Get my certificate</button></section>' :
             '<section style="margin-top:1.5rem;padding:1rem;border:1px solid #E2E8F0;background:#F8FAFC;border-radius:10px;"><strong>Certificate of completion</strong><p style="margin:.4rem 0 0;color:#64748B;font-size:.88rem;">Complete all ' + total + ' published lessons to unlock your certificate.</p></section>')));
+
+    if (typeof window.renderAcademyAssessmentCentre === "function") {
+      window.renderAcademyAssessmentCentre(user, courseId, document.getElementById("academy-assessment-centre"));
+    }
 
     const issueButton = document.getElementById("academy-issue-certificate");
     if (issueButton) issueButton.addEventListener("click", async () => {

@@ -172,7 +172,12 @@
           }).join("") + "</section>";
       }).join("") +
       (total === 0 ? "<p>No published lessons are available in this course yet.</p>" : "") +
+      '<div id="academy-assessment-centre"></div>' +
       '<p style="font-size:.8rem;color:#64748B;margin-top:1.5rem;">Your progress is saved to your student account.</p>' +
+      if (typeof window.renderAcademyAssessmentCentre === "function") {
+        window.renderAcademyAssessmentCentre(user, courseId, document.getElementById("academy-assessment-centre"));
+      }
+
       (certificateError ? '<p role="status" style="color:#92400E;">Certificate status is temporarily unavailable: ' + academyEscape(certificateError.message) + '</p>' :
         (certificate ? certificateCardHtml(certificate) :
           (total > 0 && done === total ?

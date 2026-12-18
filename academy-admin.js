@@ -42,6 +42,7 @@
           <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0;">
             <button class="btn btn-cyan" data-staff-tab="courses">My courses</button>
             <button class="btn btn-outline" data-staff-tab="students">Students</button>
+            <button class="btn btn-outline" data-staff-tab="grading">Project grading</button>
             ${role === "admin" ? '<button class="btn btn-outline" data-staff-tab="instructors">Instructors</button><button class="btn btn-outline" data-staff-tab="create">Create course</button>' : ''}
           </div>
           <div id="academy-staff-panel"><p style="color:#64748B;">Loading academy records…</p></div>
@@ -81,9 +82,49 @@
       tabs.forEach(b => b.className = b === button ? "btn btn-cyan" : "btn btn-outline");
       if (button.dataset.staffTab === "courses") showCourses();
       if (button.dataset.staffTab === "students") showStudents();
+      if (button.dataset.staffTab === "grading") showProjectGrading();
       if (button.dataset.staffTab === "instructors" && role === "admin") showInstructors();
       if (button.dataset.staffTab === "create" && role === "admin") showCreateCourse();
     }));
+
+    async function showProjectGrading() {
+      panel.innerHTML = '<h2 style="color:#0B132B;">Final project grading</h2><p style="color:#64748B;">Review student website submissions for courses assigned to you.</p><div id="academy-project-review-list">Loading submissions…</div>';
+      const target = document.getElementById("academy-project-review-list");
+      const { data: submissions, error } = await academyAuthClient.from("course_project_submissions")
+        .select("id,course_id,student_id,project_title,project_url,submission_notes,status,score,feedback,submitted_at")
+        .order("submitted_at", { ascending: false });
+      if (error) { target.innerHTML = '<p style="color:#991B1B;">Could not load submissions: ' + esc(error.message) + '</p>'; return; }
+      if (!submissions?.length) { target.innerHTML = '<p>No project submissions yet.</p>'; return; }
+      const studentIds = [...new Set(submissions.map(x => x.student_id))];
+      const courseIds = [...new Set(submissions.map(x => x.course_id))];
+      const [profiles, courses] = await Promise.all([
+        academyAuthClient.from("profiles").select("id,full_name").in("id", studentIds),
+        academyAuthClient.from("courses").select("id,title").in("id", courseIds)
+      ]);
+      const names = new Map((profiles.data || []).map(x => [x.id, x.full_name]));
+      const titles = new Map((courses.data || []).map(x => [x.id, x.title]));
+      target.innerHTML = submissions.map(row => '<article style="border:1px solid #E2E8F0;border-radius:11px;padding:1rem;margin:.8rem 0;background:#fff;">' +
+        '<div style="display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;"><strong style="color:#0B132B;">' + esc(row.project_title) + '</strong><span class="badge badge-gold">' + esc(row.status) + '</span></div>' +
+        '<p style="font-size:.82rem;color:#64748B;">' + esc(names.get(row.student_id) || "Student") + ' · ' + esc(titles.get(row.course_id) || "Course") + '</p>' +
+        (row.project_url ? '<p><a href="' + esc(row.project_url) + '" target="_blank" rel="noopener">Open student website</a></p>' : '') +
+        '<p style="white-space:pre-wrap;color:#334155;font-size:.9rem;">' + esc(row.submission_notes) + '</p>' +
+        '<form data-grade-submission="' + esc(row.id) + '" style="display:grid;gap:.6rem;">' +
+        '<label style="font-size:.85rem;font-weight:650;">Final score (0–100)<input class="form-input" name="score" type="number" min="0" max="100" step="1" required value="' + (row.score ?? '') + '"></label>' +
+        '<label style="font-size:.85rem;font-weight:650;">Instructor feedback<textarea class="form-input" name="feedback" rows="3" required>' + esc(row.feedback || '') + '</textarea></label>' +
+        '<button class="btn btn-cyan" type="submit">Save grade and feedback</button><span role="status" style="font-size:.82rem;"></span></form></article>').join("");
+      target.querySelectorAll("[data-grade-submission]").forEach(form => form.addEventListener("submit", async event => {
+        event.preventDefault();
+        const fd = new FormData(form), score = Number(fd.get("score")), feedback = String(fd.get("feedback") || "").trim();
+        const button = form.querySelector("button"), status = form.querySelector('[role="status"]');
+        if (!Number.isInteger(score) || score < 0 || score > 100 || !feedback) { status.textContent = "Enter a whole-number score from 0 to 100 and feedback."; return; }
+        button.disabled = true;
+        const { error: saveError } = await academyAuthClient.from("course_project_submissions").update({
+          score, feedback, status: "reviewed", reviewed_by: user.id, reviewed_at: new Date().toISOString()
+        }).eq("id", form.dataset.gradeSubmission);
+        if (saveError) { status.textContent = "Could not save: " + saveError.message; button.disabled = false; return; }
+        status.textContent = "Grade and feedback saved."; status.style.color = "#166534"; button.textContent = "Saved";
+      }));
+    }
 
     function showCourses() {
       panel.innerHTML = '<h2 style="color:#0B132B;">Course management</h2>' +

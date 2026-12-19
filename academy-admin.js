@@ -43,7 +43,7 @@
             <button class="btn btn-cyan" data-staff-tab="courses">My courses</button>
             <button class="btn btn-outline" data-staff-tab="students">Students</button>
             <button class="btn btn-outline" data-staff-tab="grading">Project grading</button>
-            ${role === "admin" ? '<button class="btn btn-outline" data-staff-tab="instructors">Instructors</button><button class="btn btn-outline" data-staff-tab="create">Create course</button>' : ''}
+            ${role === "admin" ? '<button class="btn btn-outline" data-staff-tab="instructors">Instructors</button><button class="btn btn-outline" data-staff-tab="create">Create course</button><button class="btn btn-outline" data-staff-tab="sandbox">Sandbox payment test</button>' : ''}
           </div>
           <div id="academy-staff-panel"><p style="color:#64748B;">Loading academy records…</p></div>
         </section>
@@ -85,7 +85,65 @@
       if (button.dataset.staffTab === "grading") showProjectGrading();
       if (button.dataset.staffTab === "instructors" && role === "admin") showInstructors();
       if (button.dataset.staffTab === "create" && role === "admin") showCreateCourse();
+      if (button.dataset.staffTab === "sandbox" && role === "admin") showSandboxTest();
     }));
+
+    async function showSandboxTest() {
+      panel.innerHTML = `
+        <h2 style="color:#0B132B;">Monnify Sandbox payment test</h2>
+        <p style="color:#475569;line-height:1.6;">Admin-only test for the draft Freelancing &amp; Digital Business Mastery course. This uses the saved Sandbox configuration and must not enrol a student.</p>
+        <p style="font-size:.9rem;color:#64748B;">Test course price: ₦7,500. The course stays in draft and is not opened to students.</p>
+        <button id="academy-create-sandbox-checkout" class="btn btn-cyan" type="button">Create Sandbox checkout</button>
+        <div id="academy-sandbox-status" role="status" style="margin-top:1rem;"></div>`;
+      const status = document.getElementById("academy-sandbox-status");
+      const pendingReference = sessionStorage.getItem("academy_sandbox_test_reference");
+      if (pendingReference) renderVerifyControl(pendingReference);
+
+      function renderVerifyControl(reference) {
+        status.innerHTML = '<p style="color:#475569;">Pending Sandbox test reference: <strong>' + esc(reference) + '</strong></p><button id="academy-verify-sandbox-payment" class="btn btn-outline" type="button">Verify Sandbox test payment</button><p id="academy-sandbox-verify-result" role="status"></p>';
+        document.getElementById("academy-verify-sandbox-payment").addEventListener("click", async event => {
+          const button = event.currentTarget;
+          const result = document.getElementById("academy-sandbox-verify-result");
+          button.disabled = true;
+          result.textContent = "Checking the transaction with Monnify Sandbox…";
+          const { data, error } = await academyAuthClient.functions.invoke("monnify-payment", {
+            body: { action: "verify_payment", paymentReference: reference }
+          });
+          if (error) {
+            result.textContent = "Verification could not be completed: " + error.message;
+            button.disabled = false;
+            return;
+          }
+          if (data?.paid && data?.sandboxTest === true && data?.enrollmentGranted === false) {
+            result.textContent = "Sandbox payment verified. No course enrolment was granted.";
+            result.style.color = "#166534";
+            sessionStorage.removeItem("academy_sandbox_test_reference");
+            button.textContent = "Verified";
+            return;
+          }
+          result.textContent = data?.paid ? "Payment response received; the test marker needs review." : "Monnify has not confirmed payment yet. You can try verification again.";
+          button.disabled = false;
+        });
+      }
+
+      document.getElementById("academy-create-sandbox-checkout").addEventListener("click", async event => {
+        const button = event.currentTarget;
+        button.disabled = true;
+        status.textContent = "Creating a secure Sandbox checkout…";
+        const { data, error } = await academyAuthClient.functions.invoke("monnify-payment", {
+          body: { action: "create_sandbox_test_checkout" }
+        });
+        if (error || !data?.checkoutUrl || !data?.paymentReference || !data?.sandboxTest) {
+          status.textContent = "Sandbox checkout was not created: " + (error?.message || data?.error || "Unexpected response.");
+          button.disabled = false;
+          return;
+        }
+        sessionStorage.setItem("academy_sandbox_test_reference", data.paymentReference);
+        status.innerHTML = '<p style="color:#166534;">Sandbox checkout created. No enrolment has been granted.</p><p><a class="btn btn-cyan" href="' + esc(data.checkoutUrl) + '" target="_blank" rel="noopener">Open Monnify Sandbox checkout</a></p>';
+        renderVerifyControl(data.paymentReference);
+        button.disabled = false;
+      });
+    }
 
     async function showProjectGrading() {
       panel.innerHTML = '<h2 style="color:#0B132B;">Final project grading</h2><p style="color:#64748B;">Review student website submissions for courses assigned to you.</p><div id="academy-project-review-list">Loading submissions…</div>';

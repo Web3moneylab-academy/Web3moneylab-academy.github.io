@@ -1115,7 +1115,7 @@
                 <div class="section-heading">
                   <span class="badge badge-gold">ACADEMY PORTAL</span>
                   <h2>Portal access</h2>
-                  <p>Dedicated workspaces are planned for academy administrators, instructors and students/builders.</p>
+                  <p>Secure sign-in for administrators, instructors and students, with access controlled by Academy account roles.</p>
                 </div>
                 <div class="portal-access">
                   <article class="access-card">
@@ -1137,7 +1137,7 @@
                     <button class="btn btn-cyan" onclick="openLoginModal('builder')">Student access</button>
                   </article>
                 </div>
-                <div class="setup-note"><strong>Portal setup notice:</strong> Secure account registration and sign-in are not connected yet. These portal buttons currently explain the setup status; no demo passwords or fake authentication are used. Student records, grades and payments will only go live after the secure backend is connected and tested.</div>
+                <p style="margin:1rem 0 0;color:#475569;font-size:.85rem;line-height:1.6;">Staff sign-in is connected to the Academy backend. Instructor and administrator access is verified against each account's assigned role.</p>
               </div>
             </section>
 
@@ -1922,9 +1922,84 @@
       });
     }
 
+    // Staff sign-in uses the same secure Supabase authentication as the live Academy workspace.
+    function showStaffAuth(role, message = '', isError = false) {
+      const root = document.getElementById('modal-root');
+      const roleName = role === 'admin' ? 'Academy administrator' : 'Academy instructor';
+      root.innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target === this) closeModal()">
+          <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="staff-auth-title">
+            <div style="height:5px;background:linear-gradient(90deg,#0F766E,#16A34A);"></div>
+            <div style="padding:1.5rem;">
+              <span class="badge badge-green">SECURE STAFF ACCESS</span>
+              <h3 id="staff-auth-title" style="margin:.8rem 0 .4rem;color:#0B132B;">${roleName} sign in</h3>
+              <p style="color:#475569;font-size:.88rem;line-height:1.55;margin:.3rem 0 1rem;">Sign in with your existing Academy staff account. Access is granted only when your account has the required ${role} role.</p>
+              <form id="academy-staff-auth-form" style="display:grid;gap:.8rem;">
+                <label style="font-size:.8rem;font-weight:700;color:#334155;">Email address<input name="email" type="email" required autocomplete="username" style="display:block;width:100%;padding:.8rem;margin-top:.3rem;border:1px solid #CBD5E1;border-radius:9px;font:inherit;"></label>
+                <label style="font-size:.8rem;font-weight:700;color:#334155;">Password<input name="password" type="password" required autocomplete="current-password" style="display:block;width:100%;padding:.8rem;margin-top:.3rem;border:1px solid #CBD5E1;border-radius:9px;font:inherit;"></label>
+                <div id="academy-staff-auth-message" role="status" style="${message ? '' : 'display:none;'}padding:.75rem;border-radius:8px;background:${isError ? '#FEF2F2' : '#F0FDF4'};color:${isError ? '#991B1B' : '#166534'};font-size:.8rem;line-height:1.5;">${academyEscape(message)}</div>
+                <button id="academy-staff-auth-submit" type="submit" class="btn btn-green" style="width:100%;">Sign in securely</button>
+              </form>
+              <div style="display:flex;justify-content:space-between;gap:.8rem;margin-top:1rem;font-size:.8rem;">
+                <a href="#" id="academy-staff-reset" style="color:#166534;font-weight:700;">Forgot password?</a>
+                <a href="#" id="academy-staff-back" style="color:#475569;font-weight:700;">Close</a>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      document.getElementById('academy-staff-back').addEventListener('click', event => { event.preventDefault(); closeModal(); });
+      document.getElementById('academy-staff-reset').addEventListener('click', async event => {
+        event.preventDefault();
+        const email = document.querySelector('#academy-staff-auth-form [name="email"]').value.trim();
+        if (!email) {
+          showStaffAuth(role, 'Enter your staff email address first, then select Forgot password.', true);
+          return;
+        }
+        const link = event.currentTarget;
+        link.textContent = 'Sending…';
+        const { error } = await academyAuthClient.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin + window.location.pathname
+        });
+        showStaffAuth(role, error ? error.message : 'If an account exists for that email, a password-reset link has been sent. Check your inbox.');
+      });
+      document.getElementById('academy-staff-auth-form').addEventListener('submit', async event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const submit = document.getElementById('academy-staff-auth-submit');
+        const box = document.getElementById('academy-staff-auth-message');
+        const values = Object.fromEntries(new FormData(form).entries());
+        submit.disabled = true;
+        submit.textContent = 'Verifying account…';
+        box.style.display = 'none';
+        try {
+          const { data, error } = await academyAuthClient.auth.signInWithPassword({
+            email: values.email.trim(),
+            password: values.password
+          });
+          if (error) throw error;
+          const { data: profile, error: profileError } = await academyAuthClient
+            .from('profiles').select('role').eq('id', data.user.id).single();
+          if (profileError) throw profileError;
+          if (profile?.role !== role) {
+            await academyAuthClient.auth.signOut();
+            throw new Error('This account does not have ' + roleName.toLowerCase() + ' access. Please use the correct staff account.');
+          }
+          await window.showStudentAccount(data.user);
+        } catch (error) {
+          box.textContent = error.message || 'We could not complete sign-in. Please try again.';
+          box.style.display = 'block';
+          box.style.background = '#FEF2F2';
+          box.style.color = '#991B1B';
+          submit.disabled = false;
+          submit.textContent = 'Sign in securely';
+        }
+      });
+    }
+
     const originalOpenLoginModal = window.openLoginModal;
     window.openLoginModal = function(role) {
       if (role === 'builder') { showStudentAuth('login'); return; }
+      if (role === 'admin' || role === 'instructor') { showStaffAuth(role); return; }
       if (typeof originalOpenLoginModal === 'function') originalOpenLoginModal(role);
     };
 

@@ -235,9 +235,9 @@
     const issued = certificate.issued_at ? new Date(certificate.issued_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : "";
     const verificationUrl = window.location.origin + "/verify.html?id=" + encodeURIComponent(certificate.certificate_number);
     const qrImageUrl = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&format=png&data=" + encodeURIComponent(verificationUrl);
-    return '<section id="academy-certificate" style="margin-top:1.6rem;padding:clamp(1.2rem,4vw,2.2rem);border:5px double #B08D37;border-radius:12px;background:#FFFEF7;text-align:center;color:#172554;">' +
-      '<div style="font-size:.78rem;letter-spacing:.18em;color:#92752B;font-weight:700;">WEB3 MONEY LAB ACADEMY</div>' +
-      '<div style="font-size:2rem;margin:.7rem 0;color:#B08D37;">✦</div>' +
+    return '<section id="academy-certificate" style="margin-top:1.6rem;padding:clamp(1.2rem,4vw,2.2rem);border:5px double #166534;border-radius:12px;background:#FFFEF7;text-align:center;color:#172554;">' +
+      '<div style="font-size:.78rem;letter-spacing:.18em;color:#166534;font-weight:700;">DIGITAL SOLUTIONS ACADEMY</div>' +
+      '<div style="font-size:2rem;margin:.7rem 0;color:#166534;">✦</div>' +
       '<h2 style="font-family:Georgia,serif;font-size:clamp(1.5rem,4vw,2.1rem);margin:.2rem 0;color:#172554;">Certificate of Completion</h2>' +
       '<p style="margin:1rem 0 .3rem;color:#475569;">This certificate is proudly presented to</p>' +
       '<div style="font-family:Georgia,serif;font-size:clamp(1.35rem,4vw,1.9rem);font-weight:700;margin:.5rem 0;color:#0B132B;">' + academyEscape(certificate.student_name) + '</div>' +
@@ -258,7 +258,7 @@
     if (!card) return;
     const printWindow = window.open("", "_blank");
     if (!printWindow) { alert("Please allow pop-ups to print your certificate."); return; }
-    printWindow.document.write('<!doctype html><html><head><title>Web3 Money Lab Academy Certificate</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial,sans-serif;padding:32px;color:#172554}section{max-width:850px;margin:30px auto;padding:55px 35px;border:7px double #B08D37;border-radius:12px;background:#FFFEF7;text-align:center}button{display:none!important}@media print{body{padding:0}section{margin:0 auto;min-height:85vh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}}</style></head><body>' + card.outerHTML + '</body></html>');
+    printWindow.document.write('<!doctype html><html><head><title>Digital Solutions Academy Certificate</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial,sans-serif;padding:32px;color:#172554}section{max-width:850px;margin:30px auto;padding:55px 35px;border:7px double #166534;border-radius:12px;background:#FFFEF7;text-align:center}button{display:none!important}@media print{body{padding:0}section{margin:0 auto;min-height:85vh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}}</style></head><body>' + card.outerHTML + '</body></html>');
     printWindow.document.close();
     printWindow.focus();
     printWindow.print();

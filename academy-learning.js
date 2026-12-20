@@ -21,24 +21,24 @@
     app.innerHTML =
       '<main style="width:min(1050px,calc(100% - 2rem));margin:2.5rem auto 4rem;">' +
       '<section class="portal-card" style="padding:clamp(1.2rem,3vw,2rem);">' +
-      '<span class="badge badge-cyan">STUDENT LEARNING PORTAL</span>' +
+      '<span class="badge badge-green">STUDENT LEARNING PORTAL</span>' +
       '<h1 style="color:#0B132B;margin:.8rem 0 .3rem;">Welcome, ' + academyEscape(name) + '</h1>' +
       '<p style="color:#475569;line-height:1.6;margin:.2rem 0;">' + academyEscape(user.email) + ' · ' + academyEscape(role === "student" ? "Student" : role) + '</p>' +
-      (notice ? '<div role="status" style="padding:.8rem;margin:1rem 0;background:#ECFEFF;border-radius:9px;color:#155E75;">' + academyEscape(notice) + '</div>' : "") +
+      (notice ? '<div role="status" style="padding:.8rem;margin:1rem 0;background:#DCFCE7;border-radius:9px;color:#166534;">' + academyEscape(notice) + '</div>' : "") +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin:1.5rem 0 .8rem;">' +
       '<h2 style="color:#0B132B;margin:0;font-size:1.25rem;">Available courses</h2>' +
-      '<button id="academy-student-signout" class="btn btn-cyan">Sign out</button></div>' +
+      '<button id="academy-student-signout" class="btn btn-green">Sign out</button></div>' +
       '<aside style="margin:.4rem 0 1.2rem;padding:1rem 1.1rem;border:1px solid #B7D6D2;border-radius:12px;background:#F0FDFA;">' +
-      '<span style="display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.06em;color:#0F766E;">UPCOMING LEARNING OPPORTUNITY</span>' +
+      '<span style="display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.06em;color:#166534;">UPCOMING LEARNING OPPORTUNITY</span>' +
       '<h3 style="color:#0B132B;margin:.45rem 0;font-size:1rem;">Advanced AI &amp; Business Automation</h3>' +
       '<p style="color:#475569;font-size:.86rem;line-height:1.55;margin:.25rem 0 .8rem;">Explore the planned 8-module programme and practical workbook. This course is still being prepared and is not yet open for enrolment.</p>' +
-      '<a href="https://web3moneylab-academy.github.io/advanced-ai-business-automation-preview.html" target="_blank" rel="noopener noreferrer" style="display:inline-block;color:#0F766E;font-weight:800;text-decoration:underline;">View course preview →</a>' +
+      '<a href="https://web3moneylab-academy.github.io/advanced-ai-business-automation-preview.html" target="_blank" rel="noopener noreferrer" style="display:inline-block;color:#166534;font-weight:800;text-decoration:underline;">View course preview →</a>' +
       '</aside>' +
       '<aside style="margin:.4rem 0 1rem;padding:1rem 1.1rem;border:1px solid #B7D6D2;border-radius:12px;background:#F0FDFA;">' +
-      '<span style="display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.06em;color:#0F766E;">UPCOMING LEARNING OPPORTUNITY</span>' +
+      '<span style="display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.06em;color:#166534;">UPCOMING LEARNING OPPORTUNITY</span>' +
       '<h3 style="color:#0B132B;margin:.45rem 0;font-size:1rem;">Freelancing &amp; Digital Business Mastery</h3>' +
       '<p style="color:#475569;font-size:.86rem;line-height:1.55;margin:.25rem 0 .8rem;">Explore the planned 8-module programme for building a freelance service and digital business. This course is not yet open for enrolment.</p>' +
-      '<a href="https://web3moneylab-academy.github.io/freelancing-digital-business-mastery-preview.html" target="_blank" rel="noopener noreferrer" style="display:inline-block;color:#0F766E;font-weight:800;text-decoration:underline;">View course preview →</a>' +
+      '<a href="https://web3moneylab-academy.github.io/freelancing-digital-business-mastery-preview.html" target="_blank" rel="noopener noreferrer" style="display:inline-block;color:#166534;font-weight:800;text-decoration:underline;">View course preview →</a>' +
       '</aside>' +
       '<div id="academy-course-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem;">' +
       '<p style="color:#64748B;">Loading courses…</p></div></section></main>';
@@ -69,11 +69,11 @@
     list.innerHTML = courseResult.data.map(course => {
       const isEnrolled = enrolled.has(course.id);
       return '<article style="border:1px solid #E2E8F0;border-radius:13px;padding:1.2rem;background:#fff;display:flex;flex-direction:column;gap:.7rem;">' +
-        '<span class="badge badge-cyan" style="width:max-content;">' + (isEnrolled ? "ENROLLED" : "PUBLISHED COURSE") + "</span>" +
+        '<span class="badge badge-green" style="width:max-content;">' + (isEnrolled ? "ENROLLED" : "PUBLISHED COURSE") + "</span>" +
         '<h3 style="color:#0B132B;margin:0;font-size:1.05rem;">' + academyEscape(course.title) + "</h3>" +
         '<p style="color:#475569;font-size:.87rem;line-height:1.6;margin:0;flex:1;">' + academyEscape(course.description) + "</p>" +
         '<strong style="color:#0B132B;">' + (Number(course.price_ngn || 0) === 0 ? "Free" : "₦" + Number(course.price_ngn).toLocaleString("en-NG")) + "</strong>" +
-        '<button class="btn btn-cyan" data-course-action="' + (isEnrolled ? "open" : "enrol") +
+        '<button class="btn btn-green" data-course-action="' + (isEnrolled ? "open" : "enrol") +
         '" data-course-id="' + academyEscape(course.id) + '">' + (isEnrolled ? "Continue learning" : (Number(course.price_ngn || 0) === 0 ? "Enrol for free" : "Pay and enrol")) + "</button></article>";
     }).join("");
 
@@ -160,7 +160,7 @@
       .eq("student_id", user.id).eq("course_id", courseId).maybeSingle();
 
     content.innerHTML =
-      '<span class="badge badge-cyan">YOUR COURSE</span><h1 style="color:#0B132B;margin:.8rem 0 .3rem;">' + academyEscape(course.title) + "</h1>" +
+      '<span class="badge badge-green">YOUR COURSE</span><h1 style="color:#0B132B;margin:.8rem 0 .3rem;">' + academyEscape(course.title) + "</h1>" +
       '<p style="line-height:1.6;">' + academyEscape(course.description) + "</p>" +
       '<div style="margin:1.2rem 0;padding:1rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;">' +
       '<div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;"><strong>Learning progress</strong><strong>' + done + " of " + total + " lessons · " + percent + "%</strong></div>" +
@@ -178,8 +178,8 @@
               lesson.duration_minutes + " min · " + (isDone ? "Completed" : "Not completed") + "</span></div>" +
               '<div style="white-space:pre-wrap;line-height:1.7;font-size:.9rem;margin:.8rem 0;color:#334155;">' +
               academyEscape(lesson.content) + "</div>" +
-              (lesson.resource_url && /^https?:\/\//i.test(lesson.resource_url) ? '<a href="' + academyEscape(lesson.resource_url) + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:.2rem 0 .8rem;padding:.65rem .9rem;border:1px solid #CBD5E1;border-radius:8px;color:#0E7490;font-weight:700;text-decoration:none;">Download lesson resource ↗</a>' : "") +
-              '<button class="btn ' + (isDone ? "" : "btn-cyan") + '" data-complete-lesson="' + academyEscape(lesson.id) +
+              (lesson.resource_url && /^https?:\/\//i.test(lesson.resource_url) ? '<a href="' + academyEscape(lesson.resource_url) + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:.2rem 0 .8rem;padding:.65rem .9rem;border:1px solid #CBD5E1;border-radius:8px;color:#166534;font-weight:700;text-decoration:none;">Download lesson resource ↗</a>' : "") +
+              '<button class="btn ' + (isDone ? "" : "btn-green") + '" data-complete-lesson="' + academyEscape(lesson.id) +
               '" ' + (isDone ? 'disabled style="background:#DCFCE7;color:#166534;"' : "") + ">" +
               (isDone ? "Lesson completed" : "Mark lesson complete") + "</button></article>";
           }).join("") + "</section>";
@@ -190,7 +190,7 @@
       (certificateError ? '<p role="status" style="color:#92400E;">Certificate status is temporarily unavailable: ' + academyEscape(certificateError.message) + '</p>' :
         (certificate ? certificateCardHtml(certificate) :
           (total > 0 && done === total ?
-            '<section style="margin-top:1.5rem;padding:1.2rem;border:1px solid #A7F3D0;background:#ECFDF5;border-radius:12px;"><h2 style="margin:0 0 .5rem;color:#065F46;">Course completed!</h2><p style="color:#065F46;">You have completed every published lesson. Your certificate is ready to be issued.</p><button id="academy-issue-certificate" class="btn btn-cyan">Get my certificate</button></section>' :
+            '<section style="margin-top:1.5rem;padding:1.2rem;border:1px solid #A7F3D0;background:#ECFDF5;border-radius:12px;"><h2 style="margin:0 0 .5rem;color:#065F46;">Course completed!</h2><p style="color:#065F46;">You have completed every published lesson. Your certificate is ready to be issued.</p><button id="academy-issue-certificate" class="btn btn-green">Get my certificate</button></section>' :
             '<section style="margin-top:1.5rem;padding:1rem;border:1px solid #E2E8F0;background:#F8FAFC;border-radius:10px;"><strong>Certificate of completion</strong><p style="margin:.4rem 0 0;color:#64748B;font-size:.88rem;">Complete all ' + total + ' published lessons to unlock your certificate.</p></section>')));
 
     if (typeof window.renderAcademyAssessmentCentre === "function") {
@@ -248,8 +248,8 @@
       '<div style="margin:1.2rem auto .3rem;display:flex;flex-direction:column;align-items:center;gap:.45rem;">' +
       '<img src="' + qrImageUrl + '" alt="QR code to verify this certificate" width="180" height="180" loading="eager" style="width:180px;height:180px;border:8px solid #fff;outline:1px solid #E2E8F0;border-radius:8px;" />' +
       '<strong style="font-size:.82rem;color:#172554;">SCAN TO VERIFY CERTIFICATE</strong>' +
-      '<a href="' + academyEscape(verificationUrl) + '" target="_blank" rel="noopener noreferrer" style="font-size:.7rem;color:#0E7490;overflow-wrap:anywhere;">Verify this certificate online</a></div>' +
-      '<button id="academy-print-certificate" class="btn btn-cyan" style="margin-top:1rem;">Print / Save as PDF</button></section>';
+      '<a href="' + academyEscape(verificationUrl) + '" target="_blank" rel="noopener noreferrer" style="font-size:.7rem;color:#166534;overflow-wrap:anywhere;">Verify this certificate online</a></div>' +
+      '<button id="academy-print-certificate" class="btn btn-green" style="margin-top:1rem;">Print / Save as PDF</button></section>';
   }
 
   document.addEventListener("click", function (event) {

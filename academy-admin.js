@@ -1,4 +1,4 @@
-/* Web3 Money Lab Academy — Stage 4 staff dashboard.
+/* Digital Solutions Academy — Stage 4 staff dashboard.
    Load after academy-learning.js. Uses the existing Supabase browser client. */
 (function () {
   if (typeof academyAuthClient === "undefined" || typeof academyEscape !== "function") {
@@ -32,15 +32,15 @@
       <main style="width:min(1180px,calc(100% - 2rem));margin:2rem auto 4rem;">
         <section class="portal-card" style="padding:clamp(1rem,3vw,2rem);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
-            <div><span class="badge badge-gold">${role.toUpperCase()} WORKSPACE</span>
+            <div><span class="badge badge-green">${role.toUpperCase()} WORKSPACE</span>
               <h1 style="color:#0B132B;margin:.7rem 0 .2rem;">Welcome, ${esc(name)}</h1>
               <p style="color:#64748B;margin:0;">${esc(user.email)} · Academy staff</p></div>
             <button id="academy-staff-signout" class="btn btn-navy">Sign out</button>
           </div>
-          ${notice ? `<div role="status" style="margin:1rem 0;padding:.8rem;border-radius:9px;background:#ECFEFF;color:#155E75;">${esc(notice)}</div>` : ""}
+          ${notice ? `<div role="status" style="margin:1rem 0;padding:.8rem;border-radius:9px;background:#DCFCE7;color:#166534;">${esc(notice)}</div>` : ""}
           <div id="academy-staff-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:1.5rem 0;"></div>
           <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0;">
-            <button class="btn btn-cyan" data-staff-tab="courses">My courses</button>
+            <button class="btn btn-green" data-staff-tab="courses">My courses</button>
             <button class="btn btn-outline" data-staff-tab="students">Students</button>
             <button class="btn btn-outline" data-staff-tab="grading">Project grading</button>
             ${role === "admin" ? '<button class="btn btn-outline" data-staff-tab="instructors">Instructors</button><button class="btn btn-outline" data-staff-tab="create">Create course</button><button class="btn btn-outline" data-staff-tab="sandbox">Sandbox payment test</button>' : ''}
@@ -79,7 +79,7 @@
     const panel = document.getElementById("academy-staff-panel");
     const tabs = document.querySelectorAll("[data-staff-tab]");
     tabs.forEach(button => button.addEventListener("click", () => {
-      tabs.forEach(b => b.className = b === button ? "btn btn-cyan" : "btn btn-outline");
+      tabs.forEach(b => b.className = b === button ? "btn btn-green" : "btn btn-outline");
       if (button.dataset.staffTab === "courses") showCourses();
       if (button.dataset.staffTab === "students") showStudents();
       if (button.dataset.staffTab === "grading") showProjectGrading();
@@ -93,7 +93,7 @@
         <h2 style="color:#0B132B;">Monnify Sandbox payment test</h2>
         <p style="color:#475569;line-height:1.6;">Admin-only test for the draft Freelancing &amp; Digital Business Mastery course. This uses the saved Sandbox configuration and must not enrol a student.</p>
         <p style="font-size:.9rem;color:#64748B;">Test course price: ₦7,500. The course stays in draft and is not opened to students.</p>
-        <button id="academy-create-sandbox-checkout" class="btn btn-cyan" type="button">Create Sandbox checkout</button>
+        <button id="academy-create-sandbox-checkout" class="btn btn-green" type="button">Create Sandbox checkout</button>
         <div id="academy-sandbox-status" role="status" style="margin-top:1rem;"></div>`;
       const status = document.getElementById("academy-sandbox-status");
       const pendingReference = sessionStorage.getItem("academy_sandbox_test_reference");
@@ -139,7 +139,7 @@
           return;
         }
         sessionStorage.setItem("academy_sandbox_test_reference", data.paymentReference);
-        status.innerHTML = '<p style="color:#166534;">Sandbox checkout created. No enrolment has been granted.</p><p><a class="btn btn-cyan" href="' + esc(data.checkoutUrl) + '" target="_blank" rel="noopener">Open Monnify Sandbox checkout</a></p>';
+        status.innerHTML = '<p style="color:#166534;">Sandbox checkout created. No enrolment has been granted.</p><p><a class="btn btn-green" href="' + esc(data.checkoutUrl) + '" target="_blank" rel="noopener">Open Monnify Sandbox checkout</a></p>';
         renderVerifyControl(data.paymentReference);
         button.disabled = false;
       });
@@ -169,7 +169,7 @@
         '<form data-grade-submission="' + esc(row.id) + '" style="display:grid;gap:.6rem;">' +
         '<label style="font-size:.85rem;font-weight:650;">Final score (0–100)<input class="form-input" name="score" type="number" min="0" max="100" step="1" required value="' + (row.score ?? '') + '"></label>' +
         '<label style="font-size:.85rem;font-weight:650;">Instructor feedback<textarea class="form-input" name="feedback" rows="3" required>' + esc(row.feedback || '') + '</textarea></label>' +
-        '<button class="btn btn-cyan" type="submit">Save grade and feedback</button><span role="status" style="font-size:.82rem;"></span></form></article>').join("");
+        '<button class="btn btn-green" type="submit">Save grade and feedback</button><span role="status" style="font-size:.82rem;"></span></form></article>').join("");
       target.querySelectorAll("[data-grade-submission]").forEach(form => form.addEventListener("submit", async event => {
         event.preventDefault();
         const fd = new FormData(form), score = Number(fd.get("score")), feedback = String(fd.get("feedback") || "").trim();
@@ -212,10 +212,10 @@
           <input class="form-input" name="title" placeholder="New lesson title" required>
           <textarea class="form-input" name="content" rows="4" placeholder="Lesson content and exercise" required></textarea>
           <input class="form-input" name="duration" type="number" min="1" value="15" placeholder="Duration in minutes">
-          <button class="btn btn-cyan" type="submit">Add lesson</button></form></section>`).join("") +
+          <button class="btn btn-green" type="submit">Add lesson</button></form></section>`).join("") +
         `<form id="academy-add-module" style="border:1px dashed #94A3B8;border-radius:10px;padding:1rem;margin-top:1rem;display:grid;gap:.6rem;">
           <h3 style="margin:0;color:#0B132B;">Add module</h3><input class="form-input" name="title" placeholder="Module title" required>
-          <input class="form-input" name="description" placeholder="Short module description"><button class="btn btn-cyan" type="submit">Add module</button></form>`;
+          <input class="form-input" name="description" placeholder="Short module description"><button class="btn btn-green" type="submit">Add module</button></form>`;
 
       for (const module of (modules || [])) {
         const target = document.getElementById("module-lessons-" + module.id);
@@ -236,7 +236,7 @@
             <label>Lesson content and exercise<textarea class="form-input" name="content" rows="9" required>${esc(lesson.content || "")}</textarea></label>
             <label>Duration (minutes)<input class="form-input" name="duration" type="number" min="1" required value="${Number(lesson.duration_minutes) || 15}"></label>
             <p style="margin:0;color:#64748B;font-size:.8rem;">Saving edits will not change this lesson's hidden/published status.</p>
-            <div style="display:flex;gap:.5rem;flex-wrap:wrap;"><button class="btn btn-cyan" type="submit">Save lesson</button><button class="btn btn-outline" type="button" data-cancel-edit>Cancel</button></div>
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap;"><button class="btn btn-green" type="submit">Save lesson</button><button class="btn btn-outline" type="button" data-cancel-edit>Cancel</button></div>
             <span role="status" style="font-size:.82rem;"></span>
           </form>`;
           const form = row.querySelector("[data-save-lesson]");
@@ -387,7 +387,7 @@
               <strong>${esc(person.full_name || "Instructor")}</strong>
               <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.65rem 0;">
                 <select class="form-input" style="max-width:300px;" data-course-for-instructor="${esc(person.id)}"><option value="">Choose course to assign</option>${courseRows.map(c => `<option value="${esc(c.id)}">${esc(c.title)}</option>`).join("")}</select>
-                <button class="btn btn-cyan" data-assign-course="${esc(person.id)}">Assign course</button>
+                <button class="btn btn-green" data-assign-course="${esc(person.id)}">Assign course</button>
                 <button class="btn btn-outline" data-demote-instructor="${esc(person.id)}">Return to student</button>
               </div>
               <div style="font-size:.85rem;color:#475569;">${assigned.length ? assigned.map(a => { const c = courseRows.find(x => x.id === a.course_id); return `<span style="display:inline-block;margin:.2rem .35rem .2rem 0;padding:.3rem .5rem;background:#F1F5F9;border-radius:7px;">${esc(c?.title || "Course")} <button type="button" data-unassign-course="${esc(person.id)}" data-unassign-id="${esc(a.course_id)}" aria-label="Remove course assignment" style="border:0;background:transparent;cursor:pointer;color:#991B1B;">×</button></span>`; }).join("") : 'No courses assigned yet.'}</div>
@@ -428,7 +428,7 @@
         <label>Course title<input class="form-input" name="title" required maxlength="120"></label>
         <label>Course slug<input class="form-input" name="slug" required pattern="[a-z0-9-]+" placeholder="example-course-name"></label>
         <label>Description<textarea class="form-input" name="description" rows="4" required></textarea></label>
-        <button class="btn btn-cyan" type="submit">Create and publish course</button></form>`;
+        <button class="btn btn-green" type="submit">Create and publish course</button></form>`;
       document.getElementById("academy-create-course").addEventListener("submit", async event => {
         event.preventDefault();
         const f = event.currentTarget;

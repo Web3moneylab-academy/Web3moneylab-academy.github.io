@@ -11,7 +11,7 @@ window.BUSINESS_CONFIG = {
   whatsapp: "",
   email: "",
   location: "Abuja, Nigeria (sample location)",
-  workerUrl: "https://diginexa-enquiry-intake.digitalsolutionsdiginexa.workers.dev",
+  workerUrl: "", // Public demo only: do not send visitor data to the sample test workflow.
   primaryColor: "#55351F",
   accentColor: "#C47A35",
   products: [

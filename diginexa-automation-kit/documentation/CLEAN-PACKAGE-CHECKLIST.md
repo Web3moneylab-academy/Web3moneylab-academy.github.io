@@ -14,14 +14,13 @@ Use this checklist to prepare the customer ZIP. The ZIP must contain only the Di
 - [ ] Confirm no Make webhook URL, API key, password, access token or Cloudflare secret is present.
 - [ ] Confirm no real customer names, phone numbers, messages or enquiry records are included.
 - [ ] Confirm no private account IDs or internal operational notes are included unless strictly required.
-- [ ] Ensure every public demo config has an empty Worker URL and cannot send visitor submissions to the internal test workflow.
 - [ ] Ensure the customer package's base website config has an empty Worker URL placeholder; buyers add their own Worker URL after setup.
 - [ ] Ensure the Worker reads its upstream webhook from a Cloudflare secret and never returns that secret to the browser.
 - [ ] Check that CORS allowed origins and request validation are documented for the buyer to configure.
 
 ## C. Product completeness
 - [ ] Include the shared website template and its configuration files.
-- [ ] Include the four business configuration examples and their README. The public demo websites are not part of the customer ZIP.
+- [ ] Include the four business configuration examples and their README. Exclude the separate public demo websites.
 - [ ] Include the Cloudflare Worker starter and Make workflow setup guide.
 - [ ] Include installation, customization and configuration guides; keep the internal testing record out of the customer ZIP.
 - [ ] Include the reusable client setup checklist.
@@ -35,8 +34,6 @@ Use this checklist to prepare the customer ZIP. The ZIP must contain only the Di
 ## D. Clean installation test
 - [ ] Extract the ZIP into a new empty folder.
 - [ ] Follow START-HERE without relying on private development notes.
-- [ ] Confirm the public demos display demo-mode messaging and do not submit visitor data.
-- [ ] Open all four demo pages and check mobile layout.
 - [ ] Confirm enquiry form required fields and prefilled messages work.
 - [ ] Confirm the safe fallback behaviour when no Worker endpoint is configured.
 - [ ] Configure a separate test Worker, Make scenario and Google Sheet for package testing.

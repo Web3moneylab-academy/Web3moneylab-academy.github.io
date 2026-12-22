@@ -26,7 +26,6 @@ This manifest defines the clean customer download. It is intentionally separate 
 - `documentation/REFUND-POLICY-DRAFT.md`
 - `documentation/SUPPORT-AND-UPDATES-POLICY-DRAFT.md`
 - `documentation/CLEAN-PACKAGE-CHECKLIST.md`
-- `documentation/CLIENT-SETUP-CHECKLIST.md`
 - `documentation/TESTING.md` — internal verification record, not customer-facing instructions
 - Any credentials, webhook URLs, secrets, customer records, internal spreadsheet IDs or test account details
 

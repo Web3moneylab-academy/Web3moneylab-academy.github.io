@@ -1,13 +1,19 @@
-# Secure Worker setup
+# Secure Cloudflare Worker setup
 
-Deploy a Cloudflare Worker as the public endpoint for the website. Store the Make webhook URL as a Worker secret named `MAKE_WEBHOOK_URL`; never expose it in website files or GitHub.
+The `worker.js` starter validates enquiries and forwards them to Make without exposing the Make webhook URL in browser code.
 
-The Worker should:
-1. Accept POST requests only (plus OPTIONS preflight).
-2. Validate the allowed website origin.
-3. Enforce a small request-body limit.
-4. Validate required fields and lengths.
-5. Forward validated JSON to the Make webhook using the secret.
-6. Return a generic success/error response without leaking the secret or upstream response.
+## Configure in Cloudflare
+1. Create a dedicated Worker for this product/client deployment.
+2. Paste the contents of `worker.js` into the Worker editor and deploy.
+3. In Worker Settings → Variables and Secrets, add:
+   - Secret: `MAKE_WEBHOOK_URL` — the private Make custom webhook URL.
+   - Variable: `ALLOWED_ORIGIN` — the exact website origin, e.g. `https://your-business.pages.dev` (no trailing slash).
+4. Redeploy if Cloudflare asks you to.
+5. Copy the Worker URL into `workerUrl` in `website/config.js`.
 
-Set the website's `workerUrl` to the deployed Worker URL. Add the exact production website origin to the Worker allowlist before launch. This folder is setup guidance; a production Worker implementation and end-to-end test are still required.
+## Behaviour and testing
+The Worker accepts POST/OPTIONS, checks the exact allowed origin, requires JSON, enforces a 16 KB body limit, validates required fields and sends normalized data to Make. It returns generic errors and does not reveal the webhook URL or upstream response.
+
+Test allowed origin, blocked origin, malformed JSON, oversized request, successful forwarding and Make outage before launch. Use a separate Worker and Make webhook per client unless you deliberately implement a secure multi-tenant design. Never commit secrets to GitHub.
+
+This is a starter implementation. Review privacy, retention and operational requirements before production use.

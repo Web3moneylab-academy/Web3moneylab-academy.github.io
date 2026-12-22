@@ -7,6 +7,8 @@ A reusable business website and enquiry starter kit from Digital Solutions. It i
 ## Product overview
 [View the DigiNexa Automation Kit product page](https://web3moneylab-academy.github.io/diginexa-automation-kit/sales-page/)
 
+**New customer?** Start with the [START-HERE setup guide](START-HERE.md) for a step-by-step walkthrough of customization, publishing and enquiry automation.
+
 ## What is included
 - Responsive business website template
 - Central business configuration in `website/config.js`

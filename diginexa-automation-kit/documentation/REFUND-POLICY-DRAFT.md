@@ -1,6 +1,6 @@
 # DigiNexa Automation Kit — Refund and Cancellation Policy (Draft)
 
-**Status: Proposal for business-owner review. Not approved, not published and not legal advice.**
+**Status: Business-owner approach approved; final customer policy not approved or published. Legal and sales-platform review are still required.**
 
 This draft is intended to give customers a fair and understandable process for reporting payment or download problems. It must be reviewed against the laws that apply to Digital Solutions and the current rules of the sales platform (including Gumroad, if used) before publication.
 
@@ -16,7 +16,7 @@ Do not email passwords, card details, bank login information, API keys, webhook 
 
 ## 2. Proposed handling by situation
 
-The following is a proposed approach, not a promise that every request will have the same outcome:
+The business owner has approved the following replacement-or-correction-first approach for download and material product-defect issues. The detailed policy remains subject to legal and platform review.
 
 ### Duplicate payment
 If a customer appears to have been charged more than once for the same purchase, Digital Solutions will check the order and payment records. A verified duplicate charge should be refunded through the original payment route or the sales platform's supported process, subject to provider requirements.
@@ -25,7 +25,7 @@ If a customer appears to have been charged more than once for the same purchase,
 The customer should contact support with the order reference and a description of the download problem. Digital Solutions will first try to provide a working replacement download or corrected file. If the issue cannot reasonably be resolved, a refund may be considered in line with applicable law and platform rules.
 
 ### Material product defect
-If a supplied file has a material defect that prevents a key advertised function from working as described, the customer should report the issue with steps to reproduce it and a redacted error message. Digital Solutions may first offer reasonable troubleshooting, a correction or a replacement file. If the defect cannot reasonably be corrected, available remedies will be considered under applicable law and platform rules.
+If a supplied file has a material defect that prevents a key advertised function from working as described, the customer should report the issue with steps to reproduce it and a redacted error message. Digital Solutions will first make a reasonable effort to troubleshoot and provide a correction or replacement file. If the defect cannot reasonably be corrected, a refund or other available remedy will be considered under applicable law and platform rules.
 
 The kit is a configurable starter and depends on third-party services and the customer's own setup. A customer's configuration error, unsupported modification, third-party outage, account restriction or failure to follow setup instructions does not automatically establish that the supplied product is defective. This does not limit any rights the customer has under applicable law.
 
@@ -42,8 +42,10 @@ Where a purchase is processed by a marketplace, customers may also need to use t
 
 Do not publish wording such as “no refunds under any circumstances.” Do not promise unconditional refunds for every digital purchase. The final policy should explain the actual process and preserve mandatory consumer rights.
 
-## 5. Owner decisions required before publication
+## 5. Owner decisions and publication checks
 
+- [x] Approve replacement/correction first for failed or corrupted downloads, then consider a refund if the issue cannot reasonably be resolved, subject to applicable law and platform rules.
+- [x] Approve reasonable troubleshooting/correction/replacement first for material product defects, then consider a refund or other available remedy if the defect cannot reasonably be corrected, subject to applicable law and platform rules.
 - [ ] Confirm the legal seller name and business contact details to appear on the policy.
 - [ ] Confirm which sales platform and payment methods will be used.
 - [ ] Check the platform's current refund, cancellation and digital-download rules.
@@ -64,4 +66,4 @@ Product support: **digitalsolutionsdiginexa@gmail.com**
 **Publisher:** Digital Solutions  
 **Product:** DigiNexa Automation Kit
 
-*This document is a working proposal only. It is not a final refund policy, legal advice or a guarantee of a refund in any particular case.*
+*This document remains a working draft. The replacement/correction-first approach above has owner approval, but this is not a final published refund policy, legal advice or a guarantee of a refund in any particular case.*

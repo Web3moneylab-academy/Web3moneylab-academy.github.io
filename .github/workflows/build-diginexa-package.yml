@@ -38,7 +38,7 @@ jobs:
 
           test -f "$STAGE/website/config.js"
           grep -Eq 'workerUrl[[:space:]]*:[[:space:]]*""' "$STAGE/website/config.js"
-          ! grep -R -n -E 'https://[^[:space:]"'']*(make\.com|workers\.dev)' "$STAGE"
+          ! grep -R -n -E 'https://[^ ]*(make\.com|workers\.dev)' "$STAGE"
 
           cd dist
           zip -qr DigiNexa-Automation-Kit.zip DigiNexa-Automation-Kit

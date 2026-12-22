@@ -45,7 +45,7 @@ Support scope, update period and installation assistance must be confirmed and s
 
 ## Customer support contact
 
-Customer support email: **digitalsolutionsdiginexa@gmail.com**. Support hours: Monday–Saturday, 9:00 AM–5:00 PM West Africa Time (WAT). Email support is available for 14 calendar days after purchase, with a first-response target of within two business days (not a guaranteed resolution time). Final refund terms remain subject to approval before publication.
+Customer support email: **digitalsolutionsdiginexa@gmail.com**. Support hours: Monday–Saturday, 9:00 AM–5:00 PM West Africa Time (WAT). Email support is available for 14 calendar days after purchase, with a first-response target of within two business days (not a guaranteed resolution time). Refund requests should be sent to **Agbonmiewalen@gmail.com**. Eligibility and final refund terms remain subject to approval and legal review before publication.
 
 ## Suggested pricing structure (not yet approved)
 

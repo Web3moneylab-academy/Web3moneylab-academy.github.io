@@ -27,7 +27,7 @@ Use this checklist to prepare the customer ZIP. The ZIP must contain only the Di
 - [ ] Include the final legally reviewed and owner-approved customer licence when approved; do not include internal product-listing drafts.
 - [x] Add a customer-facing START-HERE guide with setup order, approved support email/hours/period/response target, and separate refund-request email. Final refund policy wording still requires legal review.
 - [ ] Clearly label fictional sample business content and sample records.
-- [ ] Include the final licence and support/update policy approved for sale. The owner has approved the licence's own-business/client-project permissions and original-kit redistribution restrictions; legal review and final publication approval are still pending.
+- [ ] Include the final legally reviewed and owner-approved customer licence. The approved support contact, hours, support period and first-response target are already in START-HERE.md. Do not include draft policy files.
 
 - [x] Owner approved the customer licence permissions for own-business use and client projects, with resale/redistribution of the original kit prohibited. Legal review and final publication approval remain pending.
 
@@ -57,4 +57,4 @@ Use this checklist to prepare the customer ZIP. The ZIP must contain only the Di
 - [x] Owner approved the licence usage permissions; qualified legal review and final publication approval remain outstanding.
 
 ## Release status
-**Not yet ready for sale.** The source project and sample integration exist, but the clean customer ZIP, clean-room installation test, final licence, support policy and checkout review must be completed before launch.
+**Not yet ready for sale.** The source project and sample integration exist, but the clean customer ZIP, clean-room installation test, final legally reviewed licence, final refund wording, owner-approved update policy and checkout review must be completed before launch. Approved support contact details and service limits are already in START-HERE.md.

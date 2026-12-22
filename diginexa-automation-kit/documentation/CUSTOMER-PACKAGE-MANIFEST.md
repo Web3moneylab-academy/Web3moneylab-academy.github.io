@@ -44,7 +44,7 @@ This manifest defines the clean customer download. It is intentionally separate 
 
 ## Release blockers
 
-- The customer licence remains a draft and requires owner approval and legal review.
+- The owner has approved the customer licence's own-business/client-project permissions and prohibition on resale/redistribution of the original kit. The licence remains a draft pending qualified legal review and final publication approval.
 - The refund policy remains a draft and requires final owner approval, platform review and legal review.
 - The proposed updates policy has not been approved.
 - A clean extracted ZIP has not yet been independently tested.

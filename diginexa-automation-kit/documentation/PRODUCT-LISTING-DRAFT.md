@@ -1,0 +1,69 @@
+# DigiNexa Automation Kit — Product Listing Draft
+
+**Status:** Draft for review. Not published for sale.
+
+## Product name
+DigiNexa Automation Kit
+
+## Short description
+A reusable, mobile-friendly business website and enquiry automation starter for restaurants, cafés, bakeries and service businesses.
+
+## Gumroad product description
+
+### Give your business a clearer way to receive customer enquiries
+
+DigiNexa Automation Kit is a practical website and enquiry workflow starter from Digital Solutions. It helps you present your business online, showcase products or services, and collect customer enquiries through a structured workflow.
+
+### What is included
+- Responsive business website starter
+- Editable business configuration for your name, content, catalogue, contact details and theme colours
+- Enquiry form with prefilled product or service requests
+- WhatsApp hand-off option
+- Cloudflare Worker starter for securely forwarding enquiries
+- Make and Google Sheets workflow setup guide
+- Four sample business configurations: restaurant, bakery, café and general service business
+- Installation, customization, configuration and testing documentation
+- Client setup and handover checklist
+
+### Who is it for?
+- Restaurant and food business owners
+- Bakeries and cafés
+- Consultants and service providers
+- Freelancers and digital service professionals
+- Beginners learning how business websites and enquiry automation fit together
+
+### What you need
+To configure the full enquiry automation, you will need your own accounts and setup in GitHub Pages (or another compatible static host), Cloudflare, Make and Google Sheets. Some providers may have usage limits or paid plans. The kit includes setup guidance; it does not include managed hosting, account subscriptions or done-for-you installation.
+
+### Important limitations
+This is an enquiry website starter, not a full e-commerce or restaurant ordering platform. It does not include online payments, order processing, inventory management, delivery pricing, customer accounts or order tracking.
+
+The included demos use fictional sample businesses. The sample restaurant workflow has been tested end to end, but each buyer must configure and test their own accounts, business content, privacy notice and enquiry destination before launch. No customer results or business outcomes are guaranteed.
+
+### Support and updates
+Support scope, update period and installation assistance must be confirmed and stated before publishing the product. Do not promise unlimited support or lifetime updates unless those services are deliberately offered.
+
+## Suggested pricing structure (not yet approved)
+
+| Offer | Suggested price | Scope |
+|---|---:|---|
+| DIY digital kit | ₦19,500 launch price | Files, templates and documentation; buyer configures own accounts |
+| Guided setup add-on | From ₦45,000 | Separate service, scoped after reviewing the buyer's business and setup needs |
+
+These are initial pricing proposals, not published prices. Confirm the support burden, platform costs, buyer skill level and desired profit before setting the final amount. Any third-party subscription or usage fees are paid separately by the buyer.
+
+## Pre-publication checklist
+- [ ] Create and test a clean customer ZIP containing only the DigiNexa kit folder (never include the Academy root or unrelated projects).
+- [ ] Remove all secrets, webhook URLs, private identifiers and test customer data from distributable files.
+- [ ] Replace sample business content with clearly labelled fictional examples.
+- [ ] Include a licence describing permitted use, copying, redistribution and client work.
+- [ ] Confirm support scope, update policy and refund terms.
+- [ ] Test installation from the ZIP on a clean copy.
+- [ ] Confirm Gumroad product title, price, currency, cover image, description and checkout settings.
+- [ ] Publish only after the download and checkout have been tested.
+
+## Licence draft for review
+One purchase should grant the buyer a non-exclusive right to use and customize the kit for their own business or client projects. The buyer may not resell, redistribute, sublicense or publish the unmodified kit as a competing template/product. Final licence wording should be reviewed and approved before sale.
+
+---
+Digital Solutions — Technology. Innovation. Opportunity.

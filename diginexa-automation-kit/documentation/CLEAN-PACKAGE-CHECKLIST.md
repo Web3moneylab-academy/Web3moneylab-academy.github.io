@@ -49,13 +49,12 @@ Use this checklist to prepare the customer ZIP. The ZIP must contain only the Di
 - [ ] State clearly that third-party accounts and usage charges are separate.
 - [x] Add approved support contact, hours, 14-day support period and two-business-day first-response target to customer documentation.
 - [ ] Approve the proposed update policy.
-- [ ] Review the [refund and cancellation policy proposal](REFUND-POLICY-DRAFT.md), obtain legal review, and approve final wording.
+- [x] Owner approved the replacement/correction-first approach for failed downloads and material product defects. Final refund-policy wording still requires legal and sales-platform review and approval.
 - [ ] Upload the ZIP as a draft product and test the buyer download flow.
 - [ ] Check the final checkout page on a mobile phone.
 - [ ] Publish only after the final review and approval.
 
-
-- [ ] Review and approve the [support, updates and refund policy draft](SUPPORT-AND-UPDATES-POLICY-DRAFT.md); the support email, hours, 14-day support period and two-business-day first-response target are approved. Update commitment and refund/cancellation wording still require approval and legal review.
+- [ ] Review and approve the support, updates and refund policy draft; support email, hours, 14-day support period and two-business-day first-response target are approved. Update commitment and final refund/cancellation wording still require approval and legal review.
 
 ## Release status
 **Not yet ready for sale.** The source project and sample integration exist, but the clean customer ZIP, clean-room installation test, final licence, support policy and checkout review must be completed before launch.

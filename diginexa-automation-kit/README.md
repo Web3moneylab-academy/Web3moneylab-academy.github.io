@@ -1,54 +1,50 @@
 # DigiNexa Automation Kit
 
-**Technology. Innovation. Opportunity.**
+**Digital Solutions — Technology. Innovation. Opportunity.**
 
-A reusable business website and enquiry starter kit from Digital Solutions. It is designed to be adapted for restaurants, bakeries, cafés and service providers.
+A customizable business website and enquiry-intake starter for restaurants, bakeries, cafés and service providers.
 
-## Product overview
-[View the DigiNexa Automation Kit product page](https://web3moneylab-academy.github.io/diginexa-automation-kit/sales-page/)
+## Start here
 
-**New customer?** Start with the [START-HERE setup guide](START-HERE.md) for a step-by-step walkthrough of customization, publishing and enquiry automation.
+Read [START-HERE.md](START-HERE.md) before customizing or publishing your website.
 
-## What is included
-- Responsive business website template
-- Central business configuration in `website/config.js`
-- Product and service catalogue with enquiry prefill
-- Enquiry form with WhatsApp hand-off or secure Worker integration
-- Cloudflare Worker starter for private Make webhook forwarding
-- Make workflow guidance and business configuration examples
-- Installation, customization, configuration and testing documentation
-- Separate sample demos for four business categories
+## Included in this package
 
-## Live demonstrations
-These are fictional sample businesses. Their enquiry forms run in demo mode and do not send visitor data to the internal test workflow. They do not process real orders, payments or real customer transactions.
+- Responsive business website template in `website/`
+- Central configuration file for business details, brand colours and catalogue
+- Product/service enquiry prefill and contact form
+- WhatsApp fallback when automated delivery is not configured
+- Optional Cloudflare Worker starter for securely forwarding enquiries
+- Make and Google Sheets setup guidance
+- Restaurant, bakery, café and general-business configuration examples
+- Installation, customization, configuration and client handover guides
 
-- [Restaurant demo — Savanna Kitchen](https://web3moneylab-academy.github.io/diginexa-automation-kit/demo/restaurant/)
-- [Bakery demo — Daily Crust Bakery](https://web3moneylab-academy.github.io/diginexa-automation-kit/demo/bakery/)
-- [Café demo — Corner Cup Café](https://web3moneylab-academy.github.io/diginexa-automation-kit/demo/cafe/)
-- [General business demo — Professional Services](https://web3moneylab-academy.github.io/diginexa-automation-kit/demo/general-business/)
+## What it does not include
 
-## Project structure
-- `sales-page/` — public product overview and demo links
-- `website/` — shared website template and default configuration
-- `demo/` — isolated demo pages and sample configurations
-- `automation/worker/` — secure Cloudflare Worker starter
-- `automation/make-workflow/` — workflow setup notes
-- `business-templates/` — category configuration examples
-- `documentation/` — installation, customization, configuration and testing guides
+This is an enquiry-intake starter, not a complete e-commerce or booking platform. It does not include online payments, order processing, inventory management, delivery pricing, customer accounts or order tracking. Hosting and third-party service accounts, usage limits and charges are separate.
 
-## Safety
-Never put Make webhook URLs, API keys, passwords or other secrets in browser-side files. Configure the Make webhook URL as a Cloudflare Worker secret and point the public website only at the Worker URL. Use a dedicated Worker, Make scenario and destination sheet for each live business. Keep test records separate from client data.
+## Important setup and security notes
 
-## Verification status
-The internal sample restaurant enquiry flow previously passed an end-to-end test using the dedicated test endpoint:
-1. The website submitted an enquiry to the Cloudflare Worker.
-2. The Worker forwarded it to the dedicated Make webhook.
-3. The Make scenario completed successfully, including the Google Sheets add-row module.
-4. Make confirmed one row written to the dedicated `Enquiries` sheet at `A2:F2`.
+- Replace all fictional sample details before publishing.
+- Keep `website/config.js`'s `workerUrl` blank until your own Worker is configured and tested.
+- Put your private Make webhook URL only in your own Cloudflare Worker secret named `MAKE_WEBHOOK_URL`.
+- Set `ALLOWED_ORIGIN` to your exact website origin.
+- Never put passwords, API keys, webhook URLs or customer records in browser-side files or a public repository.
+- Use your own Cloudflare, Make and Google accounts, and a separate Worker, scenario and destination Sheet for each business.
+- Publish an appropriate privacy notice and test the complete enquiry route before accepting real customer information.
 
-The public demo configurations are now disconnected from the internal test endpoint. All four public demos use the safe demo-mode fallback. The other three demos have been manually checked for page loading and enquiry-message prefill. Required-field validation and the safe no-delivery fallback have also been checked.
+## Included documentation
 
-**Important:** This verifies the current sample integration, not a completed installation for a paying customer. Before a client launch, create and test that client's own Worker secret, allowed website origin, Make scenario, Google Sheet, business details and privacy notice. Also complete the remaining release checks in [Testing](documentation/TESTING.md). The kit does not provide online payments, inventory, delivery pricing, customer accounts or order tracking.
+- [Start Here](START-HERE.md)
+- [Installation](documentation/INSTALLATION.md)
+- [Customization](documentation/CUSTOMIZATION.md)
+- [Configuration](documentation/CONFIGURATION.md)
+- [Client Setup Checklist](documentation/CLIENT-SETUP-CHECKLIST.md)
 
-## Brand
-Digital Solutions — Technology. Innovation. Opportunity.
+## Product support
+
+For product support, email **digitalsolutionsdiginexa@gmail.com**. Support hours are Monday–Saturday, 9:00 AM–5:00 PM WAT. Email support is included for 14 calendar days after purchase; the first-response target is within two business days.
+
+For refund requests, email **Agbonmiewalen@gmail.com** and include your order reference. Refund handling is subject to the final published policy, applicable consumer-protection law and sales-platform rules.
+
+The customer licence and final refund/update terms must be reviewed and approved before this package is distributed commercially.

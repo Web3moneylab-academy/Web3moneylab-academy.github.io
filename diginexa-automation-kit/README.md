@@ -4,6 +4,9 @@
 
 A reusable business website and enquiry starter kit from Digital Solutions. It is designed to be adapted for restaurants, bakeries, cafés and service providers.
 
+## Product overview
+[View the DigiNexa Automation Kit product page](https://web3moneylab-academy.github.io/diginexa-automation-kit/sales-page/)
+
 ## What is included
 - Responsive business website template
 - Central business configuration in `website/config.js`
@@ -23,6 +26,7 @@ These are fictional sample businesses. They do not process real orders, payments
 - [General business demo — Professional Services](https://web3moneylab-academy.github.io/diginexa-automation-kit/demo/general-business/)
 
 ## Project structure
+- `sales-page/` — public product overview and demo links
 - `website/` — shared website template and default configuration
 - `demo/` — isolated demo pages and sample configurations
 - `automation/worker/` — secure Cloudflare Worker starter

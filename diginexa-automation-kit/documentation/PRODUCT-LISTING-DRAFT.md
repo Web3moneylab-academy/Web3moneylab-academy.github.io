@@ -1,6 +1,6 @@
 # DigiNexa Automation Kit — Product Listing Draft
 
-**Status:** Draft for review. Not published for sale.
+**Status:** Draft for review. Not published for sale. Final refund wording, licence and checkout details still require review and approval.
 
 ## Product name
 DigiNexa Automation Kit
@@ -40,12 +40,14 @@ This is an enquiry website starter, not a full e-commerce or restaurant ordering
 
 The included demos use fictional sample businesses. The sample restaurant workflow has been tested end to end, but each buyer must configure and test their own accounts, business content, privacy notice and enquiry destination before launch. No customer results or business outcomes are guaranteed.
 
-### Support and updates
-Proposed updates: minor bug fixes and corrections to supplied documentation may be provided at no extra charge when released. No fixed update schedule, new-feature entitlement or lifetime updates are included. Major upgrades, additional templates and new integrations may be offered separately. This update proposal remains subject to owner approval.
+### Customer support
+Customer support email: **digitalsolutionsdiginexa@gmail.com**. Support hours: Monday–Saturday, 9:00 AM–5:00 PM West Africa Time (WAT). Email support is available for 14 calendar days after purchase, with a first-response target of within two business days (not a guaranteed resolution time).
 
-## Customer support contact
+### Refund requests and policy status
+Refund requests should be sent to **Agbonmiewalen@gmail.com**. Digital Solutions has approved a replacement-or-correction-first approach for failed/corrupted downloads and material product defects: we will first make a reasonable effort to provide a working replacement or correction, and consider a refund or other available remedy if the issue cannot reasonably be resolved, subject to applicable law and the sales platform's rules. The complete customer-facing refund policy is still being reviewed and must be finalized before sales begin. Mandatory consumer rights are not waived.
 
-Customer support email: **digitalsolutionsdiginexa@gmail.com**. Support hours: Monday–Saturday, 9:00 AM–5:00 PM West Africa Time (WAT). Email support is available for 14 calendar days after purchase, with a first-response target of within two business days (not a guaranteed resolution time). Refund requests should be sent to **Agbonmiewalen@gmail.com**. Eligibility and final refund terms remain subject to approval and legal review before publication.
+### Updates
+No update commitment has been approved yet. Do not advertise lifetime updates, a fixed update schedule or free future features. Any update terms will be stated clearly in the final listing before purchase.
 
 ## Suggested pricing structure (not yet approved)
 
@@ -61,7 +63,8 @@ These are initial pricing proposals, not published prices. Confirm the support b
 - [ ] Remove all secrets, webhook URLs, private identifiers and test customer data from distributable files.
 - [ ] Replace sample business content with clearly labelled fictional examples.
 - [ ] Include a licence describing permitted use, copying, redistribution and client work.
-- [ ] Confirm support scope, approve the proposed update policy and finalize refund terms.
+- [ ] Confirm support scope and finalize the refund policy wording after legal and platform review.
+- [ ] Decide whether to adopt an update policy; do not imply one until approved.
 - [ ] Test installation from the ZIP on a clean copy.
 - [ ] Confirm Gumroad product title, price, currency, cover image, description and checkout settings.
 - [ ] Publish only after the download and checkout have been tested.

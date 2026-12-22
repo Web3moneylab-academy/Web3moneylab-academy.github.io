@@ -20,7 +20,7 @@ A reusable business website and enquiry starter kit from Digital Solutions. It i
 - Separate sample demos for four business categories
 
 ## Live demonstrations
-These are fictional sample businesses. They do not process real orders, payments or real customer transactions.
+These are fictional sample businesses. Their enquiry forms run in demo mode and do not send visitor data to the internal test workflow. They do not process real orders, payments or real customer transactions.
 
 - [Restaurant demo — Savanna Kitchen](https://web3moneylab-academy.github.io/diginexa-automation-kit/demo/restaurant/)
 - [Bakery demo — Daily Crust Bakery](https://web3moneylab-academy.github.io/diginexa-automation-kit/demo/bakery/)
@@ -40,13 +40,13 @@ These are fictional sample businesses. They do not process real orders, payments
 Never put Make webhook URLs, API keys, passwords or other secrets in browser-side files. Configure the Make webhook URL as a Cloudflare Worker secret and point the public website only at the Worker URL. Use a dedicated Worker, Make scenario and destination sheet for each live business. Keep test records separate from client data.
 
 ## Verification status
-The sample restaurant enquiry flow has passed an end-to-end test:
+The internal sample restaurant enquiry flow previously passed an end-to-end test using the dedicated test endpoint:
 1. The website submitted an enquiry to the Cloudflare Worker.
 2. The Worker forwarded it to the dedicated Make webhook.
 3. The Make scenario completed successfully, including the Google Sheets add-row module.
 4. Make confirmed one row written to the dedicated `Enquiries` sheet at `A2:F2`.
 
-The other three demos have been manually checked for page loading and enquiry-message prefill. Required-field validation and the safe no-delivery fallback have also been checked.
+The public demo configurations are now disconnected from the internal test endpoint. All four public demos use the safe demo-mode fallback. The other three demos have been manually checked for page loading and enquiry-message prefill. Required-field validation and the safe no-delivery fallback have also been checked.
 
 **Important:** This verifies the current sample integration, not a completed installation for a paying customer. Before a client launch, create and test that client's own Worker secret, allowed website origin, Make scenario, Google Sheet, business details and privacy notice. Also complete the remaining release checks in [Testing](documentation/TESTING.md). The kit does not provide online payments, inventory, delivery pricing, customer accounts or order tracking.
 

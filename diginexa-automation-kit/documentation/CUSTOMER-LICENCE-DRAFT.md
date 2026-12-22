@@ -1,8 +1,10 @@
 # DigiNexa Automation Kit — Customer Licence
 
-**Draft for approval — not legal advice.** This licence is intended to explain the proposed usage rights for the DigiNexa Automation Kit. Review and approve it before attaching it to a paid download.
+**Owner-approved usage permissions; legal review still required — not legal advice.** The owner has approved the usage permissions in Sections 1–2: purchasers may use and customize the kit for their own business websites and client projects, but may not resell or redistribute the original kit. This document remains a draft and must receive qualified legal review and final publication approval before being attached to a paid download.
 
 ## 1. Licence grant
+
+**Owner approval recorded: 22 December 2026.** The permissions below are approved in principle by the product owner, subject to legal review and final publication approval.
 After a valid purchase, Digital Solutions grants the purchaser a non-exclusive, non-transferable licence to use and customize the DigiNexa Automation Kit for:
 - The purchaser's own business website; and
 - Websites or projects the purchaser builds for clients.

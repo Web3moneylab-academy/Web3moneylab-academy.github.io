@@ -11,10 +11,11 @@ This manifest defines the clean customer download. It is intentionally separate 
 - `website/` — shared website template, stylesheet, browser script and default configuration
 - `automation/worker/worker.js` and its setup README
 - `automation/make-workflow/README.md`
-- `business-templates/` — restaurant, bakery, café and general-business configuration examples
+- `business-templates/` — README plus restaurant, bakery, café and general-business configuration examples
 - `documentation/INSTALLATION.md`
 - `documentation/CUSTOMIZATION.md`
 - `documentation/CONFIGURATION.md`
+- `documentation/CLIENT-SETUP-CHECKLIST.md` — reusable per-client handover and approval checklist
 
 ## Exclude from the customer ZIP
 
@@ -39,7 +40,7 @@ This manifest defines the clean customer download. It is intentionally separate 
 6. Test the Worker separately with a customer's own test Worker, Make webhook and Sheet. Never include DigiNexa's internal test endpoint or credentials.
 7. Check every relative file path after extraction.
 8. Create the ZIP from the clean folder, extract it into a second empty folder, and repeat the basic website tests.
-9. Add the final approved customer licence and final published support/refund terms before distribution.
+9. Add the final legally reviewed and owner-approved customer licence and final published support/refund terms before distribution. Do not include draft policy documents.
 10. Record the ZIP filename, version, build date and checksum in the release record.
 
 ## Release blockers

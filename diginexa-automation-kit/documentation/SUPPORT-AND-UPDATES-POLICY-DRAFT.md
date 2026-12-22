@@ -56,7 +56,7 @@ Before publication, decide and clearly explain:
 
 Do not publish a blanket “no refunds under any circumstances” statement. Do not promise that all digital purchases are refundable either. Have the final wording reviewed for the seller's jurisdiction and sales platform.
 
-Final refund wording: **[INSERT LEGALLY REVIEWED POLICY AND REQUEST CHANNEL]**
+Refund request contact email: **Agbonmiewalen@gmail.com**. Customers should send refund requests to this address and include their order reference and a concise explanation. Eligibility, timelines and outcomes remain subject to the final legally reviewed refund policy and applicable consumer rights.
 
 ## 5. Third-party services
 
@@ -75,7 +75,7 @@ Before publication, the business owner must:
 - [x] Set support hours: Monday–Saturday, 9:00 AM–5:00 PM WAT, and support period: 14 calendar days after purchase.
 - [x] Approve the first-response target: within two business days (not a resolution guarantee).
 - [ ] Approve the update commitment.
-- [ ] Obtain legal review and approve refund/cancellation wording.
+- [ ] Obtain legal review and approve refund/cancellation wording. Refund request contact email designated: Agbonmiewalen@gmail.com.
 - [ ] Ensure the Gumroad/product listing matches these terms.
 - [ ] Ensure any separately priced setup service has its own scope, deliverables, exclusions and payment terms.
 - [ ] Publish the final policy and retain this file as a draft only, or replace it with an approved version.

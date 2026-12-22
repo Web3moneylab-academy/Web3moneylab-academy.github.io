@@ -1,6 +1,6 @@
 # DigiNexa Automation Kit — Support, Updates and Refund Policy (Draft)
 
-**Status: Draft for business-owner approval. Not a published customer policy.**
+**Status: Support terms and limited update commitment approved by the business owner on 22 December 2026. Refund wording and final publication remain subject to legal and sales-platform review.**
 
 This document proposes a clear support boundary for the DigiNexa Automation Kit. Review the choices and replace every bracketed field before publishing the product listing or accepting purchases. Obtain appropriate legal review for the final terms.
 
@@ -41,7 +41,7 @@ Proposed boundary:
 - There is no promise of a fixed update schedule, new features, compatibility with every future third-party platform change, or lifetime updates.
 - Major upgrades, additional templates or new integrations may be offered separately.
 
-Recommended update commitment for owner approval: minor bug fixes and corrections to supplied documentation may be provided at no extra charge when released. No fixed update schedule, new-feature entitlement, compatibility guarantee for future third-party changes or lifetime updates is included. Major upgrades, additional templates and new integrations may be sold separately. This recommendation is not yet approved.
+**Approved update commitment:** Minor bug fixes and corrections to supplied documentation may be provided at no extra charge when released. There is no fixed update schedule, no entitlement to new features, no guarantee of compatibility with future third-party changes, and no lifetime updates. Major upgrades, additional templates and new integrations may be offered separately.
 
 ## 4. Refunds and cancellations — legal review required
 
@@ -74,7 +74,7 @@ Before publication, the business owner must:
 - [x] Set the official support contact: digitalsolutionsdiginexa@gmail.com. Contact testing remains to be completed.
 - [x] Set support hours: Monday–Saturday, 9:00 AM–5:00 PM WAT, and support period: 14 calendar days after purchase.
 - [x] Approve the first-response target: within two business days (not a resolution guarantee).
-- [ ] Approve the proposed update commitment: minor bug fixes and documentation corrections may be supplied at no extra charge when released; no fixed schedule or lifetime updates.
+- [x] Approve the limited update commitment: minor bug fixes and documentation corrections may be supplied at no extra charge when released; no fixed schedule, no new-feature entitlement and no lifetime updates.
 - [ ] Obtain legal review and approve refund/cancellation wording. Refund request contact email designated: Agbonmiewalen@gmail.com.
 - [ ] Ensure the Gumroad/product listing matches these terms.
 - [ ] Ensure any separately priced setup service has its own scope, deliverables, exclusions and payment terms.
@@ -82,4 +82,4 @@ Before publication, the business owner must:
 
 ---
 
-**Important:** This is an operational drafting aid, not legal advice. Do not present this draft as a final customer contract or policy.
+**Approval record:** On 22 December 2026, the business owner approved the support terms and the limited update commitment stated above. Refund/cancellation wording still requires legal and platform review. This remains an operational drafting aid, not legal advice or a final customer contract.

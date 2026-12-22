@@ -1,0 +1,53 @@
+name: Build DigiNexa customer package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Assemble approved customer files
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE="diginexa-automation-kit"
+          STAGE="dist/DigiNexa-Automation-Kit"
+          mkdir -p "$STAGE"
+
+          cp "$SOURCE/README.md" "$STAGE/README.md"
+          cp "$SOURCE/START-HERE.md" "$STAGE/START-HERE.md"
+          cp -R "$SOURCE/website" "$STAGE/website"
+          mkdir -p "$STAGE/automation/worker" "$STAGE/automation/make-workflow"
+          cp "$SOURCE/automation/worker/worker.js" "$STAGE/automation/worker/worker.js"
+          cp "$SOURCE/automation/worker/README.md" "$STAGE/automation/worker/README.md"
+          cp "$SOURCE/automation/make-workflow/README.md" "$STAGE/automation/make-workflow/README.md"
+          cp -R "$SOURCE/business-templates" "$STAGE/business-templates"
+
+          mkdir -p "$STAGE/documentation"
+          cp "$SOURCE/documentation/INSTALLATION.md" "$STAGE/documentation/INSTALLATION.md"
+          cp "$SOURCE/documentation/CUSTOMIZATION.md" "$STAGE/documentation/CUSTOMIZATION.md"
+          cp "$SOURCE/documentation/CONFIGURATION.md" "$STAGE/documentation/CONFIGURATION.md"
+          cp "$SOURCE/documentation/CLIENT-SETUP-CHECKLIST.md" "$STAGE/documentation/CLIENT-SETUP-CHECKLIST.md"
+
+          test -f "$STAGE/website/config.js"
+          grep -Eq 'workerUrl[[:space:]]*:[[:space:]]*["'']{2}' "$STAGE/website/config.js"
+          ! grep -R -n -E 'https://[^[:space:]"'']*(make\.com|workers\.dev)' "$STAGE"
+
+          cd dist
+          zip -qr DigiNexa-Automation-Kit.zip DigiNexa-Automation-Kit
+          unzip -t DigiNexa-Automation-Kit.zip
+
+      - name: Upload customer package candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: DigiNexa-Automation-Kit
+          path: dist/DigiNexa-Automation-Kit.zip
+          if-no-files-found: error
+          retention-days: 14

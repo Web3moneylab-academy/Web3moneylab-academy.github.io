@@ -26,7 +26,7 @@ Use this checklist to prepare the customer ZIP. The ZIP must contain only the Di
 - [ ] Include installation, customization, configuration and testing guides.
 - [ ] Include the client setup checklist.
 - [ ] Include the product listing and final customer licence.
-- [x] Add a customer-facing START-HERE guide with the setup order. (Support email, hours, 14-day support period and two-business-day first-response target approved; final policy and refund wording still require review.)
+- [x] Add a customer-facing START-HERE guide with setup order, approved support email/hours/period/response target, and separate refund-request email. Final refund policy wording still requires legal review.
 - [ ] Clearly label fictional sample business content and sample records.
 - [ ] Include the final licence and support/update policy approved for sale. The current licence is a draft and must not be presented as final.
 
@@ -47,7 +47,7 @@ Use this checklist to prepare the customer ZIP. The ZIP must contain only the Di
 - [ ] Agree the final DIY price and any separate setup-service price.
 - [ ] Confirm product name, cover image, description and ZIP file.
 - [ ] State clearly that third-party accounts and usage charges are separate.
-- [ ] State support contact, response expectations, update policy and refund terms.
+- [x] Add approved support contact, hours, 14-day support period and two-business-day first-response target to customer documentation. [ ] Finalize update policy and legally review refund terms.
 - [ ] Upload the ZIP as a draft product and test the buyer download flow.
 - [ ] Check the final checkout page on a mobile phone.
 - [ ] Publish only after the final review and approval.

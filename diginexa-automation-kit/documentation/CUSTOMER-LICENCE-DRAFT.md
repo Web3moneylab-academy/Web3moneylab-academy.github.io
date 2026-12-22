@@ -41,8 +41,11 @@ The kit is supplied as a configurable starter. The sample integration has been t
 The DigiNexa Automation Kit and its original documentation remain the intellectual property of Digital Solutions, except for third-party components and materials identified as belonging to their respective owners. This licence does not transfer ownership of the kit.
 
 ## 8. Refunds, support and updates
-The product support contact is digitalsolutionsdiginexa@gmail.com. Support is available Monday–Saturday, 9:00 AM–5:00 PM West Africa Time (WAT), for 14 calendar days after purchase, with a first-response target of within two business days. This is not a guaranteed resolution time. Refund requests should be sent to Agbonmiewalen@gmail.com with the order reference; eligibility and handling are governed by the final published refund policy, applicable consumer-protection law and sales-platform rules. The proposed update commitment is limited to possible minor bug fixes and documentation corrections when released; no fixed schedule or lifetime updates are promised. The final product listing and policy must match the terms actually approved and published.
+The product support contact is **digitalsolutionsdiginexa@gmail.com**. Support is available Monday–Saturday, 9:00 AM–5:00 PM West Africa Time (WAT), for 14 calendar days after purchase, with a first-response target of within two business days. This is a response target, not a guaranteed resolution time.
 
+Refund requests should be sent to **Agbonmiewalen@gmail.com** with the order reference. The approved approach is to offer a replacement for a failed or corrupted download first, and to make a reasonable effort to correct or replace a product with a material defect before considering a refund if the issue remains unresolved. All remedies remain subject to applicable consumer-protection law and the sales platform's rules. The complete refund policy is still a draft and must be finalized and published before sale. Nothing in this licence limits mandatory consumer rights.
+
+No fixed update schedule or lifetime updates are promised. Any update commitment must be separately approved and accurately described in the final product listing and policy before purchase.
 ## 9. Termination
 If the purchaser materially breaches the restrictions in this licence and does not remedy the breach after reasonable notice where remedy is possible, the licence may be terminated. Upon termination, the purchaser must stop using and distributing the kit, except where applicable law requires otherwise.
 

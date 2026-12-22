@@ -132,7 +132,11 @@ Online payments, order processing, inventory, delivery pricing, customer account
 
 ## 10. Getting help
 
-Use the included files in `documentation/` for detailed installation, configuration, customization, testing and client handover guidance. Official support and contact details should be taken from the product listing or purchase communication; do not rely on contact details copied from the fictional demos.
+Use the included files in `documentation/` for detailed installation, configuration, customization, testing and client handover guidance.
+
+For DigiNexa Automation Kit product support, email **digitalsolutionsdiginexa@gmail.com**. Support hours are Monday–Saturday, 9:00 AM–5:00 PM West Africa Time (WAT). Email support is included for 14 calendar days after purchase, with a first-response target of within two business days. This is a response target, not a guaranteed resolution time.
+
+For refund requests, email **Agbonmiewalen@gmail.com** and include your order reference. Refund eligibility and handling are subject to the final published refund policy, applicable consumer-protection law and the sales platform's rules. Do not rely on contact details copied from the fictional demos.
 
 ---
 

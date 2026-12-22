@@ -15,7 +15,7 @@ A reusable business website and enquiry starter kit from Digital Solutions. It i
 - Separate sample demos for four business categories
 
 ## Live demonstrations
-These are fictional sample businesses. They do not process real orders, payments or enquiries.
+These are fictional sample businesses. They do not process real orders, payments or real customer transactions.
 
 - [Restaurant demo — Savanna Kitchen](https://web3moneylab-academy.github.io/diginexa-automation-kit/demo/restaurant/)
 - [Bakery demo — Daily Crust Bakery](https://web3moneylab-academy.github.io/diginexa-automation-kit/demo/bakery/)
@@ -31,12 +31,18 @@ These are fictional sample businesses. They do not process real orders, payments
 - `documentation/` — installation, customization, configuration and testing guides
 
 ## Safety
-Never put Make webhook URLs, API keys, passwords or other secrets in browser-side files. Configure the Make webhook URL as a Cloudflare Worker secret and point the public website only at the Worker URL. Use a dedicated Worker and Make scenario for each live business.
+Never put Make webhook URLs, API keys, passwords or other secrets in browser-side files. Configure the Make webhook URL as a Cloudflare Worker secret and point the public website only at the Worker URL. Use a dedicated Worker, Make scenario and destination sheet for each live business. Keep test records separate from client data.
 
-## Current status
-The four sample demos have been published to GitHub Pages and manually tested for page loading, product selection and automatic enquiry-message prefill. The restaurant demo's required-field validation and safe no-delivery fallback have also been tested.
+## Verification status
+The sample restaurant enquiry flow has passed an end-to-end test:
+1. The website submitted an enquiry to the Cloudflare Worker.
+2. The Worker forwarded it to the dedicated Make webhook.
+3. The Make scenario completed successfully, including the Google Sheets add-row module.
+4. Make confirmed one row written to the dedicated `Enquiries` sheet at `A2:F2`.
 
-The product is **not yet production-ready**. Live Worker deployment, Make integration, end-to-end delivery, failure handling, privacy wording, cross-device review and release packaging remain to be completed and tested. Do not advertise it as a fully operational live automation system yet.
+The other three demos have been manually checked for page loading and enquiry-message prefill. Required-field validation and the safe no-delivery fallback have also been checked.
+
+**Important:** This verifies the current sample integration, not a completed installation for a paying customer. Before a client launch, create and test that client's own Worker secret, allowed website origin, Make scenario, Google Sheet, business details and privacy notice. Also complete the remaining release checks in [Testing](documentation/TESTING.md). The kit does not provide online payments, inventory, delivery pricing, customer accounts or order tracking.
 
 ## Brand
 Digital Solutions — Technology. Innovation. Opportunity.

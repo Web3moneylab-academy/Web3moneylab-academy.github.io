@@ -37,7 +37,7 @@ jobs:
           cp "$SOURCE/documentation/CLIENT-SETUP-CHECKLIST.md" "$STAGE/documentation/CLIENT-SETUP-CHECKLIST.md"
 
           test -f "$STAGE/website/config.js"
-          grep -Eq 'workerUrl[[:space:]]*:[[:space:]]*["'']{2}' "$STAGE/website/config.js"
+          grep -Eq 'workerUrl[[:space:]]*:[[:space:]]*""' "$STAGE/website/config.js"
           ! grep -R -n -E 'https://[^[:space:]"'']*(make\.com|workers\.dev)' "$STAGE"
 
           cd dist

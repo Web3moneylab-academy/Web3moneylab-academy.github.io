@@ -17,6 +17,8 @@ This manifest defines the clean customer download. It is intentionally separate 
 - `documentation/CONFIGURATION.md`
 - `documentation/CLIENT-SETUP-CHECKLIST.md` — reusable per-client handover and approval checklist
 
+The approved support contact, hours, support period and first-response target are already documented in `START-HERE.md`. The separate support/update policy draft is not included.
+
 ## Exclude from the customer ZIP
 
 - `sales-page/` — public marketing page, not part of the product download
@@ -46,7 +48,8 @@ This manifest defines the clean customer download. It is intentionally separate 
 
 - The owner has approved the customer licence's own-business/client-project permissions and prohibition on resale/redistribution of the original kit. The licence remains a draft pending qualified legal review and final publication approval.
 - The refund policy remains a draft and requires final owner approval, platform review and legal review.
-- The proposed updates policy has not been approved.
+- The proposed updates policy has not been approved; do not promise scheduled, lifetime or feature updates.
+- Final refund/cancellation wording remains subject to owner, sales-platform and legal review. The customer ZIP must not contain the internal refund-policy draft.
 - A clean extracted ZIP has not yet been independently tested.
 
 Do not describe the package as sale-ready until every release blocker is resolved and the extracted ZIP passes testing.

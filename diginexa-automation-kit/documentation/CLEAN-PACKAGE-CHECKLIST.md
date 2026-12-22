@@ -21,11 +21,11 @@ Use this checklist to prepare the customer ZIP. The ZIP must contain only the Di
 
 ## C. Product completeness
 - [ ] Include the shared website template and its configuration files.
-- [ ] Include the four sample demos and business configuration examples.
+- [ ] Include the four business configuration examples and their README. The public demo websites are not part of the customer ZIP.
 - [ ] Include the Cloudflare Worker starter and Make workflow setup guide.
-- [ ] Include installation, customization, configuration and testing guides.
-- [ ] Include the client setup checklist.
-- [ ] Include the product listing and final customer licence.
+- [ ] Include installation, customization and configuration guides; keep the internal testing record out of the customer ZIP.
+- [ ] Include the reusable client setup checklist.
+- [ ] Include the final legally reviewed and owner-approved customer licence when approved; do not include internal product-listing drafts.
 - [x] Add a customer-facing START-HERE guide with setup order, approved support email/hours/period/response target, and separate refund-request email. Final refund policy wording still requires legal review.
 - [ ] Clearly label fictional sample business content and sample records.
 - [ ] Include the final licence and support/update policy approved for sale. The owner has approved the licence's own-business/client-project permissions and original-kit redistribution restrictions; legal review and final publication approval are still pending.

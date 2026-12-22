@@ -52,5 +52,8 @@ Use this checklist to prepare the customer ZIP. The ZIP must contain only the Di
 - [ ] Check the final checkout page on a mobile phone.
 - [ ] Publish only after the final review and approval.
 
+
+- [ ] Review and approve the [support, updates and refund policy draft](SUPPORT-AND-UPDATES-POLICY-DRAFT.md); replace all placeholders and obtain legal review of refund/cancellation wording.
+
 ## Release status
 **Not yet ready for sale.** The source project and sample integration exist, but the clean customer ZIP, clean-room installation test, final licence, support policy and checkout review must be completed before launch.

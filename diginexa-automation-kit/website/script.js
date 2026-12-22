@@ -45,7 +45,7 @@
     const submit = byId("submit-button");
     const worker = String(cfg.workerUrl || "").trim();
     if (!worker) {
-      if (!whatsapp) { status.textContent = "Please contact the business using the details above."; return; }
+      if (!whatsapp) { status.textContent = "Demo mode: this sample form does not send enquiries. Replace the sample contact details and configure your own WhatsApp or Worker endpoint."; return; }
       const message = "Hello, I am " + payload.name + ". " + payload.message + " My phone: " + payload.phone;
       window.open(waUrl + "?text=" + encodeURIComponent(message), "_blank", "noopener");
       status.textContent = "Your WhatsApp message is ready. Please press Send in WhatsApp.";

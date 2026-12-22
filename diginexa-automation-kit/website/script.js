@@ -60,7 +60,7 @@
       status.textContent = "Thank you! Your enquiry has been sent.";
       form.reset();
     } catch (_) {
-      status.textContent = "We could not submit online. Please contact the business on WhatsApp.";
+      status.textContent = whatsapp ? "We could not submit online. Please contact the business on WhatsApp." : "We could not submit online. Please use the business contact details shown on this page.";
     } finally {
       submit.disabled = false;
       submit.textContent = "Send enquiry";

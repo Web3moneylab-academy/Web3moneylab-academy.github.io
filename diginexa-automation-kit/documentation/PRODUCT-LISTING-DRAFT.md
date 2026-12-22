@@ -43,6 +43,10 @@ The included demos use fictional sample businesses. The sample restaurant workfl
 ### Support and updates
 Support scope, update period and installation assistance must be confirmed and stated before publishing the product. Do not promise unlimited support or lifetime updates unless those services are deliberately offered.
 
+## Customer support contact
+
+Customer support email: **digitalsolutionsdiginexa@gmail.com**. Support hours, support period, response target and final refund terms remain subject to approval before publication.
+
 ## Suggested pricing structure (not yet approved)
 
 | Offer | Suggested price | Scope |

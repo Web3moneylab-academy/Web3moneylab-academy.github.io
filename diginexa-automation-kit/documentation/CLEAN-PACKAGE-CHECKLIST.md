@@ -14,7 +14,8 @@ Use this checklist to prepare the customer ZIP. The ZIP must contain only the Di
 - [ ] Confirm no Make webhook URL, API key, password, access token or Cloudflare secret is present.
 - [ ] Confirm no real customer names, phone numbers, messages or enquiry records are included.
 - [ ] Confirm no private account IDs or internal operational notes are included unless strictly required.
-- [ ] Ensure the public website configuration contains only the public Worker endpoint intended for the demo, or a clearly documented placeholder for buyers.
+- [ ] Ensure every public demo config has an empty Worker URL and cannot send visitor submissions to the internal test workflow.
+- [ ] Ensure the customer package's base website config has an empty Worker URL placeholder; buyers add their own Worker URL after setup.
 - [ ] Ensure the Worker reads its upstream webhook from a Cloudflare secret and never returns that secret to the browser.
 - [ ] Check that CORS allowed origins and request validation are documented for the buyer to configure.
 
@@ -25,13 +26,14 @@ Use this checklist to prepare the customer ZIP. The ZIP must contain only the Di
 - [ ] Include installation, customization, configuration and testing guides.
 - [ ] Include the client setup checklist.
 - [ ] Include the product listing and final customer licence.
-- [ ] Add a customer-facing START-HERE guide with setup order and support contact.
+- [x] Add a customer-facing START-HERE guide with the setup order. (Support contact and policy still need final approval.)
 - [ ] Clearly label fictional sample business content and sample records.
-- [ ] Include the final licence and support/update policy approved for sale.
+- [ ] Include the final licence and support/update policy approved for sale. The current licence is a draft and must not be presented as final.
 
 ## D. Clean installation test
 - [ ] Extract the ZIP into a new empty folder.
 - [ ] Follow START-HERE without relying on private development notes.
+- [ ] Confirm the public demos display demo-mode messaging and do not submit visitor data.
 - [ ] Open all four demo pages and check mobile layout.
 - [ ] Confirm enquiry form required fields and prefilled messages work.
 - [ ] Confirm the safe fallback behaviour when no Worker endpoint is configured.

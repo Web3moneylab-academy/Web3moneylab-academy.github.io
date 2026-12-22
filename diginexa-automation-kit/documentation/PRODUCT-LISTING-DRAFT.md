@@ -54,9 +54,9 @@ Refund requests should be sent to **Agbonmiewalen@gmail.com**. Digital Solutions
 | Offer | Suggested price | Scope |
 |---|---:|---|
 | DIY digital kit | **₦19,500 launch price (approved 22 December 2026)** | Files, templates and documentation; buyer configures own accounts |
-| Guided setup add-on | From ₦45,000 (proposal; not yet approved) | Separate service, scoped after reviewing the buyer's business and setup needs |
+| Guided setup add-on | **From ₦45,000 (starting price approved 22 December 2026)** | Separate service, scoped after reviewing the buyer's business and setup needs |
 
-The DIY kit launch price of ₦19,500 was approved by the business owner on 22 December 2026. It is not yet a live checkout price; configure and test the Gumroad product and checkout before advertising it as available for purchase. The guided setup price remains a proposal and is not approved. Any third-party subscription or usage fees are paid separately by the buyer.
+The DIY kit launch price of ₦19,500 was approved by the business owner on 22 December 2026. It is not yet a live checkout price; configure and test the Gumroad product and checkout before advertising it as available for purchase. The guided setup starting price of ₦45,000 was approved by the business owner on 22 December 2026. The final quote may vary with the customer's requirements and must be confirmed in a separate written scope before work begins. Any third-party subscription or usage fees are paid separately by the buyer.
 
 ## Pre-publication checklist
 - [ ] Create and test a clean customer ZIP containing only the DigiNexa kit folder (never include the Academy root or unrelated projects).

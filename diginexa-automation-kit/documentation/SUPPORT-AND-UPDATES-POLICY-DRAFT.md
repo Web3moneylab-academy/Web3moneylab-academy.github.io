@@ -25,7 +25,7 @@ Custom work or hands-on installation may be offered separately under a written s
 ## 2. Support channel and availability — decisions required
 
 - Official support email: **digitalsolutionsdiginexa@gmail.com**
-- Support days and hours: **[ADD DAYS, HOURS AND TIME ZONE]**
+- Support days and hours: **Monday–Saturday, 9:00 AM–5:00 PM West Africa Time (WAT)**
 - Expected first response: **[CHOOSE A RESPONSE TARGET]**
 - Support period after purchase: **[CHOOSE A PERIOD, OR STATE THAT SUPPORT IS NOT INCLUDED]**
 
@@ -72,7 +72,7 @@ Unless a separate written agreement says otherwise, purchase of the kit does not
 
 Before publication, the business owner must:
 - [ ] Add and test an official support contact.
-- [ ] Set support hours and a support period.
+- [x] Set support hours: Monday–Saturday, 9:00 AM–5:00 PM WAT. Support period still requires approval.
 - [ ] Approve the response-time wording.
 - [ ] Approve the update commitment.
 - [ ] Obtain legal review and approve refund/cancellation wording.

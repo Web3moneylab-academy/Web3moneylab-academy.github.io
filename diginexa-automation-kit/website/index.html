@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A configurable small-business website starter from Digital Solutions.">
+  <title>Business Website | DigiNexa Automation Kit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#"> <span id="brand-name">Your Business</span></a>
+    <a class="button button-outline" id="header-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">WELCOME</p>
+      <h1 id="hero-title">Good business starts with a great experience.</h1>
+      <p id="hero-tagline">Your business description goes here.</p>
+      <a class="button" href="#catalogue">Explore our offerings</a>
+    </section>
+    <section class="section" id="catalogue">
+      <p class="eyebrow">OUR OFFERINGS</p><h2>Products & services</h2>
+      <div id="product-list" class="product-grid"></div>
+    </section>
+    <section class="section contact" id="contact">
+      <p class="eyebrow">GET IN TOUCH</p><h2>Send an enquiry</h2>
+      <form id="enquiry-form">
+        <label>Your name<input name="name" required maxlength="100"></label>
+        <label>Phone or WhatsApp<input name="phone" required maxlength="30"></label>
+        <label>What do you need?<textarea name="message" required maxlength="3000" rows="4"></textarea></label>
+        <button class="button" type="submit">Send enquiry</button>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="fine-print">Prices and availability are confirmed directly by the business.</p>
+    </section>
+  </main>
+  <footer><span id="footer-name">Your Business</span> · Powered by Digital Solutions</footer>
+  <script src="config.js"></script><script src="script.js"></script>
+</body>
+</html>

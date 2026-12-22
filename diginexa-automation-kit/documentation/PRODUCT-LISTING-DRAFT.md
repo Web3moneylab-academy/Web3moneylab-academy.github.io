@@ -41,7 +41,7 @@ This is an enquiry website starter, not a full e-commerce or restaurant ordering
 The included demos use fictional sample businesses. The sample restaurant workflow has been tested end to end, but each buyer must configure and test their own accounts, business content, privacy notice and enquiry destination before launch. No customer results or business outcomes are guaranteed.
 
 ### Support and updates
-Support scope, update period and installation assistance must be confirmed and stated before publishing the product. Do not promise unlimited support or lifetime updates unless those services are deliberately offered.
+Proposed updates: minor bug fixes and corrections to supplied documentation may be provided at no extra charge when released. No fixed update schedule, new-feature entitlement or lifetime updates are included. Major upgrades, additional templates and new integrations may be offered separately. This update proposal remains subject to owner approval.
 
 ## Customer support contact
 
@@ -61,7 +61,7 @@ These are initial pricing proposals, not published prices. Confirm the support b
 - [ ] Remove all secrets, webhook URLs, private identifiers and test customer data from distributable files.
 - [ ] Replace sample business content with clearly labelled fictional examples.
 - [ ] Include a licence describing permitted use, copying, redistribution and client work.
-- [ ] Confirm support scope, update policy and refund terms.
+- [ ] Confirm support scope, approve the proposed update policy and finalize refund terms.
 - [ ] Test installation from the ZIP on a clean copy.
 - [ ] Confirm Gumroad product title, price, currency, cover image, description and checkout settings.
 - [ ] Publish only after the download and checkout have been tested.

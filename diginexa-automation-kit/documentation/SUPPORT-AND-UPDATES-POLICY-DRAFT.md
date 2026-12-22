@@ -24,7 +24,7 @@ Custom work or hands-on installation may be offered separately under a written s
 
 ## 2. Support channel and availability — decisions required
 
-- Official support email or channel: **[ADD APPROVED SUPPORT CONTACT]**
+- Official support email: **digitalsolutionsdiginexa@gmail.com**
 - Support days and hours: **[ADD DAYS, HOURS AND TIME ZONE]**
 - Expected first response: **[CHOOSE A RESPONSE TARGET]**
 - Support period after purchase: **[CHOOSE A PERIOD, OR STATE THAT SUPPORT IS NOT INCLUDED]**

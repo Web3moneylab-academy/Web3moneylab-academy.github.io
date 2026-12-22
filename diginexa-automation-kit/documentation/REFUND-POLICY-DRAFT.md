@@ -1,6 +1,6 @@
 # DigiNexa Automation Kit — Refund and Cancellation Policy (Draft)
 
-**Status: Business-owner approach approved; final customer policy not approved or published. Legal and sales-platform review are still required.**
+**Status: Business-owner approval received for this policy framework on 22 December 2026. Final customer-facing wording is not yet approved for publication; legal and sales-platform review are still required.**
 
 This draft is intended to give customers a fair and understandable process for reporting payment or download problems. It must be reviewed against the laws that apply to Digital Solutions and the current rules of the sales platform (including Gumroad, if used) before publication.
 
@@ -16,7 +16,7 @@ Do not email passwords, card details, bank login information, API keys, webhook 
 
 ## 2. Proposed handling by situation
 
-The business owner has approved the following replacement-or-correction-first approach for download and material product-defect issues. The detailed policy remains subject to legal and platform review.
+The business owner has approved the following replacement-or-correction-first approach for download and material product-defect issues. The overall framework in this document has been approved by the business owner as the basis for the final refund policy. Publication remains on hold until the legal seller details, sales platform rules, applicable consumer law and operational refund process have been checked.
 
 ### Duplicate payment
 If a customer appears to have been charged more than once for the same purchase, Digital Solutions will check the order and payment records. A verified duplicate charge should be refunded through the original payment route or the sales platform's supported process, subject to provider requirements.
@@ -66,4 +66,4 @@ Product support: **digitalsolutionsdiginexa@gmail.com**
 **Publisher:** Digital Solutions  
 **Product:** DigiNexa Automation Kit
 
-*This document remains a working draft. The replacement/correction-first approach above has owner approval, but this is not a final published refund policy, legal advice or a guarantee of a refund in any particular case.*
+*The business owner approved this policy framework on 22 December 2026. This document remains a working draft until the remaining publication checks are completed. It is not legal advice or a guarantee of a refund in any particular case.*

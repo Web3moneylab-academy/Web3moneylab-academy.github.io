@@ -26,10 +26,10 @@ Custom work or hands-on installation may be offered separately under a written s
 
 - Official support email: **digitalsolutionsdiginexa@gmail.com**
 - Support days and hours: **Monday–Saturday, 9:00 AM–5:00 PM West Africa Time (WAT)**
-- Expected first response: **[CHOOSE A RESPONSE TARGET]**
-- Support period after purchase: **[CHOOSE A PERIOD, OR STATE THAT SUPPORT IS NOT INCLUDED]**
+- Expected first response: **Within two business days**
+- Support period after purchase: **14 calendar days**
 
-Suggested starting position for owner review (not yet approved): support by email for 14 calendar days after purchase, with an initial response target of two business days. This is a target, not a guarantee of resolution.
+Approved support terms: email support for 14 calendar days after purchase, with an initial response target of two business days. This is a target, not a guarantee of resolution.
 
 Customers should include their order reference, a description of the issue, the relevant guide step and a redacted error message. They must not send passwords, API keys, webhook URLs, private customer records or other secrets.
 
@@ -73,7 +73,7 @@ Unless a separate written agreement says otherwise, purchase of the kit does not
 Before publication, the business owner must:
 - [ ] Add and test an official support contact.
 - [x] Set support hours: Monday–Saturday, 9:00 AM–5:00 PM WAT. Support period still requires approval.
-- [ ] Approve the response-time wording.
+- [x] Approve the first-response target: within two business days (not a resolution guarantee).
 - [ ] Approve the update commitment.
 - [ ] Obtain legal review and approve refund/cancellation wording.
 - [ ] Ensure the Gumroad/product listing matches these terms.

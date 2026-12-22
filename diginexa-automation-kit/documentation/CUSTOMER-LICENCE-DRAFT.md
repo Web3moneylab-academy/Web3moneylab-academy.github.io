@@ -41,7 +41,7 @@ The kit is supplied as a configurable starter. The sample integration has been t
 The DigiNexa Automation Kit and its original documentation remain the intellectual property of Digital Solutions, except for third-party components and materials identified as belonging to their respective owners. This licence does not transfer ownership of the kit.
 
 ## 8. Refunds, support and updates
-The final product listing must clearly state the applicable refund policy, support contact and support period, and whether updates are included. Do not assume unlimited support or lifetime updates. Applicable consumer protection laws remain in force.
+The product support contact is digitalsolutionsdiginexa@gmail.com. Support is available Monday–Saturday, 9:00 AM–5:00 PM West Africa Time (WAT), for 14 calendar days after purchase, with a first-response target of within two business days. This is not a guaranteed resolution time. Refund requests should be sent to Agbonmiewalen@gmail.com with the order reference; eligibility and handling are governed by the final published refund policy, applicable consumer-protection law and sales-platform rules. The proposed update commitment is limited to possible minor bug fixes and documentation corrections when released; no fixed schedule or lifetime updates are promised. The final product listing and policy must match the terms actually approved and published.
 
 ## 9. Termination
 If the purchaser materially breaches the restrictions in this licence and does not remedy the breach after reasonable notice where remedy is possible, the licence may be terminated. Upon termination, the purchaser must stop using and distributing the kit, except where applicable law requires otherwise.

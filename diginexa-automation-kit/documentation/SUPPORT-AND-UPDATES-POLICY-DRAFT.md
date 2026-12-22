@@ -41,7 +41,7 @@ Proposed boundary:
 - There is no promise of a fixed update schedule, new features, compatibility with every future third-party platform change, or lifetime updates.
 - Major upgrades, additional templates or new integrations may be offered separately.
 
-Final update commitment: **[APPROVE, REVISE OR REPLACE THE PROPOSED BOUNDARY]**
+Recommended update commitment for owner approval: minor bug fixes and corrections to supplied documentation may be provided at no extra charge when released. No fixed update schedule, new-feature entitlement, compatibility guarantee for future third-party changes or lifetime updates is included. Major upgrades, additional templates and new integrations may be sold separately. This recommendation is not yet approved.
 
 ## 4. Refunds and cancellations — legal review required
 
@@ -74,7 +74,7 @@ Before publication, the business owner must:
 - [x] Set the official support contact: digitalsolutionsdiginexa@gmail.com. Contact testing remains to be completed.
 - [x] Set support hours: Monday–Saturday, 9:00 AM–5:00 PM WAT, and support period: 14 calendar days after purchase.
 - [x] Approve the first-response target: within two business days (not a resolution guarantee).
-- [ ] Approve the update commitment.
+- [ ] Approve the proposed update commitment: minor bug fixes and documentation corrections may be supplied at no extra charge when released; no fixed schedule or lifetime updates.
 - [ ] Obtain legal review and approve refund/cancellation wording. Refund request contact email designated: Agbonmiewalen@gmail.com.
 - [ ] Ensure the Gumroad/product listing matches these terms.
 - [ ] Ensure any separately priced setup service has its own scope, deliverables, exclusions and payment terms.

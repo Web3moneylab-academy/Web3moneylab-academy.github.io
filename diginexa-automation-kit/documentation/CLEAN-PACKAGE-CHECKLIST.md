@@ -23,6 +23,7 @@ Use this checklist to prepare the customer ZIP. The ZIP must contain only the Di
 - [ ] Include the four business configuration examples and their README. Exclude the separate public demo websites.
 - [ ] Include the Cloudflare Worker starter and Make workflow setup guide.
 - [ ] Include installation, customization and configuration guides; keep the internal testing record out of the customer ZIP.
+- [x] Create a customer-facing pre-launch testing guide at `documentation/TESTING-GUIDE.md` and add it to the package workflow.
 - [ ] Include the reusable client setup checklist.
 - [ ] Include the final legally reviewed and owner-approved customer licence when approved; do not include internal product-listing drafts.
 - [x] Add a customer-facing START-HERE guide with setup order, approved support email/hours/period/response target, and separate refund-request email. Final refund policy wording still requires legal review.
@@ -49,7 +50,7 @@ Use this checklist to prepare the customer ZIP. The ZIP must contain only the Di
 - [x] Add approved support contact, hours, 14-day support period and two-business-day first-response target to customer documentation.
 - [ ] Approve the proposed update policy.
 - [x] Owner approved the replacement/correction-first approach for failed downloads and material product defects. Final refund-policy wording still requires legal and sales-platform review and approval.
-- [ ] Upload the ZIP as a draft product and test the buyer download flow.
+- [ ] Rebuild the ZIP so it includes `documentation/TESTING-GUIDE.md`, then replace the existing Gumroad ZIP and test the buyer download flow.
 - [ ] Check the final checkout page on a mobile phone.
 - [ ] Publish only after the final review and approval.
 
@@ -57,4 +58,4 @@ Use this checklist to prepare the customer ZIP. The ZIP must contain only the Di
 - [x] Owner approved the licence usage permissions; qualified legal review and final publication approval remain outstanding.
 
 ## Release status
-**Not yet ready for sale.** The source project and sample integration exist, but the clean customer ZIP, clean-room installation test, final legally reviewed licence, final refund wording, owner-approved update policy and checkout review must be completed before launch. Approved support contact details and service limits are already in START-HERE.md.
+**Not yet ready for sale.** The customer-facing testing guide has been created, but the downloadable ZIP must be rebuilt to include it, then extracted and tested. Final legally reviewed licence, final refund wording and checkout review must also be completed before launch. Approved support contact, support hours, support period, first-response target and limited update commitment are recorded in the project documentation.

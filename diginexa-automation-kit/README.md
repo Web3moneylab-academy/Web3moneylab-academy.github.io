@@ -17,7 +17,7 @@ Read [START-HERE.md](START-HERE.md) before customizing or publishing your websit
 - Optional Cloudflare Worker starter for securely forwarding enquiries
 - Make and Google Sheets setup guidance
 - Restaurant, bakery, café and general-business configuration examples
-- Installation, customization, configuration and client handover guides
+- Installation, customization, configuration, client handover and pre-launch testing guides
 
 ## What it does not include
 
@@ -40,6 +40,7 @@ This is an enquiry-intake starter, not a complete e-commerce or booking platform
 - [Customization](documentation/CUSTOMIZATION.md)
 - [Configuration](documentation/CONFIGURATION.md)
 - [Client Setup Checklist](documentation/CLIENT-SETUP-CHECKLIST.md)
+- [Customer Testing Guide](documentation/TESTING-GUIDE.md)
 
 ## Product support
 

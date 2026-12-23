@@ -2,6 +2,10 @@ name: Build DigiNexa customer package
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'diginexa-automation-kit/**'
+      - '.github/workflows/build-diginexa-package.yml'
 
 permissions:
   contents: read

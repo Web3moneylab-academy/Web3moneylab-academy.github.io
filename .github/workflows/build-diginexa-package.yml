@@ -35,6 +35,7 @@ jobs:
           cp "$SOURCE/documentation/CUSTOMIZATION.md" "$STAGE/documentation/CUSTOMIZATION.md"
           cp "$SOURCE/documentation/CONFIGURATION.md" "$STAGE/documentation/CONFIGURATION.md"
           cp "$SOURCE/documentation/CLIENT-SETUP-CHECKLIST.md" "$STAGE/documentation/CLIENT-SETUP-CHECKLIST.md"
+          cp "$SOURCE/documentation/TESTING-GUIDE.md" "$STAGE/documentation/TESTING-GUIDE.md"
 
           test -f "$STAGE/website/config.js"
           grep -Eq 'workerUrl[[:space:]]*:[[:space:]]*""' "$STAGE/website/config.js"

@@ -22,7 +22,7 @@ DigiNexa Automation Kit is a practical website and enquiry workflow starter from
 - Cloudflare Worker starter for securely forwarding enquiries
 - Make and Google Sheets workflow setup guide
 - Four sample business configurations: restaurant, bakery, café and general service business
-- Installation, customization, configuration and testing documentation
+- Installation, customization, configuration, client setup and customer pre-launch testing guides
 - Client setup and handover checklist
 
 ### Who is it for?

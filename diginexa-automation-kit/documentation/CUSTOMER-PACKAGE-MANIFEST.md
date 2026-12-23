@@ -16,6 +16,7 @@ This manifest defines the clean customer download. It is intentionally separate 
 - `documentation/CUSTOMIZATION.md`
 - `documentation/CONFIGURATION.md`
 - `documentation/CLIENT-SETUP-CHECKLIST.md` — reusable per-client handover and approval checklist
+- `documentation/TESTING-GUIDE.md` — customer-facing pre-launch test procedure
 
 The approved support contact, hours, support period and first-response target are already documented in `START-HERE.md`. The separate support/update policy draft is not included.
 
@@ -48,7 +49,7 @@ The approved support contact, hours, support period and first-response target ar
 
 - The owner has approved the customer licence's own-business/client-project permissions and prohibition on resale/redistribution of the original kit. The licence remains a draft pending qualified legal review and final publication approval.
 - The refund policy remains a draft and requires final owner approval, platform review and legal review.
-- The proposed updates policy has not been approved; do not promise scheduled, lifetime or feature updates.
+- The limited update commitment has been approved: minor bug fixes and documentation corrections may be provided when released; no fixed schedule, lifetime updates or new-feature entitlement.
 - Final refund/cancellation wording remains subject to owner, sales-platform and legal review. The customer ZIP must not contain the internal refund-policy draft.
 - A clean extracted ZIP has not yet been independently tested.
 

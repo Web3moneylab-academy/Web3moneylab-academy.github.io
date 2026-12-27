@@ -100,7 +100,8 @@
       if (pendingReference) renderVerifyControl(pendingReference);
 
       function renderVerifyControl(reference) {
-        status.innerHTML = '<p style="color:#475569;">Pending Sandbox test reference: <strong>' + esc(reference) + '</strong></p><button id="academy-verify-sandbox-payment" class="btn btn-outline" type="button">Verify Sandbox test payment</button><p id="academy-sandbox-verify-result" role="status"></p>';
+        const savedCheckoutUrl = sessionStorage.getItem("academy_sandbox_test_checkout_url");
+        status.innerHTML = (savedCheckoutUrl ? '<p><a class="btn btn-green" href="' + esc(savedCheckoutUrl) + '" target="_blank" rel="noopener">Open Monnify Sandbox checkout</a></p>' : '') + '<p style="color:#475569;">Pending Sandbox test reference: <strong>' + esc(reference) + '</strong></p><button id="academy-verify-sandbox-payment" class="btn btn-outline" type="button">Verify Sandbox test payment</button><p id="academy-sandbox-verify-result" role="status"></p>';
         document.getElementById("academy-verify-sandbox-payment").addEventListener("click", async event => {
           const button = event.currentTarget;
           const result = document.getElementById("academy-sandbox-verify-result");
@@ -139,7 +140,8 @@
           return;
         }
         sessionStorage.setItem("academy_sandbox_test_reference", data.paymentReference);
-        status.innerHTML = '<p style="color:#166534;">Sandbox checkout created. No enrolment has been granted.</p><p><a class="btn btn-green" href="' + esc(data.checkoutUrl) + '" target="_blank" rel="noopener">Open Monnify Sandbox checkout</a></p>';
+        sessionStorage.setItem("academy_sandbox_test_checkout_url", data.checkoutUrl);
+        status.innerHTML = '<p style="color:#166534;">Sandbox checkout created. No enrolment has been granted.</p>';
         renderVerifyControl(data.paymentReference);
         button.disabled = false;
       });

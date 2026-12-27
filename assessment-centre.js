@@ -23,12 +23,12 @@
       '<h2 style="color:#0B132B;margin:.1rem 0 .4rem;">Knowledge checks & final project</h2>'+
       '<p style="color:#64748B;font-size:.88rem;">Your answers are marked securely. Published assessments appear here when your instructor releases them.</p>'+
       '<div id="academy-assessment-quizzes"></div>'+
-      '<section style="margin-top:1.3rem;padding-top:1rem;border-top:1px solid #E2E8F0;"><h3 style="color:#0B132B;">Final website project</h3>'+
-      '<p style="font-size:.88rem;color:#475569;">Submit your portfolio website link and explain your work. Your instructor will review it using the rubric below.</p>'+
+      '<section style="margin-top:1.3rem;padding-top:1rem;border-top:1px solid #E2E8F0;"><h3 style="color:#0B132B;">Final course project</h3>'+
+      '<p style="font-size:.88rem;color:#475569;">Submit a project link if applicable and explain what you built, how it works and how you tested it. Your instructor will review it using the rubric below.</p>'+
       '<div id="academy-project-rubric"></div>'+
       '<form id="academy-project-submit" style="display:grid;gap:.65rem;margin-top:1rem;">'+
       '<label>Project title<input name="title" required maxlength="160" style="display:block;width:100%;padding:.75rem;border:1px solid #CBD5E1;border-radius:8px;"></label>'+
-      '<label>Website or portfolio URL<input name="url" type="url" placeholder="https://" style="display:block;width:100%;padding:.75rem;border:1px solid #CBD5E1;border-radius:8px;"></label>'+
+      '<label>Project or demo URL (optional)<input name="url" type="url" placeholder="https://" style="display:block;width:100%;padding:.75rem;border:1px solid #CBD5E1;border-radius:8px;"></label>'+
       '<label>Project notes<textarea name="notes" rows="4" required style="display:block;width:100%;padding:.75rem;border:1px solid #CBD5E1;border-radius:8px;"></textarea></label>'+
       '<button class="btn btn-cyan" type="submit">Submit final project</button><p id="academy-project-message" role="status"></p></form>'+
       '<div id="academy-project-history"></div></section></section>';

@@ -1061,6 +1061,7 @@
               </a>
               <div class="site-links">
                 <a href="#programmes">Learning pathways</a>
+                <a href="#courses">Digital courses</a>
                 <a href="#portals">Student portal</a>
                 <a href="#about">About</a>
                 <a href="verify.html">Verify certificate</a>
@@ -1146,6 +1147,19 @@
                 <div class="trust-item"><strong>Multiple pathways</strong><span>Explore six specialist departments</span></div>
                 <div class="trust-item"><strong>Build with confidence</strong><span>Learn digital safety alongside innovation</span></div>
               </div>
+            </section>
+
+            <section id="courses" class="section-wrap">
+              <div class="section-heading">
+                <span class="badge badge-green">AVAILABLE COURSES</span>
+                <h2>Explore courses and start learning</h2>
+                <p>Browse courses currently published by the Academy. Course details and fees are loaded from the official course catalogue.</p>
+              </div>
+              <div id="academy-public-course-list" class="grid-3" aria-live="polite">
+                <article class="dept-card"><p style="margin:0;color:#64748b;">Loading published courses…</p></article>
+              </div>
+              <p style="margin:1rem 0 0;text-align:center;color:#64748b;font-size:.84rem;">Ready to begin? Sign in or create your student account to enrol and access lessons.</p>
+              <div style="text-align:center;margin-top:.8rem;"><a class="btn btn-green" href="#portals">Go to student portal →</a></div>
             </section>
 
             <section id="portals" class="section-wrap" style="background:#eef4fa;max-width:none;">
@@ -1845,6 +1859,41 @@
     const academyEscape = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({
       '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
     }[ch]));
+
+    // Public catalogue: read published course metadata only. Enrolment and payments
+    // remain inside the authenticated student portal.
+    async function loadPublicAcademyCourses() {
+      const list = document.getElementById('academy-public-course-list');
+      if (!list || !window.supabase || !academyAuthClient) return;
+      const { data, error } = await academyAuthClient
+        .from('courses')
+        .select('id,title,description,status,price_ngn')
+        .eq('status', 'published')
+        .order('created_at', { ascending: true });
+
+      if (error) {
+        list.innerHTML = '<article class="dept-card"><h3 style="margin:0 0 .4rem;color:#0B132B;">Course catalogue</h3><p style="margin:0;color:#64748b;line-height:1.6;">Published course details are available inside the secure student portal. Please sign in to view the current catalogue.</p><a class="btn btn-green" href="#portals" style="margin-top:1rem;">Student portal →</a></article>';
+        return;
+      }
+      if (!data || !data.length) {
+        list.innerHTML = '<article class="dept-card"><h3 style="margin:0 0 .4rem;color:#0B132B;">New courses are being prepared</h3><p style="margin:0;color:#64748b;line-height:1.6;">There are no published courses available for enrolment at the moment. Please check back soon.</p></article>';
+        return;
+      }
+      list.innerHTML = data.map(course => {
+        const price = Number(course.price_ngn || 0) === 0
+          ? 'Free'
+          : '₦' + Number(course.price_ngn).toLocaleString('en-NG');
+        return '<article class="dept-card" style="display:flex;flex-direction:column;gap:.8rem;">' +
+          '<span class="badge badge-green" style="width:max-content;">PUBLISHED COURSE</span>' +
+          '<h3 style="margin:0;color:#0B132B;font-size:1.05rem;line-height:1.4;">' + academyEscape(course.title) + '</h3>' +
+          '<p style="margin:0;color:#64748b;font-size:.86rem;line-height:1.65;flex:1;">' + academyEscape(course.description || 'Practical learning programme from Digital Solutions Academy.') + '</p>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;border-top:1px solid #e2e8f0;padding-top:.8rem;">' +
+          '<strong style="color:#0B132B;font-size:1rem;">' + price + '</strong>' +
+          '<a class="btn btn-green" href="#portals">Sign in to enrol</a></div></article>';
+      }).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', loadPublicAcademyCourses);
 
     function showStudentAuth(mode='login', message='', isError=false) {
       const root = document.getElementById('modal-root');

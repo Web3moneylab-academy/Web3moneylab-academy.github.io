@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Academy Payment Validation</title>
+<style>
+:root{color-scheme:light;--navy:#10243a;--green:#198754;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;font:16px system-ui,-apple-system,Segoe UI,sans-serif;color:#172b3a}
+main{max-width:560px;margin:36px auto;padding:24px}
+.panel{background:#fff;border:1px solid #dce4ea;border-radius:16px;padding:24px;box-shadow:0 8px 28px #10243a0d}
+h1{font-size:23px;color:var(--navy);margin:0 0 8px}.sub{color:var(--muted);margin:0 0 22px;line-height:1.5}
+label{display:block;font-weight:600;margin:14px 0 6px}input{width:100%;padding:13px;border:1px solid #cbd5df;border-radius:9px;font:inherit}
+button{width:100%;padding:13px;border:0;border-radius:9px;background:var(--navy);color:white;font-weight:700;font-size:15px;margin-top:16px}
+button.secondary{background:#e8eef2;color:var(--navy);margin-top:9px}
+.notice{background:#eef7f1;border-left:4px solid var(--green);padding:12px 14px;border-radius:7px;font-size:14px;line-height:1.5;margin:18px 0}
+#result{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6f8;border-radius:9px;padding:13px;margin-top:16px;min-height:44px;font-size:14px}
+small{color:var(--muted);display:block;margin-top:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<main><section class="panel">
+<h1>Academy Payment Validation</h1>
+<p class="sub">Private sign-in test for the isolated Academy-Payment-Validation Supabase project.</p>
+<div class="notice"><strong>Safe test:</strong> This checks whether your test account can authenticate with the validation Edge Function. It does not create a payment, contact Monnify, or grant course access.</div>
+<label for="email">Test account email</label>
+<input id="email" type="email" autocomplete="username" placeholder="Enter the email used for the test account">
+<label for="password">Test account password</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="Enter your password">
+<button id="signIn">Sign in and test authentication</button>
+<button id="signOut" class="secondary" hidden>Sign out and clear session</button>
+<div id="result" role="status" aria-live="polite">Ready. Your credentials are sent directly to Supabase over HTTPS and are not sent to this website's server.</div>
+<small>Use only the dedicated validation test account. Do not use your Academy administrator or student production credentials. Close this page when finished.</small>
+</section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const SUPABASE_URL = "https://ryjjtpplhyuwkfclycfg.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_CU018ltpozXLkvrSB-5i3Q_wgscOKmG";
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+  });
+  const result = document.getElementById("result");
+  const signIn = document.getElementById("signIn");
+  const signOut = document.getElementById("signOut");
+  signIn.addEventListener("click", async () => {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    if (!email || !password) { result.textContent = "Enter both the test email and password."; return; }
+    signIn.disabled = true; result.textContent = "Signing in securely…";
+    try {
+      const { data, error } = await client.auth.signInWithPassword({ email, password });
+      if (error || !data.session) throw error || new Error("No authenticated session was returned.");
+      document.getElementById("password").value = "";
+      result.textContent = "Sign-in succeeded. Checking the validation Edge Function…";
+      const { data: response, error: fnError } = await client.functions.invoke("monnify-payment", {
+        body: { action: "verify_payment", paymentReference: "VALIDATION-AUTH-PROBE-NO-PAYMENT" }
+      });
+      if (fnError) {
+        const detail = fnError.context && typeof fnError.context.json === "function"
+          ? await fnError.context.json().catch(() => null) : null;
+        throw new Error(detail?.error || fnError.message || "Function request failed.");
+      }
+      if (response?.error === "Payment reference was not found.") {
+        result.textContent = "PASS — authenticated request reached the validation function. The expected harmless response was: payment reference not found. No payment or enrolment was created.";
+      } else {
+        result.textContent = "Function response received:\n" + JSON.stringify(response, null, 2);
+      }
+      signOut.hidden = false;
+    } catch (e) {
+      result.textContent = "TEST NOT PASSED\n" + (e?.message || String(e)) + "\nCheck that the test user exists, its email is confirmed, and the validation function is active.";
+    } finally { signIn.disabled = false; }
+  });
+  signOut.addEventListener("click", async () => {
+    await client.auth.signOut();
+    signOut.hidden = true;
+    result.textContent = "Signed out. The temporary in-memory session has been cleared.";
+  });
+})();
+</script>
+</body>
+</html>

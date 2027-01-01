@@ -22,7 +22,7 @@ small{color:var(--muted);display:block;margin-top:14px;line-height:1.5}
 <main><section class="panel">
 <h1>Academy Payment Validation</h1>
 <p class="sub">Private sign-in test for the isolated Academy-Payment-Validation Supabase project.</p>
-<div class="notice"><strong>Safe test:</strong> This checks whether your test account can authenticate with the validation Edge Function. It does not create a payment, contact Monnify, or grant course access.</div>
+<div class="notice"><strong>Controlled validation:</strong> After sign-in, the page will verify two synthetic, already-paid records: one production-style recovery record (twice, to test idempotency) and one Sandbox-prefixed record. No Monnify request or real payment is made.</div>
 <label for="email">Test account email</label>
 <input id="email" type="email" autocomplete="username" placeholder="Enter the email used for the test account">
 <label for="password">Test account password</label>
@@ -52,22 +52,31 @@ small{color:var(--muted);display:block;margin-top:14px;line-height:1.5}
       const { data, error } = await client.auth.signInWithPassword({ email, password });
       if (error || !data.session) throw error || new Error("No authenticated session was returned.");
       document.getElementById("password").value = "";
-      result.textContent = "Sign-in succeeded. Checking the validation Edge Function…";
-      const { data: response, error: fnError } = await client.functions.invoke("monnify-payment", {
-        body: { action: "verify_payment", paymentReference: "VALIDATION-AUTH-PROBE-NO-PAYMENT" }
-      });
-      let functionError = null;
-      if (fnError) {
-        functionError = fnError.context && typeof fnError.context.json === "function"
-          ? await fnError.context.json().catch(() => null) : null;
-      }
-      if (functionError?.error === "Payment reference was not found." || response?.error === "Payment reference was not found.") {
-        result.textContent = "PASS — authenticated request reached the active validation function. The expected harmless response was: payment reference not found. No payment or enrolment was created.";
-      } else if (fnError) {
-        throw new Error(functionError?.error || fnError.message || "Function request failed.");
-      } else {
-        result.textContent = "Function response received:\n" + JSON.stringify(response, null, 2);
-      }
+      result.textContent = "Sign-in succeeded. Running controlled payment recovery tests…";
+      const run = async (paymentReference) => {
+        const { data, error } = await client.functions.invoke("monnify-payment", {
+          body: { action: "verify_payment", paymentReference }
+        });
+        if (error) {
+          const detail = error.context && typeof error.context.json === "function"
+            ? await error.context.json().catch(() => null) : null;
+          throw new Error(detail?.error || error.message || "Validation function request failed.");
+        }
+        return data;
+      };
+      const recoveryFirst = await run("VALIDATION-RECOVERY-PAID-001");
+      const recoveryRetry = await run("VALIDATION-RECOVERY-PAID-001");
+      const sandbox = await run("W3ML-TEST-VALIDATION-SANDBOX-001");
+      const checks = {
+        paid_recovery_grants_enrolment: recoveryFirst?.paid === true && recoveryFirst?.sandboxTest === false && recoveryFirst?.enrollmentGranted === true,
+        retry_is_safe_and_grants_enrolment: recoveryRetry?.paid === true && recoveryRetry?.sandboxTest === false && recoveryRetry?.enrollmentGranted === true,
+        sandbox_reference_never_grants_enrolment: sandbox?.paid === true && sandbox?.sandboxTest === true && sandbox?.enrollmentGranted === false
+      };
+      const passed = Object.values(checks).every(Boolean);
+      result.textContent = (passed ? "PASS — all deployed-function checks returned the expected results.\n\n" : "REVIEW REQUIRED — one or more results differed.\n\n") +
+        "Checks:\n" + JSON.stringify(checks, null, 2) +
+        "\n\nFunction responses:\n" + JSON.stringify({ recoveryFirst, recoveryRetry, sandbox }, null, 2) +
+        "\n\nNext, the database will be checked independently for exactly one recovery enrolment and zero Sandbox enrolments.";
       signOut.hidden = false;
     } catch (e) {
       result.textContent = "TEST NOT PASSED\n" + (e?.message || String(e)) + "\nCheck the test account and validation function.";

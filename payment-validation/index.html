@@ -56,19 +56,21 @@ small{color:var(--muted);display:block;margin-top:14px;line-height:1.5}
       const { data: response, error: fnError } = await client.functions.invoke("monnify-payment", {
         body: { action: "verify_payment", paymentReference: "VALIDATION-AUTH-PROBE-NO-PAYMENT" }
       });
+      let functionError = null;
       if (fnError) {
-        const detail = fnError.context && typeof fnError.context.json === "function"
+        functionError = fnError.context && typeof fnError.context.json === "function"
           ? await fnError.context.json().catch(() => null) : null;
-        throw new Error(detail?.error || fnError.message || "Function request failed.");
       }
-      if (response?.error === "Payment reference was not found.") {
-        result.textContent = "PASS — authenticated request reached the validation function. The expected harmless response was: payment reference not found. No payment or enrolment was created.";
+      if (functionError?.error === "Payment reference was not found." || response?.error === "Payment reference was not found.") {
+        result.textContent = "PASS — authenticated request reached the active validation function. The expected harmless response was: payment reference not found. No payment or enrolment was created.";
+      } else if (fnError) {
+        throw new Error(functionError?.error || fnError.message || "Function request failed.");
       } else {
         result.textContent = "Function response received:\n" + JSON.stringify(response, null, 2);
       }
       signOut.hidden = false;
     } catch (e) {
-      result.textContent = "TEST NOT PASSED\n" + (e?.message || String(e)) + "\nCheck that the test user exists, its email is confirmed, and the validation function is active.";
+      result.textContent = "TEST NOT PASSED\n" + (e?.message || String(e)) + "\nCheck the test account and validation function.";
     } finally { signIn.disabled = false; }
   });
   signOut.addEventListener("click", async () => {
